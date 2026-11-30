@@ -50,11 +50,6 @@ A course with no direct membership can still appear in a catalog through a learn
 | [77](https://academy.opencompute.org/course/edit/77) | LVDC Power Distribution for Data Centers | [OCP Data Center Technologies](https://academy.opencompute.org/pages/21/ocp-data-center-technologies) |
 | [78](https://academy.opencompute.org/course/edit/78) | OCP Project Brazos: Liquid Cooling in Air-Cooled Data Centers | [OCP Data Center Technologies](https://academy.opencompute.org/pages/21/ocp-data-center-technologies) |
 | [79](https://academy.opencompute.org/course/edit/79) | Fast Optical Circuit Switching for Dynamic AI Fabrics | [OCP Data Center Technologies](https://academy.opencompute.org/pages/21/ocp-data-center-technologies) |
-| [80](https://academy.opencompute.org/course/edit/80) | Introduction to OCS | None |
-| [81](https://academy.opencompute.org/course/edit/81) | The OCS Technology Landscape | None |
-| [82](https://academy.opencompute.org/course/edit/82) | OCS in Action: Current AI Datacenter Deployments | None |
-| [83](https://academy.opencompute.org/course/edit/83) | Emerging OCS Use Cases | None |
-| [84](https://academy.opencompute.org/course/edit/84) | What’s Next for the OCS Ecosystem? | None |
 | [85](https://academy.opencompute.org/course/edit/85) | SUE-T: Ethernet Transport for XPU Scale-Up Systems | [OCP Data Center Technologies](https://academy.opencompute.org/pages/21/ocp-data-center-technologies) |
 | [86](https://academy.opencompute.org/course/edit/86) | Thermal Boundaries in AI Infrastructure | [OCP Data Center Technologies](https://academy.opencompute.org/pages/21/ocp-data-center-technologies) |
 | [87](https://academy.opencompute.org/course/edit/87) | NVIDIA MGX 1.2 Rack and Tray Interfaces | [OCP Data Center Technologies](https://academy.opencompute.org/pages/21/ocp-data-center-technologies) |
