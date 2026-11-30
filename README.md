@@ -164,6 +164,10 @@ See the [metadata contract](skills/academy-wizard/references/lms_catalog.md) and
 [LMS catalog index](docs/lms-catalog/README.md). Each course maintains its own
 approved metadata and exports with its complete source.
 
+See the [Docebo course category tree](docs/lms-catalog/docebo-course-categories.md)
+and the separate [Docebo catalog memberships](docs/lms-catalog/docebo-catalogs.md)
+for course placement in OCP Academy.
+
 Find the shared descriptions and poster in the
 [optics learning-plan folder](courses/optics/README.md). Each optics course
 has its own folder directly under `courses/`.

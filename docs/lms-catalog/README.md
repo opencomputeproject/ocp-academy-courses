@@ -1,5 +1,9 @@
 # LMS catalog fields
 
+Use [Docebo course categories](docebo-course-categories.md) to find a course's
+place in the Academy category tree. Use [Docebo catalog memberships](docebo-catalogs.md)
+to see which catalogs include each course and open them in OCP Academy.
+
 Formal LMS titles and descriptions are maintained with their complete English
 course sources, separately from maintenance README documentation. Each course
 has a full formal title, a short description of at most 130 characters, and a
