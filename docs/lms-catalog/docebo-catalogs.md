@@ -2,16 +2,28 @@
 
 <!-- Generated with scripts/render-docebo-registry.py. -->
 
-Verified against OCP Academy on 2026-11-30. There are 11 catalogs with 46 direct course memberships in general catalogs and 115 in language catalogs. A course can appear in multiple catalogs. [See the separate course category assignments](docebo-course-categories.md).
+Verified against OCP Academy on 2026-11-30. There are 10 catalogs with 46 direct course memberships in general catalogs and 115 in language catalogs. A course can appear in multiple catalogs. [See the separate course category assignments](docebo-course-categories.md).
 
 ## General catalogs
 
 | Catalog ID | OCP Academy catalog | Direct courses | Learning plans |
 | --- | --- | --- | --- |
-| 2 | [OCP Staff Training](https://academy.opencompute.org/learn/catalog/view/2) | 0 | 0 |
 | 3 | [OCP Data Center Technologies](https://academy.opencompute.org/pages/21/ocp-data-center-technologies) | 38 | 1 |
 | 5 | [OCP Community Orientation](https://academy.opencompute.org/pages/22/ocp-community-orientation) | 8 | 0 |
-| 6 | [OCP AI Courses](https://academy.opencompute.org/pages/20/ocp-ai-courses) | 0 | 0 |
+| 6 | [OCP AI Courses](https://academy.opencompute.org/catalog/manage/catalogs/6/properties) | 0 | 0 |
+
+## Learner pages that use channels
+
+Channel placements are counted separately from direct catalog memberships.
+
+The [OCP AI Courses](https://academy.opencompute.org/pages/20/ocp-ai-courses) page displays **4 courses** from [AI Feature Page List](https://academy.opencompute.org/share/channels/edit/39?tabs=tab-contents) (channel 39).
+
+| Course ID | Docebo course |
+| --- | --- |
+| [94](https://academy.opencompute.org/course/edit/94) | Distributed AI Infrastructure |
+| [93](https://academy.opencompute.org/course/edit/93) | Open Cluster Designs for AI |
+| [92](https://academy.opencompute.org/course/edit/92) | Open Systems for AI |
+| [58](https://academy.opencompute.org/course/edit/58) | AI Computing Continuum (AICC): Extending AI Beyond the Hyperscale Data Center |
 
 ## Direct course memberships in general catalogs
 

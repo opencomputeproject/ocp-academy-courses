@@ -49,10 +49,10 @@ def category_path(category_id, categories):
     return " › ".join(reversed(parts))
 
 
-def validate_memberships(ids, catalogs, label):
-    if len(ids) != len(set(ids)) or any(ident not in catalogs for ident in ids):
-        raise ValueError(f"Invalid catalog membership for {label}")
-    return sorted(ids)
+def validate_memberships(ids, targets, label):
+    if len(ids) != len(set(ids)) or any(ident not in targets for ident in ids):
+        raise ValueError(f"Invalid {label}")
+    return ids
 
 
 def source_link(row):
@@ -132,27 +132,43 @@ def render_catalogs(registry, course_registry):
     courses = records_by_id(course_registry["courses"])
     memberships = records_by_id(registry["course_catalog_ids"])
     plans = records_by_id(registry["learning_plans"])
+    channels = records_by_id(registry.get("channels", {}))
     if memberships.keys() != courses.keys():
         raise ValueError("Record memberships for every course ID. Use an empty list when none apply.")
     links = {
         ident: academy_link(row["title"], row["url"], tenant)
         for ident, row in catalogs.items()
     }
+    course_links = {ident: f"[{ident}]({tenant}/course/edit/{ident})" for ident in courses}
     language_ids = {ident for ident, row in catalogs.items() if row.get("locale")}
     course_counts, plan_counts = Counter(), Counter()
     course_rows, plan_rows = [], []
     for ident, row in courses.items():
-        ids = validate_memberships(memberships[ident], catalogs, f"course {ident}")
+        ids = validate_memberships(memberships[ident], catalogs, f"catalog membership for course {ident}")
         course_counts.update(ids)
-        general = [links[catalog_id] for catalog_id in ids if catalog_id not in language_ids]
+        general = [links[catalog_id] for catalog_id in sorted(ids) if catalog_id not in language_ids]
         course_rows.append((
-            f"[{ident}]({tenant}/course/edit/{ident})",
+            course_links[ident],
             row["title"], ", ".join(general) or "None",
         ))
     for ident, row in plans.items():
-        ids = validate_memberships(row["catalog_ids"], catalogs, f"learning plan {ident}")
+        ids = validate_memberships(row["catalog_ids"], catalogs, f"catalog membership for learning plan {ident}")
         plan_counts.update(ids)
-        plan_rows.append((ident, row["title"], ", ".join(links[catalog_id] for catalog_id in ids) or "None"))
+        plan_rows.append((ident, row["title"], ", ".join(links[catalog_id] for catalog_id in sorted(ids)) or "None"))
+
+    channel_sections = [
+        "## Learner pages that use channels",
+        "Channel placements are counted separately from direct catalog memberships.",
+    ]
+    for ident, row in channels.items():
+        ids = validate_memberships(row["course_ids"], courses, f"course membership for channel {ident}")
+        page = academy_link(row["page"]["title"], row["page"]["url"], tenant)
+        channel = academy_link(row["title"], row["url"], tenant)
+        channel_rows = ((course_links[course_id], courses[course_id]["title"]) for course_id in ids)
+        channel_sections.extend((
+            f"The {page} page displays **{len(ids)} courses** from {channel} (channel {ident}).",
+            table(("Course ID", "Docebo course"), channel_rows),
+        ))
 
     language_count = sum(course_counts[ident] for ident in language_ids)
     general_count = sum(course_counts.values()) - language_count
@@ -168,6 +184,7 @@ def render_catalogs(registry, course_registry):
             (ident, links[ident], course_counts[ident], plan_counts[ident])
             for ident in catalogs if ident not in language_ids
         )),
+        *(channel_sections if channels else []),
         "## Direct course memberships in general catalogs",
         "A course with no direct membership can still appear in a catalog through a learning plan. "
         "Catalog links may require an OCP Academy sign-in.",
