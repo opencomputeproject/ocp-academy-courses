@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
-"""Validate the Docebo registry and render its GitHub reference page."""
+"""Validate the Docebo registry and render its GitHub reference pages."""
 
 import argparse
 from collections import Counter
 import json
 from pathlib import Path, PurePosixPath
+from urllib.parse import urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs/lms-catalog"
-REGISTRY = DOCS / "docebo-registry.json"
-PAGE = DOCS / "docebo-registry.md"
+CATEGORIES = "docebo-course-categories"
+CATALOGS = "docebo-catalogs"
+GENERATED = "<!-- Generated with scripts/render-docebo-registry.py. -->"
 
 
 def table(headers, rows):
@@ -47,10 +49,9 @@ def category_path(category_id, categories):
     return " › ".join(reversed(parts))
 
 
-def validate_memberships(row, catalogs):
-    ids = row["catalog_ids"]
+def validate_memberships(ids, catalogs, label):
     if len(ids) != len(set(ids)) or any(ident not in catalogs for ident in ids):
-        raise ValueError(f"Invalid catalog assignment for {row['title']}")
+        raise ValueError(f"Invalid catalog membership for {label}")
     return sorted(ids)
 
 
@@ -69,86 +70,147 @@ def source_link(row):
     return link
 
 
-def render(registry):
-    if registry["schema_version"] != 1:
-        raise ValueError("Unsupported registry schema version")
+def academy_link(label, url, tenant):
+    expected = urlsplit(tenant)
+    actual = urlsplit(url)
+    if actual.scheme != "https" or actual.netloc != expected.netloc or not actual.path.startswith("/"):
+        raise ValueError(f"Invalid OCP Academy link for {label}")
+    return f"[{label}]({url})"
+
+
+def render_categories(registry):
     categories = records_by_id(registry["categories"])
-    catalogs = records_by_id(registry["catalogs"])
     courses = records_by_id(registry["courses"])
-    plans = records_by_id(registry["learning_plans"])
     if sum(row["parent_id"] is None for row in categories.values()) != 1:
         raise ValueError("The category tree must have one root")
-    paths = {ident: category_path(ident, categories) for ident in categories}
-    assigned_categories = Counter(row["category_id"] for row in courses.values())
-    course_counts, plan_counts = Counter(), Counter()
-    course_rows, plan_rows = [], []
     tenant = registry["tenant"].rstrip("/")
-
+    paths = {ident: category_path(ident, categories) for ident in categories}
+    links = {
+        ident: academy_link(paths[ident], row["url"], tenant)
+        for ident, row in categories.items()
+    }
+    counts = Counter(row["category_id"] for row in courses.values())
+    course_rows = []
     for ident, row in courses.items():
         category_id = row["category_id"]
         if category_id not in categories:
             raise ValueError(f"Course {ident} refers to an unknown category")
-        ids = validate_memberships(row, catalogs)
-        course_counts.update(ids)
         course_rows.append((
             f"[{ident}]({tenant}/course/edit/{ident})",
-            row["title"], paths[category_id], ", ".join(map(str, ids)) or "None",
-            source_link(row),
+            row["title"], links[category_id], source_link(row),
         ))
 
-    for ident, row in plans.items():
-        ids = validate_memberships(row, catalogs)
-        plan_counts.update(ids)
-        plan_rows.append((ident, row["title"], ", ".join(map(str, ids)) or "None"))
-
+    technical = academy_link("Data Center Technical Learning", categories[1]["url"], tenant)
+    orientation = academy_link("OCP Community Orientation", categories[3]["url"], tenant)
     return "\n\n".join([
-        "# Docebo category and catalog registry",
-        "<!-- Generated from docebo-registry.json with scripts/render-docebo-registry.py. -->",
+        "# Docebo course categories",
+        GENERATED,
         f"Verified against OCP Academy on {registry['audit_date']}. The snapshot covers "
-        f"{len(courses)} courses, {len(assigned_categories)} assigned categories, "
-        f"{len(catalogs)} catalogs, and {sum(course_counts.values())} direct course-to-catalog assignments. "
-        f"The archived-course endpoint returned {registry['archived_course_count']} records.",
-        "Docebo gives a course one category in the category tree and can assign it "
-        "directly to multiple catalogs. Category IDs and catalog IDs have separate namespaces. "
-        "A course without direct catalog membership can still appear through a learning plan.",
-        "Update the [JSON registry](docebo-registry.json) after verifying a change in Docebo. "
-        "Regenerate this page with `python3 scripts/render-docebo-registry.py` and use "
-        "`--check` to verify it. See the [LMS catalog index](README.md) for learner-facing course descriptions.",
+        f"{len(courses)} courses, each assigned to one category, across "
+        f"{len(counts)} assigned categories. [See catalog memberships](docebo-catalogs.md).",
+        f"The Academy homepage links to {technical}. Its Categories selector starts at All. "
+        "Selecting DC Technologies shows the courses in that branch and its subcategories "
+        "that are available in the catalog. The counts below show direct assignments. "
+        "The All link opens the unfiltered technical catalog.",
+        f"The OCP Orientation category link opens {orientation}. That page has a search "
+        "box and no category selector. Sign in to OCP Academy if prompted.",
         "## Category hierarchy",
         table(("Category ID", "Parent ID", "Path", "Direct courses"), (
-            (ident, row["parent_id"] or "—", paths[ident], assigned_categories[ident])
-            for ident, row in categories.items()
-        )),
-        "## Catalogs",
-        table(("Catalog ID", "Docebo catalog", "Code", "Direct courses", "Learning plans"), (
-            (ident, row["title"], row["code"] or "—", course_counts[ident], plan_counts[ident])
-            for ident, row in catalogs.items()
+            (ident, categories[ident]["parent_id"] or "—", links[ident], counts[ident])
+            for ident in sorted(paths, key=paths.get)
         )),
         "## Course assignments",
-        table(("Course ID", "Docebo course", "Category path", "Direct catalog IDs", "GitHub source"), course_rows),
+        table(("Course ID", "Docebo course", "Assigned category", "GitHub source"), course_rows),
+        "Update the [category JSON](docebo-course-categories.json) after verifying changes "
+        "in Docebo. Run `python3 scripts/render-docebo-registry.py` to regenerate both pages.",
+    ]) + "\n"
+
+
+def render_catalogs(registry, course_registry):
+    tenant = course_registry["tenant"].rstrip("/")
+    catalogs = records_by_id(registry["catalogs"])
+    courses = records_by_id(course_registry["courses"])
+    memberships = records_by_id(registry["course_catalog_ids"])
+    plans = records_by_id(registry["learning_plans"])
+    if memberships.keys() != courses.keys():
+        raise ValueError("Record memberships for every course ID. Use an empty list when none apply.")
+    links = {
+        ident: academy_link(row["title"], row["url"], tenant)
+        for ident, row in catalogs.items()
+    }
+    language_ids = {ident for ident, row in catalogs.items() if row.get("locale")}
+    course_counts, plan_counts = Counter(), Counter()
+    course_rows, plan_rows = [], []
+    for ident, row in courses.items():
+        ids = validate_memberships(memberships[ident], catalogs, f"course {ident}")
+        course_counts.update(ids)
+        general = [links[catalog_id] for catalog_id in ids if catalog_id not in language_ids]
+        course_rows.append((
+            f"[{ident}]({tenant}/course/edit/{ident})",
+            row["title"], ", ".join(general) or "None",
+        ))
+    for ident, row in plans.items():
+        ids = validate_memberships(row["catalog_ids"], catalogs, f"learning plan {ident}")
+        plan_counts.update(ids)
+        plan_rows.append((ident, row["title"], ", ".join(links[catalog_id] for catalog_id in ids) or "None"))
+
+    language_count = sum(course_counts[ident] for ident in language_ids)
+    general_count = sum(course_counts.values()) - language_count
+    return "\n\n".join([
+        "# Docebo catalog memberships",
+        GENERATED,
+        f"Verified against OCP Academy on {registry['audit_date']}. "
+        f"There are {len(catalogs)} catalogs with {general_count} direct course memberships "
+        f"in general catalogs and {language_count} in language catalogs. A course can appear "
+        "in multiple catalogs. [See the separate course category assignments](docebo-course-categories.md).",
+        "## General catalogs",
+        table(("Catalog ID", "OCP Academy catalog", "Direct courses", "Learning plans"), (
+            (ident, links[ident], course_counts[ident], plan_counts[ident])
+            for ident in catalogs if ident not in language_ids
+        )),
+        "## Direct course memberships in general catalogs",
+        "A course with no direct membership can still appear in a catalog through a learning plan. "
+        "Catalog links may require an OCP Academy sign-in.",
+        table(("Course ID", "Docebo course", "General catalog memberships"), course_rows),
         "## Learning plans assigned to catalogs",
-        table(("Plan ID", "Docebo learning plan", "Catalog IDs"), plan_rows),
-        "## Verification",
-        "Course and category reads use the Docebo Course API. Catalog lists and "
-        "membership reads use the Catalog Management API. The category tree includes "
-        "the branches used by the audited courses. The learning plan list covers "
-        "direct assignments to the audited catalogs.",
+        table(("Plan ID", "Docebo learning plan", "Catalog memberships"), plan_rows),
+        "## Language catalogs",
+        "A course with a published translation should appear in the matching language catalog. "
+        "Use the [repository translation index](../../README.md#translations) for the available "
+        "source editions and [OCP Academy Translated Learning]"
+        "(https://academy.opencompute.org/pages/25/ocp-academy-translated-learning) for the learner view. "
+        "The JSON retains the observed Docebo memberships, which can be checked separately from source availability.",
+        table(("Catalog ID", "Language catalog", "Locale", "Direct courses"), (
+            (ident, links[ident], catalogs[ident]["locale"], course_counts[ident])
+            for ident in sorted(language_ids)
+        )),
+        "Update the [catalog JSON](docebo-catalogs.json) after verifying changes in "
+        "Docebo. Run `python3 scripts/render-docebo-registry.py` to regenerate both pages.",
     ]) + "\n"
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="Check the existing page without writing it.")
+    parser.add_argument("--check", action="store_true", help="Check the existing pages without writing them.")
     args = parser.parse_args()
     try:
-        text = render(json.loads(REGISTRY.read_text(encoding="utf-8")))
+        category_registry = json.loads((DOCS / f"{CATEGORIES}.json").read_text(encoding="utf-8"))
+        catalog_registry = json.loads((DOCS / f"{CATALOGS}.json").read_text(encoding="utf-8"))
+        if any(data["schema_version"] != 1 for data in (category_registry, catalog_registry)):
+            raise ValueError("Unsupported registry schema version")
+        pages = {
+            DOCS / f"{CATEGORIES}.md": render_categories(category_registry),
+            DOCS / f"{CATALOGS}.md": render_catalogs(catalog_registry, category_registry),
+        }
         if args.check:
-            if PAGE.read_text(encoding="utf-8") != text:
-                parser.exit(1, f"{PAGE} is stale. Regenerate it with {Path(__file__).name}.\n")
-            print("Docebo registry and generated page are valid.")
+            for page, text in pages.items():
+                if page.read_text(encoding="utf-8") != text:
+                    raise ValueError(f"{page} is stale. Regenerate it with {Path(__file__).name}.")
+            print("Docebo mappings and both generated pages are valid.")
         else:
-            PAGE.write_text(text, encoding="utf-8")
-            print(f"Rendered {PAGE.relative_to(ROOT)}")
+            for page, text in pages.items():
+                page.write_text(text, encoding="utf-8")
+                print(f"Rendered {page.relative_to(ROOT)}")
     except (OSError, ValueError, KeyError, TypeError) as error:
         parser.exit(1, f"Docebo registry error: {error}\n")
 

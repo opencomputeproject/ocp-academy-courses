@@ -1,7 +1,8 @@
 # LMS catalog fields
 
-See the [Docebo category and catalog registry](docebo-registry.md) for the LMS
-category hierarchy, catalogs, and course assignments.
+Use [Docebo course categories](docebo-course-categories.md) to find a course's
+place in the Academy category tree. Use [Docebo catalog memberships](docebo-catalogs.md)
+to see which catalogs include each course and open them in OCP Academy.
 
 Formal LMS titles and descriptions are maintained with their complete English
 course sources, separately from maintenance README documentation. Each course
