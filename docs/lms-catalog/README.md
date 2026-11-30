@@ -1,5 +1,8 @@
 # LMS catalog fields
 
+See the [Docebo category and catalog registry](docebo-registry.md) for the LMS
+category hierarchy, catalogs, and course assignments.
+
 Formal LMS titles and descriptions are maintained with their complete English
 course sources, separately from maintenance README documentation. Each course
 has a full formal title, a short description of at most 130 characters, and a
