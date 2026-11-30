@@ -137,10 +137,8 @@ courses/
   open-cluster-designs-for-ai/
   open-data-center-for-ai/
   open-rack-architecture-power-cooling-deployment/
-    locales/                         # Seven translations of the previous seven-module edition
   open-systems-for-ai/
   optical-circuit-switching-for-ai-and-hyperscale-data-centers/
-  optics/                            # Shared optics learning-plan metadata and poster
   project-deschutes-cdu-specification-v1-0/
   short-reach-optical-interconnects-sroi-for-ai-scale-up-fabrics/
   sue-t-ethernet-transport-for-xpu-scale-up-systems/
@@ -168,9 +166,8 @@ See the [Docebo course category tree](docs/lms-catalog/docebo-course-categories.
 and the separate [Docebo catalog memberships](docs/lms-catalog/docebo-catalogs.md)
 for course placement in OCP Academy.
 
-Find the shared descriptions and poster in the
-[optics learning-plan folder](courses/optics/README.md). Each optics course
-has its own folder directly under `courses/`.
+Find the shared [optics learning-plan descriptions and poster](courses/introduction-to-emerging-optical-technologies/learning-plan/README.md)
+under Introduction to Emerging Optical Technologies.
 
 ## Install the AcademyWizard skill
 
