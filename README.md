@@ -52,6 +52,7 @@ It also includes the `academy-wizard` Codex skill used to author and rebuild cou
 | [Open Cluster Designs for AI](courses/open-cluster-designs-for-ai/README.md) | Interpret OCP cluster reference designs, trace building blocks into complete clusters, compare AI fabrics, and assemble deployment and operating evidence. |
 | [Open Data Center for AI](courses/open-data-center-for-ai/README.md) | Evaluate facility compatibility for AI infrastructure through structural loads, movement paths, row geometry, power, cooling, and compatibility with equipment from different suppliers. |
 | [Open Rack: Architecture, Power, Cooling and Deployment](courses/open-rack-architecture-power-cooling-deployment/README.md) | Follow equipment through ORv3 and Open Rack Wide: mechanical fit, power delivery, cooling and real rack designs. Four English modules, 63 minutes. |
+| [Open Switch Platform Architecture (OSPA) v0.8.0 — Onboarding a Switch Platform](courses/open-switch-platform-architecture/README.md) | Follow switch bring-up, inventory, telemetry, and firmware recovery while distinguishing specification requirements from design examples. |
 | [Open Systems for AI](courses/open-systems-for-ai/README.md) | Connect AI workload requirements to cluster architecture, physical infrastructure, modular IT building blocks, shared interfaces, and systems management. |
 | [Optical Circuit Switching for AI and Hyperscale Data Centers](courses/optical-circuit-switching-for-ai-and-hyperscale-data-centers/README.md) | Explore OCS mechanisms, deployment architectures, emerging AI uses and the open ecosystem behind optical networking. |
 | [OCP Project Deschutes](courses/project-deschutes-cdu-specification-v1-0/README.md) | Explore coolant distribution unit architecture, facility and technology cooling loops, performance requirements, controls, serviceability, and deployment considerations. |
@@ -137,6 +138,7 @@ courses/
   open-cluster-designs-for-ai/
   open-data-center-for-ai/
   open-rack-architecture-power-cooling-deployment/
+  open-switch-platform-architecture/
   open-systems-for-ai/
   optical-circuit-switching-for-ai-and-hyperscale-data-centers/
   project-deschutes-cdu-specification-v1-0/

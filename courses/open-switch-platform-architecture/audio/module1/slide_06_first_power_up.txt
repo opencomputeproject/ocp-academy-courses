@@ -1,0 +1,20 @@
+# pronunciation: BMC -> B M C; ASIC -> "/ˈeɪˌsɪk/" (AY-sick)
+# source: OSPA v0.8.0 §7.2
+# cue: watchdog_fallback | If the controller fails to bring up the Host
+# cue: default_timeout | The default timeout is five minutes
+# cue: host_already_on | If the watchdog expires while the Host is already powered on
+# cue: optics_held | The optics stay in reset
+# cue: first_power | When power arrives
+When power arrives, the baseboard management controller powers on automatically. The Host is initially powered off or held in reset by default. The hardware establishes those initial states before software has to make a decision.
+
+# cue: normal_trigger | The usual trigger comes from B M C software
+The usual trigger comes from B M C software. It starts the Host power-on sequence. If the controller fails to bring up the Host, a hardware watchdog provides another way to reach the same first activation. The default timeout is five minutes. In this example, that wait is compressed.
+
+# cue: power_good | When Host power-good is asserted
+When Host power-good is asserted, B M C software disables the watchdog. If the watchdog expires while the Host is already powered on, the Host power state stays as it is.
+
+# cue: first_activation | On first Host activation
+On first Host activation, hardware releases the switching "/ˈeɪˌsɪk/" from reset. The optics stay in reset until the Host's optics management software releases them. Those are separate outcomes, with a different owner for each.
+
+# cue: final_hold | Both bring-up paths
+Both bring-up paths lead to those same first-activation states. The B M C or the watchdog starts the Host. Hardware releases the forwarding chip, and Host software takes responsibility for releasing the optics.

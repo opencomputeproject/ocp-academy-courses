@@ -1,0 +1,19 @@
+# pronunciation: SMBIOS -> S M Bios; APE -> ape; IDPROM -> I D prom; I2C -> I squared C; SMBus -> S M bus; PSU -> P S U
+# source: OSPA v0.8.0 §§6.3, 9.2–9.3 and 9.5; Ying Xie, Summit Q&A, 14:57 https://www.youtube.com/watch?v=ldBNxQeHbv8&t=897s
+# cue: parent_ready | A parent exposes access to the devices below it
+# cue: optional_idprom | An entity without managed hardware
+# cue: summit_example | At the Summit, Ying Xie asked
+# cue: select_configuration | The product name selects the configuration
+The product name selects the configuration. The configuration describes the hardware tree, its controllers, and the settings to apply. At this point discovery has a description of the platform. It still needs to identify and initialize the devices on the actual switch.
+
+# cue: initialize_root | Start at the Root ape
+Start at the Root ape. Read its I D prom on the Host processor's embedded bus and initialize the root for the revision you find. A parent exposes access to the devices below it. Discovery follows each branch only after the parent is ready.
+
+# cue: initialize_child | In our example, the power supply is present
+In our example, the power supply is present. It contains hardware the platform manages, so its I D prom is required. The Host reads its type and revision and applies the matching configuration. An entity without managed hardware, such as a basic fan tray, can have optional identification memory.
+
+# cue: stable_link | Discovery publishes a stable device link
+Discovery publishes a stable device link. At the Summit, Ying Xie asked, “What if we create a symbolic link?” His example showed how software could find a transceiver by its front-panel location even when Linux assigns a different bus number. The specification requires stable links, and the service in our case follows one to the power supply.
+
+# cue: final_hold | The completed tree
+The completed tree shows what discovery initialized and how a service finds it. Product name selects the configuration. Each parent opens access to its children. The stable link gives the service a consistent endpoint.

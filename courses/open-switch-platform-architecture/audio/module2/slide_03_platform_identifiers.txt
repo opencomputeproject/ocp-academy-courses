@@ -1,0 +1,7 @@
+# pronunciation: SMBIOS -> S M Bios; IDPROM -> I D prom; APE -> ape; I2C -> I squared C; SMBus -> S M bus; BMC -> B M C
+# source: OSPA v0.8.0 §§6.3.1, 9.1–9.4
+Discovery starts with a product name that the Host can read before it knows the platform's buses. The Host gets that name from S M Bios and uses it to select the platform configuration. The same product name must appear in the Platform Identifier I D prom, a device that stays with the chassis or switch blade. Both the Host and the B M C need direct access to that platform identifier.
+
+The Root ape has a different identification job. An Atomic Platform Entity, or ape, is a unit that the platform software can track individually. The root is the starting point of that tree. Its identification memory is directly reachable on the Host processor's embedded I squared C or S M bus controller. The platform configuration tells the Host where to find it. The identity and revision read there tell discovery which root hardware it actually has.
+
+Together these identifiers answer three questions. Which configuration do we load? Which product name should the two sources agree on? Which revision of the root hardware do we initialize?

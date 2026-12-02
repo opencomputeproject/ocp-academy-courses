@@ -1,0 +1,8 @@
+# pronunciation: BMC -> B M C; ASIC -> "/ˈeɪˌsɪk/" (AY-sick); PSU -> P S U
+# source: OSPA v0.8.0 §§10.2.1–10.3; Tao Ren, Summit, 11:46 https://www.youtube.com/watch?v=ldBNxQeHbv8&t=706s
+# transcript spelling: “If the temperature goes beyond threshold, we just shut down ASIC power.”
+System fans establish a validated safe speed at a switch-level power cycle, before the thermal service takes over. Power supply fans are outside this system fan behavior. The fan watchdog starts disabled after that power cycle. During normal monitoring, the thermal service periodically services the watchdog. If an enabled watchdog expires, hardware restores a platform-validated safe system fan setting.
+
+The base specification also describes a remote-diode reference design for switching chip overheat protection. At the Summit, Tao Ren described its response this way. “If the temperature goes beyond threshold, we just shut down "/ˈeɪˌsɪk/" power.” That is an informative explanation of one thermal protection design.
+
+Now consider a major liquid leak on our hybrid-cooled switch. The base specification requires hardware to bring down the Host autonomously, even if Host or B M C software has stopped responding. The B M C remains powered on the auxiliary power domain and must log the incident and capture telemetry. In the team's scenario, a shutdown observation and the management record answer separate parts of the readiness question.
