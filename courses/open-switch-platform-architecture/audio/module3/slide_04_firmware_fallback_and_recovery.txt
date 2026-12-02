@@ -1,0 +1,18 @@
+# pronunciation: BMC -> B M C; A/B -> A and B; POST -> post; SEL -> S E L
+# source: OSPA v0.8.0 §§11.2–11.3, 13.1
+# cue: multiple_update_paths | The base specification requires multiple update paths
+# cue: diagnostic_evidence | For diagnosis, look for the last captured
+# cue: routine_update | The Host performs the routine update
+The Host performs the routine update. It reaches the device's firmware storage through the primary update path. The team then asks what would still be available if the updated image became unusable.
+
+# cue: fallback_image | Critical firmware needs a validated fallback image
+Critical firmware needs a validated fallback image. Banks A and B are one way to provide the required redundancy. An equivalent design can meet the same requirement. The fallback is a second option at the image level.
+
+# cue: host_boot_failure | Now suppose the fallback can't restore Host boot
+Now suppose the fallback can't restore Host boot. In our simulation, the Host can no longer run its normal update tools. The base specification requires multiple update paths for critical firmware, so the design has to preserve another way to reach it.
+
+# cue: independent_bmc_path | The B M C has direct hardware access
+The B M C has direct hardware access to the Host boot flash. That access lets it recover firmware when the Host is unavailable. For diagnosis, look for the last captured power-on self-test stage and any relevant, timestamped System Event Log entry. Those are observations you can use to reason about the stall.
+
+# cue: final_hold | Record the two safeguards separately
+Record the two safeguards separately. A validated fallback protects against losing the primary image. Independent access lets recovery proceed even when the Host's own tools are out of reach. Both matter in a firmware handoff.

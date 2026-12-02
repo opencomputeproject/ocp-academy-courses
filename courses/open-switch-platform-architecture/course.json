@@ -1,0 +1,1404 @@
+{
+  "style": "Slides",
+  "authoring_renderer": "render_course.py",
+  "course_slug": "ospa-v080-onboarding-a-switch-platform",
+  "course_title": "Open Switch Platform Architecture (OSPA) v0.8.0 — Onboarding a Switch Platform",
+  "course_subtitle": "Bring up, discover, monitor, and recover a switch platform",
+  "language": "en-US",
+  "audience_level": "introductory technical",
+  "target_duration_minutes": 32,
+  "spec_version_chip": "Base Specification v0.8.0 · November 2026",
+  "tagline": "Community-driven Hyperscale Innovation for All",
+  "scorm": {
+    "version": "1.2",
+    "organization": "multi-sco",
+    "include_home_sco": true,
+    "expected_sco_count": 4
+  },
+  "brand": {
+    "primary_color": "#8DC63F",
+    "primary_color_dark": "#6FA030",
+    "gray": "#5F6062",
+    "academy_logo": "ocp_academy_white.svg",
+    "motion_intro_logo": "ocp_academy_white.svg",
+    "badge_text": "OSPA",
+    "course_logo": "ospa-course-mark.png"
+  },
+  "index_show_module_status": false,
+  "index_module_links": false,
+  "index_navigation_instruction": "Use the LMS syllabus to launch a module.",
+  "index_start": {
+    "enabled": true,
+    "label": "Start with MODULE 1",
+    "navigation": "direct"
+  },
+  "narration": {
+    "engine": "elevenlabs",
+    "voice_id": "bbGtsRRKUfYO634UxSjz",
+    "voice_name": "Leo",
+    "model_id": "eleven_v4",
+    "model_policy": "stable",
+    "speed": 1.18,
+    "teaching_video_mode": "narration-synchronized",
+    "delivery": {
+      "format": "mp3",
+      "approved": true,
+      "bitrate_kbps": 96,
+      "sample_rate_hz": 44100,
+      "channels": 1,
+      "bitrate_mode": "CBR"
+    }
+  },
+  "sources": [
+    {
+      "kind": "spec",
+      "title": "OSPA v0.8.0 Base Specification",
+      "url": "https://www.opencompute.org/wp-content/uploads/2026/12/OCP_OSPA_Spec_v_0.8.0-FINAL.pdf"
+    },
+    {
+      "kind": "summit_video",
+      "title": "Switch Platform Architecture: A Unified Network Switch Platform Reference Design",
+      "url": "https://www.youtube.com/watch?v=ldBNxQeHbv8"
+    }
+  ],
+  "modules": [
+    {
+      "id": 1,
+      "title": "Who manages the switch, and what resets?",
+      "subtitle": "BMC and Host responsibilities, power sequencing, and reset scope",
+      "slides": [
+        {
+          "id": 1,
+          "title": "Who manages the switch, and what resets?",
+          "type": "title",
+          "audio": {
+            "script_file": "audio/module1/slide_01_bring_up_and_reset.txt",
+            "wav_file": "audio/module1/slide_01_bring_up_and_reset.wav",
+            "delivery_file": "audio/module1/slide_01_bring_up_and_reset.mp3"
+          },
+          "transcript": "Welcome to Open Switch Platform Architecture. A data center integration team has a new switch on the bench. The team needs to bring it up, find its devices, and prove that it can recover before handing it over to operations. Start with the first power-up. Which decisions belong to the baseboard management controller, or BMC? Which belong to the Host? And if the team resets the Host processor, what should keep running?",
+          "subtitle": "BMC and Host responsibilities, power sequencing, and reset scope",
+          "module_number": 1,
+          "slug": "bring-up-and-reset"
+        },
+        {
+          "id": 2,
+          "title": "From first power to a supported handoff",
+          "type": "course_overview",
+          "audio": {
+            "script_file": "audio/module1/slide_02_course_overview.txt",
+            "wav_file": "audio/module1/slide_02_course_overview.wav",
+            "delivery_file": "audio/module1/slide_02_course_overview.mp3"
+          },
+          "transcript": "Our main reference is the Open Switch Platform Architecture Base Specification, version 0.8.0. You'll find the full specification here. Open Switch Platform Architecture, or OSPA, is also a workstream under the OCP Networking Project, where the community can follow the work and contribute.\n\nAt the 2026 OCP Global Summit, Microsoft engineer Ying Xie put it simply. “Hardware has different forms and shapes.” A common way to describe the platform lets teams reuse management software across those designs. The base specification defines behavior for the switch platform layer. Routing protocols and forwarding management sit outside that scope.\n\nYou'll follow the integration team from power-up to inventory and health checks, then through a simulated firmware recovery. Each step asks what the specification requires and what evidence would support the team's handoff.",
+          "reference_links": [
+            {
+              "label": "OSPA workstream",
+              "url": "https://www.opencompute.org/projects/networking/open-switch-platform-architecture/"
+            },
+            {
+              "label": "Full OCP Global Summit recording",
+              "url": "https://www.youtube.com/watch?v=ldBNxQeHbv8"
+            }
+          ],
+          "chips": [
+            {
+              "icon": "clock",
+              "text": "32 minutes"
+            },
+            {
+              "icon": "modules",
+              "text": "3 modules"
+            },
+            {
+              "icon": "spec",
+              "text": "Read the OSPA v0.8.0 Base Specification",
+              "url": "https://www.opencompute.org/wp-content/uploads/2026/12/OCP_OSPA_Spec_v_0.8.0-FINAL.pdf"
+            }
+          ],
+          "modules_listed": [
+            "Who manages the switch, and what resets?",
+            "Discover hardware and verify telemetry",
+            "Recover firmware and review security scope"
+          ],
+          "subtitle": "“Hardware has different forms and shapes.” — Ying Xie, OCP Global Summit",
+          "slug": "course-overview"
+        },
+        {
+          "id": 3,
+          "title": "Who shaped the specification?",
+          "type": "content_diagram",
+          "audio": {
+            "script_file": "audio/module1/slide_03_acknowledgements.txt",
+            "wav_file": "audio/module1/slide_03_acknowledgements.wav",
+            "delivery_file": "audio/module1/slide_03_acknowledgements.mp3"
+          },
+          "transcript": "Alibaba Cloud, Meta, and Microsoft contributed the base specification to OCP. The workstream thanks nine additional organizations for feedback and contributions. Their colleagues helped review the design across organizations building very different switches. You'll find the individual acknowledgements in the specification.\n\nAt the Summit, the presenters illustrated that variety with actual platforms. One was the Minipack3N, designed by Meta and manufactured by Accton, with FBOSS support. Another was the Micas Bailly switch with SONiC support. The Summit examples show the kinds of platforms builders are working with. Our onboarding exercise uses a fictional switch so we can apply the requirements to a clean example.",
+          "reference_links": [
+            {
+              "label": "§2.2 · PDF p. 6",
+              "url": "https://www.opencompute.org/wp-content/uploads/2026/12/OCP_OSPA_Spec_v_0.8.0-FINAL.pdf#page=6"
+            },
+            {
+              "label": "Summit recording · 9:02",
+              "url": "https://www.youtube.com/watch?v=ldBNxQeHbv8&t=542s"
+            },
+            {
+              "label": "Minipack3N · public FBOSS configuration",
+              "url": "https://github.com/meta/fboss/blob/main/fboss/configs/platforms/accton/minipack3n/platform_stack/platform_manager.json"
+            },
+            {
+              "label": "Micas Bailly · vendor alignment announcement",
+              "url": "https://246958091.hs-sites-na2.com/micas-bailly-switch-is-now-ospa-aligned"
+            },
+            {
+              "label": "Nexthop AI · OSPA and NOS support",
+              "url": "https://nexthop.ai/blog/sonic-fboss-and-the-bring-your-own-network-operating-system-era/"
+            }
+          ],
+          "section_label": "Acknowledgements",
+          "subtitle": "Specification contributors · Alibaba Cloud, Meta, and Microsoft",
+          "show_context_note": true,
+          "figure": {
+            "path": "figures/acknowledgements.png",
+            "alt": "Organizations acknowledged in §2.2 for feedback and contributions: Accton, Arista, Celestica, Cisco, Data Touch Innovative Technologies (DTI), Micas, Nexthop, NVIDIA, and Wistron.",
+            "caption": "The published acknowledgements credit individuals as well as organizations."
+          },
+          "slug": "acknowledgements"
+        },
+        {
+          "id": 4,
+          "title": "How to read an OSPA claim",
+          "type": "content_bullets",
+          "audio": {
+            "script_file": "audio/module1/slide_04_reading_requirements.txt",
+            "wav_file": "audio/module1/slide_04_reading_requirements.wav",
+            "delivery_file": "audio/module1/slide_04_reading_requirements.mp3"
+          },
+          "transcript": "When a design decision comes up, start with the language in the specification. Must or shall marks a requirement. Should marks a recommendation. May identifies an option. When a clause invites the customer to choose and gives a default, that default applies when the customer leaves the decision open.\n\nConsider the out-of-band management ports. The platform must have two. If the customer leaves the configuration open, the body of the specification calls for two one-gigabit RJ45 ports. The wiring diagram shows one way to realize that choice. It's labeled reference design, so treat it as informative and cite the governing clause for the default.\n\nOur team begins with the power supply input. The customer must specify the input type and voltage range for the rack. That clause gives the team a question to resolve with the customer before first power.",
+          "reference_links": [
+            {
+              "label": "§4.1 · PDF pp. 7–8",
+              "url": "https://www.opencompute.org/wp-content/uploads/2026/12/OCP_OSPA_Spec_v_0.8.0-FINAL.pdf#page=7"
+            },
+            {
+              "label": "§7.1 · PDF pp. 12–13",
+              "url": "https://www.opencompute.org/wp-content/uploads/2026/12/OCP_OSPA_Spec_v_0.8.0-FINAL.pdf#page=12"
+            },
+            {
+              "label": "§8.1 · PDF pp. 14–17",
+              "url": "https://www.opencompute.org/wp-content/uploads/2026/12/OCP_OSPA_Spec_v_0.8.0-FINAL.pdf#page=14"
+            }
+          ],
+          "section_label": "Reading the specification",
+          "mobile_scroll": true,
+          "bullets": [
+            {
+              "bold_lead": "Requirement:",
+              "text": "Must or shall. A platform must supply two out-of-band management ports."
+            },
+            {
+              "bold_lead": "Recommendation or option:",
+              "text": "Should recommends a design. May permits a choice."
+            },
+            {
+              "bold_lead": "Default if unspecified:",
+              "text": "If the customer leaves port configuration open, provide two 1 Gb/s RJ45 ports."
+            },
+            {
+              "bold_lead": "Customer input:",
+              "text": "Confirm the PSU input type and voltage range. There is no specification default."
+            },
+            {
+              "bold_lead": "Informative example:",
+              "text": "A reference design illustrates an implementation. The governing clause sets the requirement."
+            }
+          ],
+          "slug": "reading-requirements"
+        },
+        {
+          "id": 5,
+          "title": "The BMC supervises and the Host manages devices",
+          "type": "content_two_column",
+          "audio": {
+            "script_file": "audio/module1/slide_05_bmc_host_roles.txt",
+            "wav_file": "audio/module1/slide_05_bmc_host_roles.wav",
+            "delivery_file": "audio/module1/slide_05_bmc_host_roles.mp3"
+          },
+          "transcript": "Think about which software can run at each stage of a switch's life. In the In-Host model, the baseboard management controller supervises bring-up and power, helps with leak protection, and provides access for diagnosis and recovery. The Host runs the normal platform services. It discovers inventory, collects environmental readings, adjusts fan speed, and manages routine firmware updates.\n\nThe Host reaches many of those devices through an input-output bridge implemented in a field-programmable gate array, or FPGA. The bridge connects to the Host processor over PCI Express. It groups controllers that give platform software access to sensors, fans, identification memory, and flash. That common arrangement makes it easier to reuse the software that manages them.\n\nOut-of-band Ethernet gives both subsystems a management path independent of the switch data plane. The team can use that path to look for bring-up evidence before the switch starts carrying data traffic.",
+          "reference_links": [
+            {
+              "label": "§§6–6.2 · PDF pp. 9–11",
+              "url": "https://www.opencompute.org/wp-content/uploads/2026/12/OCP_OSPA_Spec_v_0.8.0-FINAL.pdf#page=9"
+            },
+            {
+              "label": "OSPA Summit deck · p. 6",
+              "url": "https://www.dropbox.com/scl/fi/rgwn2e3wtvkrcv8ktfloh/Switch-Platform-Architecture-A-Unified-Network-Switch-Platform-Reference-Design.pdf?raw=1&rlkey=7563bo5wgajqbgbl9yanvo71y#page=6"
+            }
+          ],
+          "section_label": "In-Host architecture",
+          "mobile_scroll": true,
+          "bullets": [
+            {
+              "bold_lead": "BMC:",
+              "text": "Supervises bring-up and power, assists with leak protection, and provides diagnostic and recovery access."
+            },
+            {
+              "bold_lead": "Host:",
+              "text": "Runs normal inventory, telemetry, thermal control and firmware services."
+            },
+            {
+              "bold_lead": "I/O bridge:",
+              "text": "The Host uses a PCIe-connected IOB FPGA to reach platform devices."
+            },
+            {
+              "bold_lead": "Out-of-band access:",
+              "text": "The management path operates independently of the data plane."
+            }
+          ],
+          "figure": {
+            "path": "figures/platform-layer.svg",
+            "alt": "The network operating system contains platform services and drivers alongside data-plane services, SAI and ASIC SDKs. Below it, each column shows its respective hardware.",
+            "caption": "Platform management and data-plane responsibilities occupy different parts of the switch stack. Adapted from the OSPA Summit presentation.",
+            "source": "svg_inline"
+          },
+          "slug": "bmc-host-roles"
+        },
+        {
+          "id": 6,
+          "title": "What happens at first power-up?",
+          "type": "content_diagram",
+          "audio": {
+            "script_file": "audio/module1/slide_06_first_power_up.txt",
+            "wav_file": "audio/module1/slide_06_first_power_up.wav",
+            "delivery_file": "audio/module1/slide_06_first_power_up.mp3",
+            "animation_cues": [
+              {
+                "id": "first_power",
+                "spoken_anchor": "When power arrives",
+                "start_seconds": 0.0,
+                "visual": "BMC powers on. Host is off or held in reset.",
+                "matched_anchor_words": 3,
+                "anchor_words": 3
+              },
+              {
+                "id": "normal_trigger",
+                "spoken_anchor": "The usual trigger comes from B M C software",
+                "start_seconds": 12.72,
+                "visual": "Show the usual BMC software trigger.",
+                "matched_anchor_words": 7,
+                "anchor_words": 7
+              },
+              {
+                "id": "watchdog_fallback",
+                "spoken_anchor": "If the controller fails to bring up the Host",
+                "start_seconds": 17.74,
+                "visual": "Reveal the alternate hardware watchdog route.",
+                "matched_anchor_words": 9,
+                "anchor_words": 9
+              },
+              {
+                "id": "default_timeout",
+                "spoken_anchor": "The default timeout is five minutes",
+                "start_seconds": 24.12,
+                "visual": "Show the five-minute default and mark time as compressed.",
+                "matched_anchor_words": 6,
+                "anchor_words": 6
+              },
+              {
+                "id": "power_good",
+                "spoken_anchor": "When Host power-good is asserted",
+                "start_seconds": 28.08,
+                "visual": "BMC software disables the watchdog at Host power-good.",
+                "matched_anchor_words": 6,
+                "anchor_words": 6
+              },
+              {
+                "id": "host_already_on",
+                "spoken_anchor": "If the watchdog expires while the Host is already powered on",
+                "start_seconds": 33.22,
+                "visual": "Show the unchanged Host state if the watchdog expires after power-on.",
+                "matched_anchor_words": 11,
+                "anchor_words": 11
+              },
+              {
+                "id": "first_activation",
+                "spoken_anchor": "On first Host activation",
+                "start_seconds": 38.82,
+                "visual": "Converge on first Host activation. Hardware releases the ASIC.",
+                "matched_anchor_words": 4,
+                "anchor_words": 4
+              },
+              {
+                "id": "optics_held",
+                "spoken_anchor": "The optics stay in reset",
+                "start_seconds": 43.4,
+                "visual": "Keep optics in reset pending Host optics management.",
+                "matched_anchor_words": 5,
+                "anchor_words": 5
+              },
+              {
+                "id": "final_hold",
+                "spoken_anchor": "Both bring-up paths",
+                "start_seconds": 50.8,
+                "visual": "Hold both paths and the separate ASIC and optics states.",
+                "matched_anchor_words": 4,
+                "anchor_words": 4
+              }
+            ],
+            "animation_timing": {
+              "duration_seconds": 62.511,
+              "timebase": "paced WAV seconds, local speech alignment",
+              "wav_sha256": "da7d4aac5e48d66be26ee00784126e3b8606fd1c282736a512126a2b7815e589",
+              "delivery_sha256": "3d1d26894bd8dd7e4b6329971d236fc9876d96e1e1ecf3d9e352ac2511451a59"
+            }
+          },
+          "transcript": "When power arrives, the baseboard management controller powers on automatically. The Host is initially powered off or held in reset by default. The hardware establishes those initial states before software has to make a decision.\n\nThe usual trigger comes from BMC software. It starts the Host power-on sequence. If the controller fails to bring up the Host, a hardware watchdog provides another way to reach the same first activation. The default timeout is five minutes. In this example, that wait is compressed.\n\nWhen Host power-good is asserted, BMC software disables the watchdog. If the watchdog expires while the Host is already powered on, the Host power state stays as it is.\n\nOn first Host activation, hardware releases the switching ASIC from reset. The optics stay in reset until the Host's optics management software releases them. Those are separate outcomes, with a different owner for each.\n\nBoth bring-up paths lead to those same first-activation states. The BMC or the watchdog starts the Host. Hardware releases the forwarding chip, and Host software takes responsibility for releasing the optics.",
+          "reference_links": [
+            {
+              "label": "§7.2 · PDF pp. 13–14",
+              "url": "https://www.opencompute.org/wp-content/uploads/2026/12/OCP_OSPA_Spec_v_0.8.0-FINAL.pdf#page=13"
+            }
+          ],
+          "section_label": "Power sequencing",
+          "figure": {
+            "path": "figures/first-power.mp4",
+            "alt": "The BMC powers on. Either BMC software or the hardware watchdog starts the Host. The ASIC leaves reset while optics wait for Host software.",
+            "caption": "Two paths can start the Host. Hardware releases the switching ASIC. Host optics management releases the optics.",
+            "poster": "figures/first-power.png",
+            "media_type": "video",
+            "source": "custom",
+            "sync_to_narration": true,
+            "autoplay": false,
+            "loop": false,
+            "muted": true,
+            "duration_seconds": 62.5
+          },
+          "caption": "",
+          "slug": "first-power-up"
+        },
+        {
+          "id": 7,
+          "title": "Choose the scope of a reset or power cycle",
+          "type": "content_table",
+          "audio": {
+            "script_file": "audio/module1/slide_07_reset_scope.txt",
+            "wav_file": "audio/module1/slide_07_reset_scope.wav",
+            "delivery_file": "audio/module1/slide_07_reset_scope.mp3"
+          },
+          "transcript": "When someone asks for a reset, identify the domain before interpreting the result. The BMC can power cycle the whole switch, including itself. It can cycle the Host processor together with the switching chip and transceivers. It can also cycle the Host processor alone while leaving the data plane powered. The always-on power-control logic gives both the Host and BMC a timed power-cycle operation that automatically restores power.\n\nOur integration team is observing a Host processor reset after the switching ASIC has left reset. Forwarding must continue unaffected. If needed, the reset may reach the ASIC's PCI Express interface. A chip-level ASIC reset as a consequence of the Host processor reset is prohibited. A Host-initiated processor reset also preserves ongoing BMC operations.\n\nThe team's log names the operation and the components it reached. It records forwarding behavior and which management functions remained available. The operation's scope is what makes those observations meaningful.",
+          "reference_links": [
+            {
+              "label": "§7.3 · PDF p. 14",
+              "url": "https://www.opencompute.org/wp-content/uploads/2026/12/OCP_OSPA_Spec_v_0.8.0-FINAL.pdf#page=14"
+            }
+          ],
+          "section_label": "Reset scope",
+          "mobile_scroll": true,
+          "subtitle": "The always-on power-control logic provides timed power cycles for both the BMC and Host.",
+          "columns": [
+            "Operation",
+            "Scope",
+            "Expected result"
+          ],
+          "rows": [
+            [
+              "Full switch power cycle",
+              "BMC and Host",
+              "The switch restarts, including its data plane."
+            ],
+            [
+              "Host and data plane power cycle",
+              "Host CPU, ASIC and optics",
+              "The BMC can cycle the Host and its data plane together."
+            ],
+            [
+              "Host CPU-only power cycle",
+              "Host CPU",
+              "The data plane stays powered."
+            ],
+            [
+              "Host CPU reset",
+              "Host CPU. ASIC PCIe reset is allowed if needed.",
+              "After ASIC reset release, forwarding stays unaffected. An ASIC chip-level reset caused by the CPU reset is prohibited."
+            ]
+          ],
+          "slug": "reset-scope"
+        },
+        {
+          "id": 8,
+          "title": "What the bring-up log should show",
+          "type": "takeaways",
+          "audio": {
+            "script_file": "audio/module1/slide_08_bring_up_takeaways.txt",
+            "wav_file": "audio/module1/slide_08_bring_up_takeaways.wav",
+            "delivery_file": "audio/module1/slide_08_bring_up_takeaways.mp3"
+          },
+          "transcript": "Your first-power record should make several things traceable. Record the initial state of the BMC and Host, which trigger started the Host, and how hardware and Host optics software handled their separate resets. If the team exercises the fallback, capture when the hardware watchdog took effect. For a Host processor reset, record forwarding and which paths stayed available.\n\nAs you review the record, keep the observation and its governing clause together. A reference diagram can explain an implementation. A requirement in the body of OSPA gives you the behavior to compare against what happened on your switch.",
+          "items": [
+            "Record initial BMC and Host power states and the path that activated the Host.",
+            "Identify who releases the switching ASIC and who releases the optics.",
+            "Identify the exact reset or power cycle before judging its effects.",
+            "Compare observations against the governing clause in v0.8.0."
+          ],
+          "slug": "bring-up-takeaways"
+        },
+        {
+          "id": 9,
+          "title": "Knowledge check · Bring-up and reset",
+          "type": "knowledge_check",
+          "audio": {
+            "script_file": "audio/module1/slide_09_knowledge_check.txt",
+            "wav_file": "audio/module1/slide_09_knowledge_check.wav",
+            "delivery_file": "audio/module1/slide_09_knowledge_check.mp3"
+          },
+          "transcript": "Take a moment to check how you reason about the first boot and the reset that follows. Choose one response for the first question. In the second, select every outcome that fits the reset scope. Submit an attempt on both questions to continue. Every submitted attempt counts, and you can retry after reading the feedback. Think about which actions hardware can take on its own and which components are inside each reset boundary.",
+          "questions": [
+            {
+              "prompt": "BMC software fails to initiate first Host power-on. What provides the fallback?",
+              "multiple": false,
+              "choices": [
+                {
+                  "id": "1",
+                  "text": "The hardware Host bring-up watchdog fires at its five-minute default timeout.",
+                  "correct": true
+                },
+                {
+                  "id": "2",
+                  "text": "Host optics software releases the optics and starts the Host.",
+                  "correct": false,
+                  "feedback_incorrect": "Host optics software runs after Host activation. It owns the optics reset release."
+                },
+                {
+                  "id": "3",
+                  "text": "The fan watchdog starts the Host at its timeout.",
+                  "correct": false,
+                  "feedback_incorrect": "The fan watchdog protects system cooling. Host activation has a separate watchdog."
+                },
+                {
+                  "id": "4",
+                  "text": "The Host firmware restarts the BMC and triggers first power-on.",
+                  "correct": false,
+                  "feedback_incorrect": "The Host is still off or in reset. The hardware bring-up watchdog can act in that state."
+                }
+              ],
+              "feedback_correct": "Correct. The hardware Host bring-up watchdog can activate the Host when BMC software does not.",
+              "id": "m1_q1",
+              "feedback_incorrect": "Check which hardware can activate the Host when BMC software fails to start it."
+            },
+            {
+              "prompt": "The switching ASIC has left reset. Which statements apply to a subsequent Host CPU reset? Select all that apply.",
+              "multiple": true,
+              "choices": [
+                {
+                  "id": "1",
+                  "text": "The forwarding engine remains unaffected.",
+                  "correct": true
+                },
+                {
+                  "id": "2",
+                  "text": "An ASIC PCIe-level reset is permitted if needed.",
+                  "correct": true
+                },
+                {
+                  "id": "3",
+                  "text": "The ASIC must also receive a chip-level reset.",
+                  "correct": false
+                },
+                {
+                  "id": "4",
+                  "text": "The BMC must restart as part of the Host CPU reset.",
+                  "correct": false
+                }
+              ],
+              "feedback_correct": "Correct. Section 7.3 preserves forwarding and allows an ASIC PCIe-level reset if needed.",
+              "feedback_incorrect": "Check where the reset can reach. Forwarding remains unaffected. PCIe-level ASIC reset is allowed if needed. An ASIC chip-level reset is prohibited as a consequence of this Host CPU reset. A Host-initiated CPU reset preserves BMC operation.",
+              "id": "m1_q2"
+            }
+          ],
+          "subtitle": "Submit an answer to each question. Review the feedback and retry as needed.",
+          "slug": "knowledge-check"
+        },
+        {
+          "id": 10,
+          "title": "Up next · Inventory and telemetry",
+          "type": "up_next",
+          "audio": {
+            "script_file": "audio/module1/slide_10_up_next.txt",
+            "wav_file": "audio/module1/slide_10_up_next.wav",
+            "delivery_file": "audio/module1/slide_10_up_next.mp3"
+          },
+          "transcript": "Thanks for finishing module one. You've established which subsystem owns each operation and what the team expects to see at first power and during a processor reset. Carry those observations into the next module. There, the Host reads the platform's identity, loads its configuration, and discovers the devices the team will need to monitor.",
+          "next_module_number": 2,
+          "next_module_title": "Discover hardware and verify telemetry",
+          "slug": "up-next",
+          "thank_you_message": "Thank you for completing Module 1. You can now trace first power-up and explain the scope of a Host reset."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Discover hardware and verify telemetry",
+      "subtitle": "Platform identity, hot-plug inventory, and environmental monitoring",
+      "slides": [
+        {
+          "id": 1,
+          "title": "Discover hardware and verify telemetry",
+          "type": "title",
+          "audio": {
+            "script_file": "audio/module2/slide_01_inventory_and_telemetry.txt",
+            "wav_file": "audio/module2/slide_01_inventory_and_telemetry.wav",
+            "delivery_file": "audio/module2/slide_01_inventory_and_telemetry.mp3"
+          },
+          "transcript": "The Host has booted. The integration team now has to prove it can reliably find and monitor the devices inside this particular switch. We'll follow discovery from the first platform identifier to a power supply reading. Then we'll replace a power supply and check which part of the inventory changes. The final step is to ask what the switch can do to protect itself if the software that normally monitors it stalls.",
+          "subtitle": "Platform identity, hot-plug inventory, and environmental monitoring",
+          "module_number": 2,
+          "slug": "inventory-and-telemetry"
+        },
+        {
+          "id": 2,
+          "title": "From a product name to a healthy device",
+          "type": "objectives",
+          "audio": {
+            "script_file": "audio/module2/slide_02_objectives.txt",
+            "wav_file": "audio/module2/slide_02_objectives.wav",
+            "delivery_file": "audio/module2/slide_02_objectives.mp3"
+          },
+          "transcript": "By the end of this module, you'll be able to tell which identifier selects the platform configuration and which identifiers tell discovery what hardware it found. You'll also be able to explain why a parent has to be ready before discovery can reach a child.\n\nFollow that relationship into a hot-plug event. You'll decide when the software can access a replacement module, which part of the tree it needs to revisit, and how a platform service finds the resulting telemetry. The final distinction is between sensing a condition and acting on it. Normal software control and the autonomous protection path give the team different evidence to check.",
+          "objectives": [
+            "Identify the product name and hardware revision that drive discovery.",
+            "Trace a device through a tree of Atomic Platform Entities.",
+            "Apply presence checks and targeted re-enumeration after hot-plug.",
+            "Trace telemetry and recognize the switch’s autonomous protection actions."
+          ],
+          "slug": "objectives"
+        },
+        {
+          "id": 3,
+          "title": "Three identifiers with different jobs",
+          "type": "content_grid",
+          "audio": {
+            "script_file": "audio/module2/slide_03_platform_identifiers.txt",
+            "wav_file": "audio/module2/slide_03_platform_identifiers.wav",
+            "delivery_file": "audio/module2/slide_03_platform_identifiers.mp3"
+          },
+          "transcript": "Discovery starts with a product name that the Host can read before it knows the platform's buses. The Host gets that name from SMBIOS and uses it to select the platform configuration. The same product name must appear in the Platform Identifier IDPROM, a device that stays with the chassis or switch blade. Both the Host and the BMC need direct access to that platform identifier.\n\nThe Root APE has a different identification job. An Atomic Platform Entity, or APE, is a unit that the platform software can track individually. The root is the starting point of that tree. Its identification memory is directly reachable on the Host processor's embedded I²C or SMBus controller. The platform configuration tells the Host where to find it. The identity and revision read there tell discovery which root hardware it actually has.\n\nTogether these identifiers answer three questions. Which configuration do we load? Which product name should the two sources agree on? Which revision of the root hardware do we initialize?",
+          "reference_links": [
+            {
+              "label": "§6.3.1 · PDF p. 11",
+              "url": "https://www.opencompute.org/wp-content/uploads/2026/12/OCP_OSPA_Spec_v_0.8.0-FINAL.pdf#page=11"
+            },
+            {
+              "label": "§§9.1–9.4 · PDF pp. 23–26",
+              "url": "https://www.opencompute.org/wp-content/uploads/2026/12/OCP_OSPA_Spec_v_0.8.0-FINAL.pdf#page=23"
+            }
+          ],
+          "section_label": "Platform identity",
+          "grid_cols": 3,
+          "mobile_scroll": true,
+          "cards": [
+            {
+              "title": "SMBIOS product name",
+              "body": "Selects the platform configuration before discovery knows the platform buses."
+            },
+            {
+              "title": "Platform Identifier IDPROM",
+              "body": "Stores the matching product name on chassis or blade hardware. The Host and BMC can reach it directly."
+            },
+            {
+              "title": "Root APE IDPROM",
+              "body": "Identifies root hardware type and revision. The Host processor reaches it directly over embedded I²C or SMBus.",
+              "easter_egg": "I’m going bananas for Root APE"
+            }
+          ],
+          "slug": "platform-identifiers"
+        },
+        {
+          "id": 4,
+          "title": "Build the inventory from the root",
+          "type": "content_diagram",
+          "audio": {
+            "script_file": "audio/module2/slide_04_inventory_from_the_root.txt",
+            "wav_file": "audio/module2/slide_04_inventory_from_the_root.wav",
+            "delivery_file": "audio/module2/slide_04_inventory_from_the_root.mp3",
+            "animation_cues": [
+              {
+                "id": "select_configuration",
+                "spoken_anchor": "The product name selects the configuration",
+                "start_seconds": 0.0,
+                "visual": "Match the product name to the platform configuration.",
+                "matched_anchor_words": 6,
+                "anchor_words": 6
+              },
+              {
+                "id": "initialize_root",
+                "spoken_anchor": "Start at the Root ape",
+                "start_seconds": 14.46,
+                "visual": "Read the Root APE IDPROM and initialize that revision.",
+                "matched_anchor_words": 5,
+                "anchor_words": 5
+              },
+              {
+                "id": "parent_ready",
+                "spoken_anchor": "A parent exposes access to the devices below it",
+                "start_seconds": 21.62,
+                "visual": "Reveal the downstream branch when the parent is ready.",
+                "matched_anchor_words": 9,
+                "anchor_words": 9
+              },
+              {
+                "id": "initialize_child",
+                "spoken_anchor": "In our example, the power supply is present",
+                "start_seconds": 28.24,
+                "visual": "Confirm the managed PSU is present, then read its type and revision.",
+                "matched_anchor_words": 8,
+                "anchor_words": 8
+              },
+              {
+                "id": "optional_idprom",
+                "spoken_anchor": "An entity without managed hardware",
+                "start_seconds": 39.04,
+                "visual": "Mark identification memory optional for an APE without software-managed hardware.",
+                "matched_anchor_words": 5,
+                "anchor_words": 5
+              },
+              {
+                "id": "stable_link",
+                "spoken_anchor": "Discovery publishes a stable device link",
+                "start_seconds": 44.68,
+                "visual": "Publish the stable device link for the platform service.",
+                "matched_anchor_words": 6,
+                "anchor_words": 6
+              },
+              {
+                "id": "summit_example",
+                "spoken_anchor": "At the Summit, Ying Xie asked",
+                "start_seconds": 47.38,
+                "visual": "Keep the stable-link mapping visible through the Summit example.",
+                "matched_anchor_words": 4,
+                "anchor_words": 6
+              },
+              {
+                "id": "final_hold",
+                "spoken_anchor": "The completed tree",
+                "start_seconds": 63.22,
+                "visual": "Hold the completed, illustrative tree and stable endpoint.",
+                "matched_anchor_words": 3,
+                "anchor_words": 3
+              }
+            ],
+            "animation_timing": {
+              "duration_seconds": 75.191,
+              "timebase": "paced WAV seconds, local speech alignment",
+              "wav_sha256": "b74cd8dc4df416cea5e755c8f40c8cb0f2b2bfd7759d441b2565334c14458c7e",
+              "delivery_sha256": "af14c21326e1fd441c3478500d41b5af56a3db0fa568a91e4f483445946dfde9"
+            }
+          },
+          "transcript": "The product name selects the configuration. The configuration describes the hardware tree, its controllers, and the settings to apply. At this point discovery has a description of the platform. It still needs to identify and initialize the devices on the actual switch.\n\nStart at the Root APE. Read its IDPROM on the Host processor's embedded bus and initialize the root for the revision you find. A parent exposes access to the devices below it. Discovery follows each branch only after the parent is ready.\n\nIn our example, the power supply is present. It contains hardware the platform manages, so its IDPROM is required. The Host reads its type and revision and applies the matching configuration. An entity without managed hardware, such as a basic fan tray, can have optional identification memory.\n\nDiscovery publishes a stable device link. At the Summit, Ying Xie asked, “What if we create a symbolic link?” His example showed how software could find a transceiver by its front-panel location even when Linux assigns a different bus number. The specification requires stable links, and the service in our case follows one to the power supply.\n\nThe completed tree shows what discovery initialized and how a service finds it. Product name selects the configuration. Each parent opens access to its children. The stable link gives the service a consistent endpoint.",
+          "reference_links": [
+            {
+              "label": "§6.3 · PDF pp. 11–12",
+              "url": "https://www.opencompute.org/wp-content/uploads/2026/12/OCP_OSPA_Spec_v_0.8.0-FINAL.pdf#page=11"
+            },
+            {
+              "label": "§§9.2–9.3 · PDF pp. 24–25",
+              "url": "https://www.opencompute.org/wp-content/uploads/2026/12/OCP_OSPA_Spec_v_0.8.0-FINAL.pdf#page=24"
+            },
+            {
+              "label": "§9.6 · PDF pp. 26–28",
+              "url": "https://www.opencompute.org/wp-content/uploads/2026/12/OCP_OSPA_Spec_v_0.8.0-FINAL.pdf#page=26"
+            },
+            {
+              "label": "§14 · PDF pp. 35–38",
+              "url": "https://www.opencompute.org/wp-content/uploads/2026/12/OCP_OSPA_Spec_v_0.8.0-FINAL.pdf#page=35"
+            },
+            {
+              "label": "Summit recording · 14:57",
+              "url": "https://www.youtube.com/watch?v=ldBNxQeHbv8&t=897s"
+            }
+          ],
+          "section_label": "Configuration-driven discovery",
+          "figure": {
+            "path": "figures/inventory-discovery.mp4",
+            "alt": "SMBIOS product name selects configuration. Discovery initializes the root, follows the affected branch to an identified power supply, and publishes a stable link.",
+            "caption": "Initialize the parent before reaching its children. The platform service uses a stable link for the discovered device.",
+            "poster": "figures/inventory-discovery.png",
+            "media_type": "video",
+            "source": "custom",
+            "sync_to_narration": true,
+            "autoplay": false,
+            "loop": false,
+            "muted": true,
+            "duration_seconds": 75.2
+          },
+          "caption": "“What if we create a symbolic link?” — Ying Xie, OCP Global Summit Q&A (14:57)",
+          "slug": "inventory-from-the-root"
+        },
+        {
+          "id": 5,
+          "title": "Replace a PSU and recheck its branch",
+          "type": "content_two_column",
+          "audio": {
+            "script_file": "audio/module2/slide_05_replace_a_psu.txt",
+            "wav_file": "audio/module2/slide_05_replace_a_psu.wav",
+            "delivery_file": "audio/module2/slide_05_replace_a_psu.mp3"
+          },
+          "transcript": "Now the team replaces a hot-swappable power supply. Its presence signal is a general-purpose input-output signal, or GPIO. The software checks that signal before trying to reach the module. While the signal is de-asserted, the software must skip access to devices on that entity. The signal tells the service whether the branch is available to inspect.\n\nThe specification recommends detecting insertion and removal by an interrupt or by polling. Once an event is detected, discovery must re-enumerate the affected branch. When the replacement is present, it can identify the module, apply the matching settings, and publish the stable device link for the service to use.\n\nThe handoff record should show the presence transition, the refreshed power supply identity, and a reading through the stable link. That's evidence of what happened on the changed branch.",
+          "reference_links": [
+            {
+              "label": "§6.3 · PDF pp. 11–12",
+              "url": "https://www.opencompute.org/wp-content/uploads/2026/12/OCP_OSPA_Spec_v_0.8.0-FINAL.pdf#page=11"
+            },
+            {
+              "label": "§§9.1, 9.5 · PDF pp. 24–26",
+              "url": "https://www.opencompute.org/wp-content/uploads/2026/12/OCP_OSPA_Spec_v_0.8.0-FINAL.pdf#page=24"
+            }
+          ],
+          "section_label": "Onboarding scenario",
+          "mobile_scroll": true,
+          "bullets": [
+            {
+              "bold_lead": "Confirm presence:",
+              "text": "Read the presence GPIO before attempting device access."
+            },
+            {
+              "bold_lead": "De-asserted:",
+              "text": "Skip access to devices on the absent APE."
+            },
+            {
+              "bold_lead": "Hot-plug detected:",
+              "text": "Re-enumerate the affected branch and read the replacement’s identity."
+            },
+            {
+              "bold_lead": "Verify telemetry:",
+              "text": "Confirm the service reaches the replacement through its stable link."
+            }
+          ],
+          "figure": {
+            "path": "figures/replacement-branch.png",
+            "alt": "Root APE leads to the affected power supply branch. A presence event triggers discovery of the replacement and its stable endpoint.",
+            "caption": "Targeted re-enumeration refreshes only the affected branch."
+          },
+          "slug": "replace-a-psu"
+        },
+        {
+          "id": 6,
+          "title": "Trace a reading from the device to the Host",
+          "type": "content_bullets",
+          "audio": {
+            "script_file": "audio/module2/slide_06_trace_telemetry.txt",
+            "wav_file": "audio/module2/slide_06_trace_telemetry.wav",
+            "delivery_file": "audio/module2/slide_06_trace_telemetry.mp3"
+          },
+          "transcript": "Start at the power supply. Its PMBus interface makes real-time input and output voltage, current, and power available to platform software. The interface also supplies temperature and fan speed. On the Host, platform services use standard Linux interfaces for environmental telemetry, including the hardware monitoring interface called hwmon. Stable device links connect those services to the equipment discovery identified.\n\nFor system fans, hwmon exposes speed in revolutions per minute and provides pulse-width modulation for control. A speed reading reports what the fan is doing. The control value tells the fan how the service wants it to operate.\n\nThe specification recommends prioritizing interrupt-driven sensor alerts over continuous polling. It also gives customer-dependent accuracy defaults. If the customer gives no other values, temperature accuracy is plus or minus two degrees Celsius or better. Voltage, current, and power monitor accuracy is plus or minus two percent or better, over the platform's operating temperature range. Include the agreed accuracy when you evaluate the readings.",
+          "reference_links": [
+            {
+              "label": "§6.3 · PDF pp. 11–12",
+              "url": "https://www.opencompute.org/wp-content/uploads/2026/12/OCP_OSPA_Spec_v_0.8.0-FINAL.pdf#page=11"
+            },
+            {
+              "label": "§7.1 · PDF p. 13",
+              "url": "https://www.opencompute.org/wp-content/uploads/2026/12/OCP_OSPA_Spec_v_0.8.0-FINAL.pdf#page=13"
+            },
+            {
+              "label": "§§10.1–10.2.1 · PDF pp. 28–30",
+              "url": "https://www.opencompute.org/wp-content/uploads/2026/12/OCP_OSPA_Spec_v_0.8.0-FINAL.pdf#page=28"
+            }
+          ],
+          "section_label": "Platform telemetry",
+          "mobile_scroll": true,
+          "bullets": [
+            {
+              "bold_lead": "Power supply:",
+              "text": "PMBus provides input and output voltage, current and power, plus temperature and fan speed."
+            },
+            {
+              "bold_lead": "Linux hardware monitoring:",
+              "text": "Host services use standard hwmon interfaces. Stable links identify the intended devices."
+            },
+            {
+              "bold_lead": "System fans:",
+              "text": "RPM reports actual speed. PWM sets the control request."
+            },
+            {
+              "bold_lead": "Alert recommendation:",
+              "text": "Prefer interrupt-driven sensor alerts where appropriate."
+            },
+            {
+              "bold_lead": "Accuracy defaults:",
+              "text": "Unless the customer specifies otherwise, ±2 °C for temperature and ±2% for voltage, current and power monitors."
+            }
+          ],
+          "slug": "trace-telemetry"
+        },
+        {
+          "id": 7,
+          "title": "What protects the switch when software stalls?",
+          "type": "content_bullets",
+          "audio": {
+            "script_file": "audio/module2/slide_07_autonomous_protection.txt",
+            "wav_file": "audio/module2/slide_07_autonomous_protection.wav",
+            "delivery_file": "audio/module2/slide_07_autonomous_protection.mp3"
+          },
+          "transcript": "System fans establish a validated safe speed at a switch-level power cycle, before the thermal service takes over. Power supply fans are outside this system fan behavior. The fan watchdog starts disabled after that power cycle. During normal monitoring, the thermal service periodically services the watchdog. If an enabled watchdog expires, hardware restores a platform-validated safe system fan setting.\n\nThe base specification also describes a remote-diode reference design for switching chip overheat protection. At the Summit, Tao Ren described its response this way. “If the temperature goes beyond threshold, we just shut down ASIC power.” That is an informative explanation of one thermal protection design.\n\nNow consider a major liquid leak on our hybrid-cooled switch. The base specification requires hardware to bring down the Host autonomously, even if Host or BMC software has stopped responding. The BMC remains powered on the auxiliary power domain and must log the incident and capture telemetry. In the team's scenario, a shutdown observation and the management record answer separate parts of the readiness question.",
+          "reference_links": [
+            {
+              "label": "§§10.2–10.3 · PDF pp. 29–32",
+              "url": "https://www.opencompute.org/wp-content/uploads/2026/12/OCP_OSPA_Spec_v_0.8.0-FINAL.pdf#page=29"
+            },
+            {
+              "label": "Appendix A · PDF p. 41",
+              "url": "https://www.opencompute.org/wp-content/uploads/2026/12/OCP_OSPA_Spec_v_0.8.0-FINAL.pdf#page=41"
+            },
+            {
+              "label": "Summit recording · 11:46",
+              "url": "https://www.youtube.com/watch?v=ldBNxQeHbv8&t=706s"
+            }
+          ],
+          "section_label": "Thermal and leak protection",
+          "mobile_scroll": true,
+          "bullets": [
+            {
+              "bold_lead": "System fans:",
+              "text": "A full power cycle establishes a validated safe cooling state. The fan watchdog starts disabled and returns fans to a safe setting if it expires after being enabled."
+            },
+            {
+              "bold_lead": "Major leak requirement:",
+              "text": "Hardware autonomously powers down the Host. The BMC remains powered, logs the event and captures telemetry."
+            },
+            {
+              "bold_lead": "Informative thermal example:",
+              "text": "“If the temperature goes beyond threshold, we just shut down ASIC power.” — Tao Ren, OCP Global Summit (11:46)"
+            }
+          ],
+          "slug": "autonomous-protection"
+        },
+        {
+          "id": 8,
+          "title": "What the inventory and health record should show",
+          "type": "takeaways",
+          "audio": {
+            "script_file": "audio/module2/slide_08_inventory_takeaways.txt",
+            "wav_file": "audio/module2/slide_08_inventory_takeaways.wav",
+            "delivery_file": "audio/module2/slide_08_inventory_takeaways.mp3"
+          },
+          "transcript": "Put discovery and health evidence next to each other in the handoff record. First, record which product name selected the configuration and which revision-specific devices the Host found. After a replacement, show that the affected branch was rechecked and the health service found its endpoint through the stable link.\n\nThen record what operates autonomously. System fans have a safe initial state. An enabled fan watchdog can restore a safe fan setting. On our hybrid-cooled switch, a major leak calls for autonomous Host shutdown while the BMC remains powered to preserve diagnostic evidence. A hardware event and a service reading are both valuable, and they answer different questions.",
+          "items": [
+            "Record the product name that selected the configuration and the hardware revisions discovery found.",
+            "Capture the presence event and focused re-enumeration after replacement.",
+            "Verify telemetry through the stable device link.",
+            "Document the protections that operate autonomously and the evidence they leave."
+          ],
+          "slug": "inventory-takeaways"
+        },
+        {
+          "id": 9,
+          "title": "Knowledge check · Inventory and health",
+          "type": "knowledge_check",
+          "audio": {
+            "script_file": "audio/module2/slide_09_knowledge_check.txt",
+            "wav_file": "audio/module2/slide_09_knowledge_check.wav",
+            "delivery_file": "audio/module2/slide_09_knowledge_check.mp3"
+          },
+          "transcript": "Use the replacement power supply and the hybrid-cooled switch from the onboarding exercise. On the first question, choose the scope of the discovery action that follows the hot-plug event. On the second, choose every required behavior for the major-leak case. Submit both questions once to continue. You can review the feedback and retry either question. As you decide, think about which actions come from the platform service and which can happen autonomously.",
+          "questions": [
+            {
+              "prompt": "The system detects that a replacement PSU is present. What does discovery re-enumerate?",
+              "multiple": false,
+              "choices": [
+                {
+                  "id": "1",
+                  "text": "The APE branch affected by the replacement.",
+                  "correct": true
+                },
+                {
+                  "id": "2",
+                  "text": "The full switch inventory.",
+                  "correct": false,
+                  "feedback_incorrect": "A detected hot-plug event triggers re-enumeration of the affected branch."
+                },
+                {
+                  "id": "3",
+                  "text": "The previous PSU entry can be reused as-is.",
+                  "correct": false,
+                  "feedback_incorrect": "The replacement needs a fresh identity and configuration check."
+                },
+                {
+                  "id": "4",
+                  "text": "An unrelated branch that shares the same platform configuration.",
+                  "correct": false,
+                  "feedback_incorrect": "Start with the presence event and revisit the branch on which it occurred."
+                }
+              ],
+              "feedback_correct": "Correct. Presence permits access. Targeted re-enumeration refreshes the affected APE branch.",
+              "id": "m2_q1",
+              "feedback_incorrect": "Check the event’s location in the APE tree. Discovery revisits the affected branch."
+            },
+            {
+              "prompt": "Which behaviors does the base revision require for a major leak on the hybrid-cooled switch? Select all that apply.",
+              "multiple": true,
+              "choices": [
+                {
+                  "id": "1",
+                  "text": "The Host subsystem shuts down autonomously.",
+                  "correct": true
+                },
+                {
+                  "id": "2",
+                  "text": "The BMC remains powered and logs the incident.",
+                  "correct": true
+                },
+                {
+                  "id": "3",
+                  "text": "The Host software must respond before shutdown starts.",
+                  "correct": false
+                },
+                {
+                  "id": "4",
+                  "text": "The BMC shuts off as part of the same event.",
+                  "correct": false
+                }
+              ],
+              "feedback_correct": "Correct. The hardware shuts down the Host independently. Auxiliary power keeps the BMC available for logging and telemetry.",
+              "feedback_incorrect": "Section 10.3 requires autonomous Host shutdown. The BMC remains on auxiliary power to log the incident and capture telemetry.",
+              "id": "m2_q2"
+            }
+          ],
+          "subtitle": "Submit an answer to each question. Review the feedback and retry as needed.",
+          "slug": "knowledge-check"
+        },
+        {
+          "id": 10,
+          "title": "Up next · Firmware and security",
+          "type": "up_next",
+          "audio": {
+            "script_file": "audio/module2/slide_10_up_next.txt",
+            "wav_file": "audio/module2/slide_10_up_next.wav",
+            "delivery_file": "audio/module2/slide_10_up_next.mp3"
+          },
+          "transcript": "Thanks for finishing module two. You can now trace the switch's identity through the inventory tree and explain how a health service finds the right device. You also know which protections the switch can apply automatically. Carry the inventory and health record into module three. The team will simulate a failed firmware update and look for evidence that it can recover.",
+          "next_module_number": 3,
+          "next_module_title": "Recover firmware and review security scope",
+          "slug": "up-next"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Recover firmware and review security scope",
+      "subtitle": "Firmware maintenance, independent recovery, and the security scope of v0.8.0",
+      "slides": [
+        {
+          "id": 1,
+          "title": "Recover firmware and review security scope",
+          "type": "title",
+          "audio": {
+            "script_file": "audio/module3/slide_01_firmware_and_security.txt",
+            "wav_file": "audio/module3/slide_01_firmware_and_security.wav",
+            "delivery_file": "audio/module3/slide_01_firmware_and_security.mp3"
+          },
+          "transcript": "The new switch has passed bring-up and the team has a record of its inventory and health. Now it needs evidence that the platform can recover if a firmware update goes wrong. We'll follow the routine update path, the fallback image, and the independent path the BMC can use if the Host can't boot. We'll also read what the base revision says about security and decide which evidence belongs in the team's handoff.",
+          "subtitle": "Firmware maintenance, independent recovery, and the security scope of v0.8.0",
+          "module_number": 3,
+          "slug": "firmware-and-security"
+        },
+        {
+          "id": 2,
+          "title": "What proves a platform can be recovered?",
+          "type": "objectives",
+          "audio": {
+            "script_file": "audio/module3/slide_02_objectives.txt",
+            "wav_file": "audio/module3/slide_02_objectives.wav",
+            "delivery_file": "audio/module3/slide_02_objectives.mp3"
+          },
+          "transcript": "By the end of this module, you'll be able to identify the primary firmware update owner and explain why critical firmware needs both redundancy and multiple update paths. In the simulated boot failure, you'll use diagnostic observations to decide whether the team has demonstrated an independent path to recovery.\n\nYou'll also classify the acceptance checks. Some come directly from the firmware recovery section. Others come from the example site's security policy. At the end, you'll use that distinction to decide what the handoff can substantiate and which action still has an owner.",
+          "objectives": [
+            "Identify the routine firmware update authority.",
+            "Explain the different purposes of image redundancy and independent recovery access.",
+            "Use POST and event records to interpret a Host boot stall.",
+            "Classify evidence by its governing clause or site policy."
+          ],
+          "slug": "objectives"
+        },
+        {
+          "id": 3,
+          "title": "Plan the routine update",
+          "type": "content_bullets",
+          "audio": {
+            "script_file": "audio/module3/slide_03_routine_firmware_update.txt",
+            "wav_file": "audio/module3/slide_03_routine_firmware_update.wav",
+            "delivery_file": "audio/module3/slide_03_routine_firmware_update.mp3"
+          },
+          "transcript": "A routine update starts with the Host. It's the primary update authority. The team should know which devices it can update and which interfaces reach their firmware before it tests anything. The base specification requires designs to prioritize Serial Peripheral Interface flash, often called SPI flash, where feasible. That interface supports standard Linux utilities such as flashrom and flashcp.\n\nThe specification discourages JTAG as a field update interface. It also calls for avoiding I²C as the primary update method, except when a device standard mandates it. A power supply that updates through PMBus illustrates why the device's own standard can matter.\n\nRecord the target device, the routine update owner, and the interface that supports it. That gives you one line in the handoff record. You'll need a separate line for the image and access path that are still available when a routine update fails.",
+          "reference_links": [
+            {
+              "label": "§§11.1–11.2 · PDF pp. 32–33",
+              "url": "https://www.opencompute.org/wp-content/uploads/2026/12/OCP_OSPA_Spec_v_0.8.0-FINAL.pdf#page=32"
+            }
+          ],
+          "section_label": "Firmware maintenance",
+          "mobile_scroll": true,
+          "bullets": [
+            {
+              "bold_lead": "Primary authority:",
+              "text": "The Host performs routine firmware updates."
+            },
+            {
+              "bold_lead": "Where feasible:",
+              "text": "Prioritize SPI flash, which supports standard Linux tools such as flashrom and flashcp."
+            },
+            {
+              "bold_lead": "Interface guidance:",
+              "text": "JTAG is discouraged for field updates. Avoid I²C as the primary update interface except when a device standard requires it."
+            },
+            {
+              "bold_lead": "Test record:",
+              "text": "Identify the target device, interface, update owner and available recovery path."
+            }
+          ],
+          "slug": "routine-firmware-update"
+        },
+        {
+          "id": 4,
+          "title": "When a fallback image isn’t enough",
+          "type": "content_diagram",
+          "audio": {
+            "script_file": "audio/module3/slide_04_firmware_fallback_and_recovery.txt",
+            "wav_file": "audio/module3/slide_04_firmware_fallback_and_recovery.wav",
+            "delivery_file": "audio/module3/slide_04_firmware_fallback_and_recovery.mp3",
+            "animation_cues": [
+              {
+                "id": "routine_update",
+                "spoken_anchor": "The Host performs the routine update",
+                "start_seconds": 0.0,
+                "visual": "Highlight the primary Host update path.",
+                "matched_anchor_words": 6,
+                "anchor_words": 6
+              },
+              {
+                "id": "fallback_image",
+                "spoken_anchor": "Critical firmware needs a validated fallback image",
+                "start_seconds": 10.98,
+                "visual": "Show a validated fallback image and equivalent redundancy as an option.",
+                "matched_anchor_words": 7,
+                "anchor_words": 7
+              },
+              {
+                "id": "host_boot_failure",
+                "spoken_anchor": "Now suppose the fallback can't restore Host boot",
+                "start_seconds": 22.94,
+                "visual": "Mark the simulated boot failure and loss of the Host update path.",
+                "matched_anchor_words": 8,
+                "anchor_words": 8
+              },
+              {
+                "id": "multiple_update_paths",
+                "spoken_anchor": "The base specification requires multiple update paths",
+                "start_seconds": 30.1,
+                "visual": "Highlight the requirement for multiple paths for critical firmware.",
+                "matched_anchor_words": 7,
+                "anchor_words": 7
+              },
+              {
+                "id": "independent_bmc_path",
+                "spoken_anchor": "The B M C has direct hardware access",
+                "start_seconds": 36.9,
+                "visual": "Reveal direct BMC access to the Host boot flash.",
+                "matched_anchor_words": 6,
+                "anchor_words": 6
+              },
+              {
+                "id": "diagnostic_evidence",
+                "spoken_anchor": "For diagnosis, look for the last captured",
+                "start_seconds": 44.26,
+                "visual": "Show captured POST and any relevant timestamps from the System Event Log.",
+                "matched_anchor_words": 7,
+                "anchor_words": 7
+              },
+              {
+                "id": "final_hold",
+                "spoken_anchor": "Record the two safeguards separately",
+                "start_seconds": 54.56,
+                "visual": "Hold the fallback image and the independent access path side by side.",
+                "matched_anchor_words": 5,
+                "anchor_words": 5
+              }
+            ],
+            "animation_timing": {
+              "duration_seconds": 67.247,
+              "timebase": "paced WAV seconds, local speech alignment",
+              "wav_sha256": "9e9d4c9e1f5870c71337249e7f7d98228eb74cfc95d2849327550d52bcc87adb",
+              "delivery_sha256": "6d84637b84267424dca23bee4626ec53c1e3ae428a194402e4bb5719bbd219e5"
+            }
+          },
+          "transcript": "The Host performs the routine update. It reaches the device's firmware storage through the primary update path. The team then asks what would still be available if the updated image became unusable.\n\nCritical firmware needs a validated fallback image. Banks A and B are one way to provide the required redundancy. An equivalent design can meet the same requirement. The fallback is a second option at the image level.\n\nNow suppose the fallback can't restore Host boot. In our simulation, the Host can no longer run its normal update tools. The base specification requires multiple update paths for critical firmware, so the design has to preserve another way to reach it.\n\nThe BMC has direct hardware access to the Host boot flash. That access lets it recover firmware when the Host is unavailable. For diagnosis, look for the last captured power-on self-test stage and any relevant, timestamped System Event Log entry. Those are observations you can use to reason about the stall.\n\nRecord the two safeguards separately. A validated fallback protects against losing the primary image. Independent access lets recovery proceed even when the Host's own tools are out of reach. Both matter in a firmware handoff.",
+          "reference_links": [
+            {
+              "label": "§§11.2–11.3 · PDF p. 33",
+              "url": "https://www.opencompute.org/wp-content/uploads/2026/12/OCP_OSPA_Spec_v_0.8.0-FINAL.pdf#page=33"
+            },
+            {
+              "label": "§13.1 · PDF p. 34",
+              "url": "https://www.opencompute.org/wp-content/uploads/2026/12/OCP_OSPA_Spec_v_0.8.0-FINAL.pdf#page=34"
+            }
+          ],
+          "section_label": "Firmware recovery",
+          "figure": {
+            "path": "figures/firmware-recovery.mp4",
+            "alt": "The Host performs the routine update. A validated fallback image is available, and the BMC can reach Host boot flash directly when the Host cannot boot.",
+            "caption": "Critical firmware needs both image redundancy and multiple update paths. Captured POST and event timestamps help diagnose a boot stall.",
+            "poster": "figures/firmware-recovery.png",
+            "media_type": "video",
+            "source": "custom",
+            "sync_to_narration": true,
+            "autoplay": false,
+            "loop": false,
+            "muted": true,
+            "duration_seconds": 67.23333333333333
+          },
+          "caption": "",
+          "slug": "firmware-fallback-and-recovery"
+        },
+        {
+          "id": 5,
+          "title": "What security does this revision specify?",
+          "type": "content_grid",
+          "audio": {
+            "script_file": "audio/module3/slide_05_security_scope.txt",
+            "wav_file": "audio/module3/slide_05_security_scope.wav",
+            "delivery_file": "audio/module3/slide_05_security_scope.mp3"
+          },
+          "transcript": "When reviewing security, use the revision named in the test plan. Section twelve of the OSPA base specification, version 0.8.0, says that comprehensive security specifications will be defined in revision 1.0.0. The firmware redundancy and recovery duties we've covered come from section eleven of the base revision.\n\nOur fictional site's policy calls for two additional checks. The team verifies where the update image came from, and it obtains authorization for the operator who needs maintenance access. Those checks belong to site policy in this exercise. The source of each check should be visible in the record so the person reviewing it can find the policy owner.\n\nIf someone asks whether the switch meets a security criterion, pin down the criterion and the document that imposes it. Then look for the evidence that the criterion was met.",
+          "reference_links": [
+            {
+              "label": "§12 · PDF p. 34",
+              "url": "https://www.opencompute.org/wp-content/uploads/2026/12/OCP_OSPA_Spec_v_0.8.0-FINAL.pdf#page=34"
+            }
+          ],
+          "section_label": "Revision and site policy",
+          "grid_cols": 2,
+          "mobile_scroll": true,
+          "cards": [
+            {
+              "title": "OSPA v0.8.0",
+              "body": "Section 12 defers comprehensive security specifications to revision 1.0.0. The base revision’s firmware recovery requirements are in §11.2."
+            },
+            {
+              "title": "Fictional site policy",
+              "body": "The integration team verifies image provenance and obtains maintenance-access authorization. The site security owner approves those checks."
+            }
+          ],
+          "slug": "security-scope"
+        },
+        {
+          "id": 6,
+          "title": "Onboarding decision · Review the evidence",
+          "type": "content_table",
+          "audio": {
+            "script_file": "audio/module3/slide_06_onboarding_decision.txt",
+            "wav_file": "audio/module3/slide_06_onboarding_decision.wav",
+            "delivery_file": "audio/module3/slide_06_onboarding_decision.mp3"
+          },
+          "transcript": "It's time to review the fictional switch for handoff. The bring-up record shows both the normal and fallback paths were exercised. The Host processor reset left forwarding intact. The inventory record shows the replacement power supply was discovered in the affected branch and the service found its telemetry through the stable link.\n\nThe firmware record shows a validated fallback image and a demonstrated BMC recovery path. The site's maintenance-access approval still awaits sign-off. What can the team report? It can report the verified results against the tested OSPA requirements. It can also keep the handoff open for the site security owner to close that approval under site policy.\n\nFor each item, record the check, the observed result, the governing clause or policy, and the owner. That gives the next reviewer a way to act on the evidence and see what still needs attention.",
+          "reference_links": [
+            {
+              "label": "§7.3 · PDF p. 14",
+              "url": "https://www.opencompute.org/wp-content/uploads/2026/12/OCP_OSPA_Spec_v_0.8.0-FINAL.pdf#page=14"
+            },
+            {
+              "label": "§9.5 · PDF p. 26",
+              "url": "https://www.opencompute.org/wp-content/uploads/2026/12/OCP_OSPA_Spec_v_0.8.0-FINAL.pdf#page=26"
+            },
+            {
+              "label": "§§11.2–12 · PDF pp. 33–34",
+              "url": "https://www.opencompute.org/wp-content/uploads/2026/12/OCP_OSPA_Spec_v_0.8.0-FINAL.pdf#page=33"
+            }
+          ],
+          "section_label": "Onboarding scenario",
+          "mobile_scroll": true,
+          "subtitle": "Record the observed behavior, governing source and owner for each check.",
+          "columns": [
+            "Check",
+            "Observed result",
+            "Source and owner"
+          ],
+          "rows": [
+            [
+              "Bring-up and reset",
+              "Both boot paths exercised. Forwarding unaffected after the Host CPU reset.",
+              "OSPA §§7.2–7.3 · Platform integration"
+            ],
+            [
+              "Inventory and telemetry",
+              "Replacement branch re-enumerated. Stable link returns a reading.",
+              "OSPA §§6.3, 9.5 · Platform integration"
+            ],
+            [
+              "Firmware recovery",
+              "Validated fallback image and independent BMC path demonstrated.",
+              "OSPA §11.2 · Platform integration"
+            ],
+            [
+              "Maintenance access",
+              "Operator authorization still requires sign-off.",
+              "Site policy · Site security"
+            ]
+          ],
+          "slug": "onboarding-decision"
+        },
+        {
+          "id": 7,
+          "title": "What supports a handoff",
+          "type": "takeaways",
+          "audio": {
+            "script_file": "audio/module3/slide_07_firmware_takeaways.txt",
+            "wav_file": "audio/module3/slide_07_firmware_takeaways.wav",
+            "delivery_file": "audio/module3/slide_07_firmware_takeaways.mp3"
+          },
+          "transcript": "When you read a firmware plan, look for the routine update owner first. Then ask whether a validated fallback image would still be available after an interrupted update. Ask separately who can reach the Host boot flash when the Host is down. Keep the platform's actual recovery evidence with those answers.\n\nThe final step is to classify any extra checks. Work from the firmware recovery clause for recovery requirements and from the applicable site policy for the security acceptance checks in our exercise. That makes the handoff easier to audit and gives each open finding a clear owner.",
+          "items": [
+            "Identify the primary firmware update authority.",
+            "Confirm a validated fallback image or equivalent redundancy.",
+            "Demonstrate direct BMC access to Host boot flash while the Host is unavailable.",
+            "Assign open site-policy checks to an owner before handoff."
+          ],
+          "slug": "firmware-takeaways"
+        },
+        {
+          "id": 8,
+          "title": "Knowledge check · Recovery and policy",
+          "type": "knowledge_check",
+          "audio": {
+            "script_file": "audio/module3/slide_08_knowledge_check.txt",
+            "wav_file": "audio/module3/slide_08_knowledge_check.wav",
+            "delivery_file": "audio/module3/slide_08_knowledge_check.mp3"
+          },
+          "transcript": "Finish by applying the recovery and policy distinctions to the same switch. Choose one capability for the first question. Then select every criterion that comes from the base specification's firmware recovery section. Submit an attempt on each question to continue. Any attempt counts, and you can retry after feedback. Keep two questions in mind while you decide. What stays available if the Host fails? Which document sets the criterion being checked?",
+          "questions": [
+            {
+              "prompt": "Host boot firmware is unusable and the Host cannot boot. What design capability enables emergency recovery?",
+              "multiple": false,
+              "choices": [
+                {
+                  "id": "1",
+                  "text": "Direct BMC hardware access to the Host boot flash.",
+                  "correct": true
+                },
+                {
+                  "id": "2",
+                  "text": "A Host utility starts the primary firmware update.",
+                  "correct": false,
+                  "feedback_incorrect": "A Host update utility depends on a working Host. The BMC recovery path stays available when the Host is down."
+                },
+                {
+                  "id": "3",
+                  "text": "The last POST code initiates firmware recovery.",
+                  "correct": false,
+                  "feedback_incorrect": "A POST code helps identify the stalled boot stage. You still need a path to the flash."
+                },
+                {
+                  "id": "4",
+                  "text": "A telemetry service reads the inventory record.",
+                  "correct": false,
+                  "feedback_incorrect": "The inventory record identifies the platform. It does not provide hardware access to boot flash."
+                }
+              ],
+              "feedback_correct": "Correct. Direct hardware access lets the BMC reach Host boot flash independently of the Host.",
+              "id": "m3_q1",
+              "feedback_incorrect": "Look for the hardware path that stays available when the Host cannot boot."
+            },
+            {
+              "prompt": "Which acceptance criteria come from section 11.2 of the base specification? Select all that apply.",
+              "multiple": true,
+              "choices": [
+                {
+                  "id": "1",
+                  "text": "Critical firmware has A/B bank switching or equivalent redundancy.",
+                  "correct": true
+                },
+                {
+                  "id": "2",
+                  "text": "Critical firmware has multiple update paths.",
+                  "correct": true
+                },
+                {
+                  "id": "3",
+                  "text": "The site’s security team authorizes the maintenance operator.",
+                  "correct": false
+                },
+                {
+                  "id": "4",
+                  "text": "The team verifies update image provenance under its site policy.",
+                  "correct": false
+                }
+              ],
+              "feedback_correct": "Correct. The two selected criteria are firmware recovery requirements in section 11.2.",
+              "feedback_incorrect": "Section 11.2 requires critical firmware redundancy and multiple update paths. The onboarding exercise gets operator authorization and image provenance from the example site’s policy.",
+              "id": "m3_q2"
+            }
+          ],
+          "subtitle": "Submit an answer to each question. Review the feedback and retry as needed.",
+          "slug": "knowledge-check"
+        },
+        {
+          "id": 9,
+          "title": "Course complete",
+          "type": "course_complete",
+          "audio": {
+            "script_file": "audio/module3/slide_09_course_complete.txt",
+            "wav_file": "audio/module3/slide_09_course_complete.wav",
+            "delivery_file": "audio/module3/slide_09_course_complete.mp3"
+          },
+          "transcript": "Thank you for completing module three and the Open Switch Platform Architecture series. You followed a switch from first power through inventory and health checks to a simulated firmware recovery. On your next onboarding review, use the published base specification to tie each observation to a requirement, and document any open checks with an owner. You can also follow the OSPA workstream through the OCP Networking Project. Thanks for working through the exercise.",
+          "reference_links": [
+            {
+              "label": "OSPA v0.8.0 Base Specification",
+              "url": "https://www.opencompute.org/wp-content/uploads/2026/12/OCP_OSPA_Spec_v_0.8.0-FINAL.pdf"
+            },
+            {
+              "label": "OSPA contributions",
+              "url": "https://www.opencompute.org/contributions/?project=Networking%2FOpen%20Switch%20Platform%20Architecture"
+            },
+            {
+              "label": "OSPA workstream",
+              "url": "https://www.opencompute.org/projects/networking/open-switch-platform-architecture/"
+            },
+            {
+              "label": "OCP Global Summit recording",
+              "url": "https://www.youtube.com/watch?v=ldBNxQeHbv8"
+            }
+          ],
+          "course_title": "Open Switch Platform Architecture (OSPA) v0.8.0 — Onboarding a Switch Platform",
+          "cert_message": "Carry the onboarding evidence record into your next switch review.",
+          "slug": "course-complete"
+        }
+      ]
+    }
+  ],
+  "lms_catalog": {
+    "title": "Open Switch Platform Architecture (OSPA) v0.8.0 — Onboarding a Switch Platform",
+    "short_description": "Onboard a switch with OSPA v0.8.0, from first power and device discovery to firmware recovery.",
+    "overview": "Follow a switch integration team through bring-up, inventory discovery, health checks, and simulated firmware recovery. Use the published OSPA v0.8.0 specification to identify requirements, customer-dependent defaults, and informative examples.",
+    "duration_minutes": 32,
+    "duration_basis": "estimated_learner_time",
+    "home_duration_minutes": 1,
+    "duration_note": "Includes narration, reading, the onboarding scenario and knowledge checks.",
+    "modules": [
+      {
+        "id": 1,
+        "duration_minutes": 10,
+        "summary": "BMC and Host responsibilities, power sequencing, and reset scope."
+      },
+      {
+        "id": 2,
+        "duration_minutes": 11,
+        "summary": "Platform identity, hot-plug inventory, and environmental monitoring."
+      },
+      {
+        "id": 3,
+        "duration_minutes": 10,
+        "summary": "Firmware maintenance, independent recovery, and the security scope of v0.8.0."
+      }
+    ]
+  }
+}

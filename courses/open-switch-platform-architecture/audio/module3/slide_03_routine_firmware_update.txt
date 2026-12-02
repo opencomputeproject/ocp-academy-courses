@@ -1,0 +1,7 @@
+# pronunciation: SPI -> S P I; JTAG -> jay-tag; I2C -> I squared C; flashcp -> flash C P; PMBus -> P M bus
+# source: OSPA v0.8.0 §§11.1–11.2
+A routine update starts with the Host. It's the primary update authority. The team should know which devices it can update and which interfaces reach their firmware before it tests anything. The base specification requires designs to prioritize Serial Peripheral Interface flash, often called S P I flash, where feasible. That interface supports standard Linux utilities such as flashrom and flash C P.
+
+The specification discourages jay-tag as a field update interface. It also calls for avoiding I squared C as the primary update method, except when a device standard mandates it. A power supply that updates through P M bus illustrates why the device's own standard can matter.
+
+Record the target device, the routine update owner, and the interface that supports it. That gives you one line in the handoff record. You'll need a separate line for the image and access path that are still available when a routine update fails.

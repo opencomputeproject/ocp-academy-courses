@@ -1,0 +1,7 @@
+# pronunciation: BMC -> B M C; CPU -> C P U; ASIC -> "/ˈeɪˌsɪk/" (AY-sick); ASIC’s -> "/ˈeɪˌsɪks/"; PCIe -> P C I Express
+# source: OSPA v0.8.0 §7.3
+When someone asks for a reset, identify the domain before interpreting the result. The B M C can power cycle the whole switch, including itself. It can cycle the Host processor together with the switching chip and transceivers. It can also cycle the Host processor alone while leaving the data plane powered. The always-on power-control logic gives both the Host and B M C a timed power-cycle operation that automatically restores power.
+
+Our integration team is observing a Host processor reset after the switching "/ˈeɪˌsɪk/" has left reset. Forwarding must continue unaffected. If needed, the reset may reach the "/ˈeɪˌsɪks/" P C I Express interface. A chip-level "/ˈeɪˌsɪk/" reset as a consequence of the Host processor reset is prohibited. A Host-initiated processor reset also preserves ongoing B M C operations.
+
+The team's log names the operation and the components it reached. It records forwarding behavior and which management functions remained available. The operation's scope is what makes those observations meaningful.

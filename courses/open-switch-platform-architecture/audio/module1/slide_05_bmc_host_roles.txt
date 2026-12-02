@@ -1,0 +1,7 @@
+# pronunciation: BMC -> B M C; PCIe -> P C I Express; FPGA -> F P G A; CPU -> C P U
+# source: OSPA v0.8.0 §§6, 6.1, 6.2 and 6.3
+Think about which software can run at each stage of a switch's life. In the In-Host model, the baseboard management controller supervises bring-up and power, helps with leak protection, and provides access for diagnosis and recovery. The Host runs the normal platform services. It discovers inventory, collects environmental readings, adjusts fan speed, and manages routine firmware updates.
+
+The Host reaches many of those devices through an input-output bridge implemented in a field-programmable gate array, or F P G A. The bridge connects to the Host processor over P C I Express. It groups controllers that give platform software access to sensors, fans, identification memory, and flash. That common arrangement makes it easier to reuse the software that manages them.
+
+Out-of-band Ethernet gives both subsystems a management path independent of the switch data plane. The team can use that path to look for bring-up evidence before the switch starts carrying data traffic.
