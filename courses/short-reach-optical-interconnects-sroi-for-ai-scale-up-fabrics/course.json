@@ -10,7 +10,9 @@
   "audience_level": "intermediate",
   "scorm": {
     "version": "1.2",
-    "organization": "multi-sco"
+    "organization": "multi-sco",
+    "include_home_sco": true,
+    "expected_sco_count": 5
   },
   "index_module_links": false,
   "index_navigation_instruction": "Navigate modules in any order using the Syllabus in the left sidebar.",
@@ -23,9 +25,18 @@
     "engine": "elevenlabs",
     "voice_id": "bbGtsRRKUfYO634UxSjz",
     "voice_name": "Leo v2",
-    "model_id": "eleven_multilingual_v2",
+    "model_id": "eleven_v4",
     "model_policy": "stable",
-    "speed": 1.18
+    "speed": 1.18,
+    "delivery": {
+      "format": "mp3",
+      "approved": true,
+      "bitrate_kbps": 96,
+      "sample_rate_hz": 44100,
+      "channels": 1,
+      "bitrate_mode": "CBR",
+      "migration_decision": "mp3"
+    }
   },
   "brand": {
     "primary_color": "#8DC63F",
@@ -58,6 +69,16 @@
       "kind": "ocp_workstream_page",
       "title": "OCP Short Reach Optical Interconnect Workstream",
       "url": "https://www.opencompute.org/community/short-reach-optical-interconnect"
+    },
+    {
+      "kind": "ocp_workstream_draft",
+      "title": "Optical Connectivity Options · FTI SROI workstream draft v0.5.5",
+      "author": "Jeff Hutchins, Ranovus",
+      "date": "2026-10-22",
+      "version": "0.5.5",
+      "url": "https://github.com/opencomputeproject/integrated-optics-reqs",
+      "rendered_url": "https://opencomputeproject.github.io/integrated-optics-reqs/",
+      "source_commit": "a0e0bcf41a2888621e7f335764d4dabab5bb4340"
     }
   ],
   "term_glossary": [
@@ -211,16 +232,16 @@
     {
       "id": "npo",
       "term": "NPO",
-      "tooltip": "Near-package optics: optical engines placed close to the ASIC but not on the same package.",
-      "reference_label": "OCP SROI glossary",
-      "url": "https://www.opencompute.org/documents/sroi-white-paper-1-0-0-pdf"
+      "tooltip": "Near-package optics place the optical engine outside the host package, on the printed circuit board or on a high-density interconnect substrate in this workstream draft.",
+      "reference_label": "Optical Connectivity Options · FTI SROI workstream draft v0.5.5",
+      "url": "https://github.com/opencomputeproject/integrated-optics-reqs"
     },
     {
       "id": "cpo",
       "term": "CPO",
-      "tooltip": "Co-packaged optics: optical engines integrated on the same package or substrate as the ASIC.",
-      "reference_label": "OCP SROI glossary",
-      "url": "https://www.opencompute.org/documents/sroi-white-paper-1-0-0-pdf"
+      "tooltip": "Co-packaged optics place the optical engine inside the host package. The workstream draft distinguishes standard and advanced packaging.",
+      "reference_label": "Optical Connectivity Options · FTI SROI workstream draft v0.5.5",
+      "url": "https://github.com/opencomputeproject/integrated-optics-reqs"
     },
     {
       "id": "ocs",
@@ -242,6 +263,20 @@
       "tooltip": "Wavelength-division multiplexing: carrying multiple optical wavelengths on one fiber to increase aggregate bandwidth.",
       "reference_label": "OCP SROI glossary",
       "url": "https://www.opencompute.org/documents/sroi-white-paper-1-0-0-pdf"
+    },
+    {
+      "id": "fpo",
+      "term": "FPO",
+      "tooltip": "Front pluggable optics place a removable optical module at the system faceplate.",
+      "reference_label": "Optical Connectivity Options · FTI SROI workstream draft v0.5.5",
+      "url": "https://github.com/opencomputeproject/integrated-optics-reqs"
+    },
+    {
+      "id": "hdi",
+      "term": "HDI",
+      "tooltip": "High-density interconnect. NPO-HDI places the optical engine on an HDI substrate outside the host package in this draft's classification.",
+      "reference_label": "Optical Connectivity Options · FTI SROI workstream draft v0.5.5",
+      "url": "https://github.com/opencomputeproject/integrated-optics-reqs"
     }
   ],
   "modules": [
@@ -260,7 +295,7 @@
           "title": "Why Scale-Up Needs a New Optical Reach Class",
           "subtitle": "Workload semantics, radix, copper limits, and the definition of SROI.",
           "version_chip": "Whitepaper v1.0.0 · August 2026",
-          "audio": {"script_file": "audio/module1/slide_01_title.txt", "wav_file": "audio/module1/slide_01_title.wav", "approved": true},
+          "audio": {"script_file": "audio/module1/slide_01_title.txt", "wav_file": "audio/module1/slide_01_title.wav", "approved": true, "delivery_file": "audio/module1/slide_01_title.mp3"},
           "source_refs": [{"source": "SROI White Paper 1.0.0.pdf", "pages": "5-10"}]
         },
         {
@@ -280,7 +315,7 @@
             {"icon": "🎓", "text": "Intermediate technical audience"},
             {"icon": "📄", "text": "Based on SROI v1.0.0", "url": "https://www.opencompute.org/documents/sroi-white-paper-1-0-0-pdf"}
           ],
-          "audio": {"script_file": "audio/module1/slide_02_course_overview.txt", "wav_file": "audio/module1/slide_02_course_overview.wav", "approved": true},
+          "audio": {"script_file": "audio/module1/slide_02_course_overview.txt", "wav_file": "audio/module1/slide_02_course_overview.wav", "approved": true, "delivery_file": "audio/module1/slide_02_course_overview.mp3"},
           "source_refs": [{"source": "SROI White Paper 1.0.0.pdf", "pages": "5-7, 79-81"}]
         },
         {
@@ -320,7 +355,7 @@
             }
           },
           "term_refs": ["sroi", "xpu", "pod", "scale_up"],
-          "audio": {"script_file": "audio/module1/slide_03_scale_up_bottleneck.txt", "wav_file": "audio/module1/slide_03_scale_up_bottleneck.wav", "approved": true},
+          "audio": {"script_file": "audio/module1/slide_03_scale_up_bottleneck.txt", "wav_file": "audio/module1/slide_03_scale_up_bottleneck.wav", "approved": true, "delivery_file": "audio/module1/slide_03_scale_up_bottleneck.mp3"},
           "source_refs": [{"source": "SROI White Paper 1.0.0.pdf", "pages": "16-23, 33"}]
         },
         {
@@ -338,7 +373,7 @@
             ["Indicative BW/XPU", "~1,000 GB/s", "~50 GB/s", "~12.5-25 GB/s"],
             ["Primary driver", "Latency + massive bandwidth", "Throughput + cost", "Scale + reliability"]
           ],
-          "audio": {"script_file": "audio/module1/slide_04_scale_up_not_scale_out.txt", "wav_file": "audio/module1/slide_04_scale_up_not_scale_out.wav", "approved": true},
+          "audio": {"script_file": "audio/module1/slide_04_scale_up_not_scale_out.txt", "wav_file": "audio/module1/slide_04_scale_up_not_scale_out.wav", "approved": true, "delivery_file": "audio/module1/slide_04_scale_up_not_scale_out.mp3"},
           "source_refs": [{"source": "SROI White Paper 1.0.0.pdf", "pages": "28-33"}]
         },
         {
@@ -363,7 +398,7 @@
             }
           },
           "term_refs": ["radix"],
-          "audio": {"script_file": "audio/module1/slide_05_radix_pod_size.txt", "wav_file": "audio/module1/slide_05_radix_pod_size.wav", "approved": true},
+          "audio": {"script_file": "audio/module1/slide_05_radix_pod_size.txt", "wav_file": "audio/module1/slide_05_radix_pod_size.wav", "approved": true, "delivery_file": "audio/module1/slide_05_radix_pod_size.mp3"},
           "source_refs": [{"source": "SROI White Paper 1.0.0.pdf", "pages": "11-12, 56-57"}]
         },
         {
@@ -392,7 +427,7 @@
               ]
             }
           },
-          "audio": {"script_file": "audio/module1/slide_06_copper_structural_constraint.txt", "wav_file": "audio/module1/slide_06_copper_structural_constraint.wav", "approved": true},
+          "audio": {"script_file": "audio/module1/slide_06_copper_structural_constraint.txt", "wav_file": "audio/module1/slide_06_copper_structural_constraint.wav", "approved": true, "delivery_file": "audio/module1/slide_06_copper_structural_constraint.mp3"},
           "source_refs": [{"source": "SROI White Paper 1.0.0.pdf", "pages": "5, 23-26, 39-48, 66-67"}]
         },
         {
@@ -421,7 +456,7 @@
           },
           "term_refs": ["smf", "mmf", "xsr", "vsr", "sr", "dr", "fr"],
           "reference_links": [{"label": "OCP SROI workstream", "url": "https://www.opencompute.org/community/short-reach-optical-interconnect"}],
-          "audio": {"script_file": "audio/module1/slide_07_sroi_reach_regime.txt", "wav_file": "audio/module1/slide_07_sroi_reach_regime.wav", "approved": true},
+          "audio": {"script_file": "audio/module1/slide_07_sroi_reach_regime.txt", "wav_file": "audio/module1/slide_07_sroi_reach_regime.wav", "approved": true, "delivery_file": "audio/module1/slide_07_sroi_reach_regime.mp3"},
           "source_refs": [{"source": "SROI White Paper 1.0.0.pdf", "pages": "6-10, 79-80, 92-93"}]
         },
         {
@@ -436,7 +471,7 @@
             "Copper reach no longer matches the geometry of multi-rack Pods.",
             "SROI defines a common ≤30 m optical layer for multiple protocol families."
           ],
-          "audio": {"script_file": "audio/module1/slide_08_takeaways.txt", "wav_file": "audio/module1/slide_08_takeaways.wav", "approved": true},
+          "audio": {"script_file": "audio/module1/slide_08_takeaways.txt", "wav_file": "audio/module1/slide_08_takeaways.wav", "approved": true, "delivery_file": "audio/module1/slide_08_takeaways.mp3"},
           "source_refs": [{"source": "SROI White Paper 1.0.0.pdf", "pages": "5-15, 31-33, 79-81"}]
         },
         {
@@ -471,7 +506,7 @@
               "feedback_incorrect": "Scale-up is the tightly coupled compute domain. Long-reach general networking belongs to another tier."
             }
           ],
-          "audio": {"script_file": "audio/module1/slide_09_knowledge_check.txt", "wav_file": "audio/module1/slide_09_knowledge_check.wav", "approved": true},
+          "audio": {"script_file": "audio/module1/slide_09_knowledge_check.txt", "wav_file": "audio/module1/slide_09_knowledge_check.wav", "approved": true, "delivery_file": "audio/module1/slide_09_knowledge_check.mp3"},
           "source_refs": [{"source": "SROI White Paper 1.0.0.pdf", "pages": "5-15, 31-33"}]
         },
         {
@@ -481,7 +516,7 @@
           "next_module_number": 2,
           "next_module_title": "Finding the Copper-to-Optics Crossover",
           "thank_you_message": "Nice work — you've finished Module 1: Why Scale-Up Needs a New Optical Reach Class.",
-          "audio": {"script_file": "audio/module1/slide_10_up_next.txt", "wav_file": "audio/module1/slide_10_up_next.wav", "approved": true},
+          "audio": {"script_file": "audio/module1/slide_10_up_next.txt", "wav_file": "audio/module1/slide_10_up_next.wav", "approved": true, "delivery_file": "audio/module1/slide_10_up_next.mp3"},
           "source_refs": [{"source": "SROI White Paper 1.0.0.pdf", "pages": "39-59"}]
         }
       ]
@@ -501,7 +536,7 @@
           "title": "Finding the Copper-to-Optics Crossover",
           "subtitle": "Loss budgets, reach, retiming, optical placement, and adoption thresholds.",
           "version_chip": "Whitepaper v1.0.0 · August 2026",
-          "audio": {"script_file": "audio/module2/slide_01_title.txt", "wav_file": "audio/module2/slide_01_title.wav", "approved": true},
+          "audio": {"script_file": "audio/module2/slide_01_title.txt", "wav_file": "audio/module2/slide_01_title.wav", "approved": true, "delivery_file": "audio/module2/slide_01_title.mp3"},
           "source_refs": [{"source": "SROI White Paper 1.0.0.pdf", "pages": "39-59"}]
         },
         {
@@ -516,7 +551,7 @@
             "Compare optical-engine placement as a change in the electrical boundary.",
             "Interpret the paper's power, cost, latency, reliability, density, and radix targets."
           ],
-          "audio": {"script_file": "audio/module2/slide_02_objectives.txt", "wav_file": "audio/module2/slide_02_objectives.wav", "approved": true},
+          "audio": {"script_file": "audio/module2/slide_02_objectives.txt", "wav_file": "audio/module2/slide_02_objectives.wav", "approved": true, "delivery_file": "audio/module2/slide_02_objectives.mp3"},
           "source_refs": [{"source": "SROI White Paper 1.0.0.pdf", "pages": "39-59"}]
         },
         {
@@ -541,7 +576,7 @@
               ]
             }
           },
-          "audio": {"script_file": "audio/module2/slide_03_reach_ladder.txt", "wav_file": "audio/module2/slide_03_reach_ladder.wav", "approved": true},
+          "audio": {"script_file": "audio/module2/slide_03_reach_ladder.txt", "wav_file": "audio/module2/slide_03_reach_ladder.wav", "approved": true, "delivery_file": "audio/module2/slide_03_reach_ladder.mp3"},
           "source_refs": [{"source": "SROI White Paper 1.0.0.pdf", "pages": "40-48"}]
         },
         {
@@ -556,7 +591,7 @@
             ["PCIe Gen7", "128 Gb/s PAM4", "32 GHz", "~−24 dB pin-to-pin", "~−11 dB"],
             ["IEEE 802.3dj", "212.5 Gb/s PAM4", "53.125 GHz", "~−40 dB incl. packages", "~−17 dB"]
           ],
-          "audio": {"script_file": "audio/module2/slide_04_loss_budget.txt", "wav_file": "audio/module2/slide_04_loss_budget.wav", "approved": true},
+          "audio": {"script_file": "audio/module2/slide_04_loss_budget.txt", "wav_file": "audio/module2/slide_04_loss_budget.wav", "approved": true, "delivery_file": "audio/module2/slide_04_loss_budget.mp3"},
           "source_refs": [{"source": "SROI White Paper 1.0.0.pdf", "pages": "39-43"}]
         },
         {
@@ -573,7 +608,7 @@
             {"title": "Fully retimed", "body": "Strongest isolation and repair flexibility, but roughly 3-4× the power of a non-retimed path and more latency.", "tone": "red"}
           ],
           "term_refs": ["retiming"],
-          "audio": {"script_file": "audio/module2/slide_05_retiming_tradeoffs.txt", "wav_file": "audio/module2/slide_05_retiming_tradeoffs.wav", "approved": true},
+          "audio": {"script_file": "audio/module2/slide_05_retiming_tradeoffs.txt", "wav_file": "audio/module2/slide_05_retiming_tradeoffs.wav", "approved": true, "delivery_file": "audio/module2/slide_05_retiming_tradeoffs.mp3"},
           "source_refs": [{"source": "SROI White Paper 1.0.0.pdf", "pages": "13-15, 43-48, 93-94"}]
         },
         {
@@ -586,29 +621,68 @@
             "path": "figures/optical_placement_motion.mp4",
             "media_type": "video",
             "poster": "figures/optical_placement_motion_poster.png",
-            "alt": "Silent animation moving an optical engine inward within a server or switch tray, from front-panel through connector-adjacent, near-package, and co-packaged positions, while the electrical path to an XPU or switch ASIC shrinks",
-            "caption": "Moving optics toward the ASIC shortens the lossy electrical path and improves efficiency, while making field repair more involved.",
+            "alt": "Three schematic signal paths place the optical engine at the front panel, outside the host package, or inside it. The electrical portion gets shorter as the engine moves closer to the host ASIC.",
+            "caption": "Trace the electrical path from the host ASIC to the optical engine. The placement drawings show these options from the side and from above.",
             "source": "custom",
-            "autoplay": true,
-            "loop": true,
+            "autoplay": false,
+            "loop": false,
             "muted": true,
+            "sync_to_narration": true,
+            "duration_seconds": 51.375,
             "text_inventory": {
-              "sha256": "c4586ed4050926313ee96eae4a774fd960448e9b48ae7b05d117c8dbd333a12b",
+              "sha256": "361dfbc5345e6f9d26e07b8a7027b578952c9485600a4eb6e6f7f5ffeecc91b9",
               "entries": [
-                {"text": "MOVE THE OPTICAL BOUNDARY INWARD · FRONT-PANEL PLUGGABLE", "at_seconds": 1.0},
-                {"text": "SERVER OR SWITCH TRAY • SIDE VIEW · FRONT PANEL", "at_seconds": 1.0},
-                {"text": "XPU / SWITCH ASIC · high-speed electrical I/O · ELECTRICAL / OPTICAL BOUNDARY · OPTICAL ENGINE", "at_seconds": 1.0},
-                {"text": "PLUGGABLE · CONNECTOR-ADJACENT · NPO · CPO", "at_seconds": 1.0},
-                {"text": "Electrical-path loss + energy · Field-replacement accessibility · Package / thermal integration", "at_seconds": 1.0},
-                {"text": "CONNECTOR-ADJACENT", "at_seconds": 5.0},
-                {"text": "NEAR-PACKAGE OPTICS", "at_seconds": 12.0},
-                {"text": "CO-PACKAGED OPTICS", "at_seconds": 19.0}
+                {
+                  "text": "From faceplate to package · The signal changes from electrical to optical at the optical engine.",
+                  "at_seconds": 0.5
+                },
+                {
+                  "text": "HOST PACKAGE · FRONT PANEL · FPO · At the front panel · Host ASIC · OE",
+                  "at_seconds": 4.0
+                },
+                {
+                  "text": "NPO · Outside the package · Host ASIC · OE",
+                  "at_seconds": 25.0
+                },
+                {
+                  "text": "CPO · Inside the package · Host ASIC · OE",
+                  "at_seconds": 38.0
+                },
+                {
+                  "text": "Electrical path · Fiber · OE · Optical engine · Schematic paths",
+                  "at_seconds": 50.5
+                }
               ]
             }
           },
-          "term_refs": ["npo", "cpo"],
-          "audio": {"script_file": "audio/module2/slide_06_optical_placement.txt", "wav_file": "audio/module2/slide_06_optical_placement.wav", "approved": true},
-          "source_refs": [{"source": "SROI White Paper 1.0.0.pdf", "pages": "48-51"}]
+          "term_refs": [
+            "fpo",
+            "npo",
+            "hdi",
+            "cpo"
+          ],
+          "audio": {"script_file": "audio/module2/slide_06_optical_placement.txt", "wav_file": "audio/module2/slide_06_optical_placement.wav", "approved": true, "delivery_file": "audio/module2/slide_06_optical_placement.mp3"},
+          "source_refs": [
+            {
+              "source": "SROI White Paper 1.0.0.pdf",
+              "pages": "48-51"
+            },
+            {
+              "source": "Optical Connectivity Options · FTI SROI workstream draft v0.5.5",
+              "url": "https://github.com/opencomputeproject/integrated-optics-reqs",
+              "section": "Table 1 and Figure 1"
+            }
+          ],
+          "reference_links": [
+            {
+              "label": "Placement drawings · side and top views",
+              "url": "https://opencomputeproject.github.io/integrated-optics-reqs/#illustrations"
+            },
+            {
+              "label": "Optical Connectivity Options v0.5.5 · source of record",
+              "url": "https://github.com/opencomputeproject/integrated-optics-reqs"
+            }
+          ]
         },
         {
           "id": 7,
@@ -626,8 +700,13 @@
             ["Latency", "Equivalent to removing ≥1 retimer", "~50 ns saved versus ~5 ns/m fiber"]
           ],
           "term_refs": ["fit"],
-          "reference_links": [{"label": "SROI requirements summary", "url": "https://www.opencompute.org/documents/sroi-white-paper-1-0-0-pdf"}],
-          "audio": {"script_file": "audio/module2/slide_07_adoption_metrics.txt", "wav_file": "audio/module2/slide_07_adoption_metrics.wav", "approved": true},
+          "reference_links": [
+            {
+              "label": "SROI white paper · Table A-1 · p. 92",
+              "url": "https://www.opencompute.org/documents/sroi-white-paper-1-0-0-pdf#page=92"
+            }
+          ],
+          "audio": {"script_file": "audio/module2/slide_07_adoption_metrics.txt", "wav_file": "audio/module2/slide_07_adoption_metrics.wav", "approved": true, "delivery_file": "audio/module2/slide_07_adoption_metrics.mp3"},
           "source_refs": [{"source": "SROI White Paper 1.0.0.pdf", "pages": "52-59, 92-94"}]
         },
         {
@@ -642,7 +721,7 @@
             "Moving optics toward the ASIC improves electrical escape at a serviceability cost.",
             "Adoption depends on whole-system power, cost, latency, reliability, and density."
           ],
-          "audio": {"script_file": "audio/module2/slide_08_takeaways.txt", "wav_file": "audio/module2/slide_08_takeaways.wav", "approved": true},
+          "audio": {"script_file": "audio/module2/slide_08_takeaways.txt", "wav_file": "audio/module2/slide_08_takeaways.wav", "approved": true, "delivery_file": "audio/module2/slide_08_takeaways.mp3"},
           "source_refs": [{"source": "SROI White Paper 1.0.0.pdf", "pages": "39-59, 92-94"}]
         },
         {
@@ -677,7 +756,7 @@
               "feedback_incorrect": "Focus on elements that consume loss budget, add conditioning, or change the physical distance."
             }
           ],
-          "audio": {"script_file": "audio/module2/slide_09_knowledge_check.txt", "wav_file": "audio/module2/slide_09_knowledge_check.wav", "approved": true},
+          "audio": {"script_file": "audio/module2/slide_09_knowledge_check.txt", "wav_file": "audio/module2/slide_09_knowledge_check.wav", "approved": true, "delivery_file": "audio/module2/slide_09_knowledge_check.mp3"},
           "source_refs": [{"source": "SROI White Paper 1.0.0.pdf", "pages": "39-59"}]
         },
         {
@@ -687,7 +766,7 @@
           "next_module_number": 3,
           "next_module_title": "Engineering for Reliability at Pod Scale",
           "thank_you_message": "Nice work — you've finished Module 2: Finding the Copper-to-Optics Crossover.",
-          "audio": {"script_file": "audio/module2/slide_10_up_next.txt", "wav_file": "audio/module2/slide_10_up_next.wav", "approved": true},
+          "audio": {"script_file": "audio/module2/slide_10_up_next.txt", "wav_file": "audio/module2/slide_10_up_next.wav", "approved": true, "delivery_file": "audio/module2/slide_10_up_next.mp3"},
           "source_refs": [{"source": "SROI White Paper 1.0.0.pdf", "pages": "60-65"}]
         }
       ]
@@ -707,7 +786,7 @@
           "title": "Engineering for Reliability at Pod Scale",
           "subtitle": "Link errors, hardware failures, temperature, repair, diagnostics, and resiliency.",
           "version_chip": "Whitepaper v1.0.0 · August 2026",
-          "audio": {"script_file": "audio/module3/slide_01_title.txt", "wav_file": "audio/module3/slide_01_title.wav", "approved": true},
+          "audio": {"script_file": "audio/module3/slide_01_title.txt", "wav_file": "audio/module3/slide_01_title.wav", "approved": true, "delivery_file": "audio/module3/slide_01_title.mp3"},
           "source_refs": [{"source": "SROI White Paper 1.0.0.pdf", "pages": "55-65"}]
         },
         {
@@ -722,7 +801,7 @@
             "Interpret FIT targets and the infant, random, and wear-out failure regimes.",
             "Connect temperature, laser strategy, diagnostics, redundancy, and placement to Pod availability."
           ],
-          "audio": {"script_file": "audio/module3/slide_02_objectives.txt", "wav_file": "audio/module3/slide_02_objectives.wav", "approved": true},
+          "audio": {"script_file": "audio/module3/slide_02_objectives.txt", "wav_file": "audio/module3/slide_02_objectives.wav", "approved": true, "delivery_file": "audio/module3/slide_02_objectives.mp3"},
           "source_refs": [{"source": "SROI White Paper 1.0.0.pdf", "pages": "55-65"}]
         },
         {
@@ -748,7 +827,7 @@
             }
           },
           "term_refs": ["fit"],
-          "audio": {"script_file": "audio/module3/slide_03_naive_substitution.txt", "wav_file": "audio/module3/slide_03_naive_substitution.wav", "approved": true},
+          "audio": {"script_file": "audio/module3/slide_03_naive_substitution.txt", "wav_file": "audio/module3/slide_03_naive_substitution.wav", "approved": true, "delivery_file": "audio/module3/slide_03_naive_substitution.mp3"},
           "source_refs": [{"source": "SROI White Paper 1.0.0.pdf", "page": 61}]
         },
         {
@@ -764,7 +843,7 @@
             {"title": "Hardware reliability", "body": "Underperforming or dead lanes require diagnosis, replacement, or architectural failover before the Pod can return to service.", "tone": "red"}
           ],
           "term_refs": ["fec"],
-          "audio": {"script_file": "audio/module3/slide_04_reliability_types.txt", "wav_file": "audio/module3/slide_04_reliability_types.wav", "approved": true},
+          "audio": {"script_file": "audio/module3/slide_04_reliability_types.txt", "wav_file": "audio/module3/slide_04_reliability_types.wav", "approved": true, "delivery_file": "audio/module3/slide_04_reliability_types.mp3"},
           "source_refs": [{"source": "SROI White Paper 1.0.0.pdf", "pages": "55-56, 60-61"}]
         },
         {
@@ -805,7 +884,7 @@
             }
           },
           "term_refs": ["crc"],
-          "audio": {"script_file": "audio/module3/slide_05_retry_tax.txt", "wav_file": "audio/module3/slide_05_retry_tax.wav", "approved": true},
+          "audio": {"script_file": "audio/module3/slide_05_retry_tax.txt", "wav_file": "audio/module3/slide_05_retry_tax.wav", "approved": true, "delivery_file": "audio/module3/slide_05_retry_tax.mp3"},
           "source_refs": [{"source": "SROI White Paper 1.0.0.pdf", "pages": "55-56, 60-61"}]
         },
         {
@@ -830,7 +909,7 @@
               ]
             }
           },
-          "audio": {"script_file": "audio/module3/slide_06_silicon_reliability_target.txt", "wav_file": "audio/module3/slide_06_silicon_reliability_target.wav", "approved": true},
+          "audio": {"script_file": "audio/module3/slide_06_silicon_reliability_target.txt", "wav_file": "audio/module3/slide_06_silicon_reliability_target.wav", "approved": true, "delivery_file": "audio/module3/slide_06_silicon_reliability_target.mp3"},
           "source_refs": [{"source": "SROI White Paper 1.0.0.pdf", "pages": "55-56, 61-63, 92, 95"}]
         },
         {
@@ -861,7 +940,7 @@
               ]
             }
           },
-          "audio": {"script_file": "audio/module3/slide_07_temperature_lasers.txt", "wav_file": "audio/module3/slide_07_temperature_lasers.wav", "approved": true},
+          "audio": {"script_file": "audio/module3/slide_07_temperature_lasers.txt", "wav_file": "audio/module3/slide_07_temperature_lasers.wav", "approved": true, "delivery_file": "audio/module3/slide_07_temperature_lasers.mp3"},
           "source_refs": [{"source": "SROI White Paper 1.0.0.pdf", "pages": "56, 64-65, 93, 96"}]
         },
         {
@@ -878,7 +957,7 @@
             {"title": "Resiliency", "body": "Spare lanes and components can preserve service, but correlated failure modes reduce the theoretical benefit."},
             {"title": "Qualification", "body": "Behind-panel optics may need a higher bar than conventional pluggables because repair halts valuable compute."}
           ],
-          "audio": {"script_file": "audio/module3/slide_08_availability_architecture.txt", "wav_file": "audio/module3/slide_08_availability_architecture.wav", "approved": true},
+          "audio": {"script_file": "audio/module3/slide_08_availability_architecture.txt", "wav_file": "audio/module3/slide_08_availability_architecture.wav", "approved": true, "delivery_file": "audio/module3/slide_08_availability_architecture.mp3"},
           "source_refs": [{"source": "SROI White Paper 1.0.0.pdf", "pages": "62-65, 95-96"}]
         },
         {
@@ -893,7 +972,7 @@
             "Lower temperature and a deliberate laser strategy improve the reliability floor.",
             "Placement, diagnostics, repair, redundancy, and qualification must be designed together."
           ],
-          "audio": {"script_file": "audio/module3/slide_09_takeaways.txt", "wav_file": "audio/module3/slide_09_takeaways.wav", "approved": true},
+          "audio": {"script_file": "audio/module3/slide_09_takeaways.txt", "wav_file": "audio/module3/slide_09_takeaways.wav", "approved": true, "delivery_file": "audio/module3/slide_09_takeaways.mp3"},
           "source_refs": [{"source": "SROI White Paper 1.0.0.pdf", "pages": "55-65, 79-80"}]
         },
         {
@@ -928,7 +1007,7 @@
               "feedback_incorrect": "Behind-panel optics need stronger qualification, not less. Add diagnostics, resiliency, and temperature control."
             }
           ],
-          "audio": {"script_file": "audio/module3/slide_10_knowledge_check.txt", "wav_file": "audio/module3/slide_10_knowledge_check.wav", "approved": true},
+          "audio": {"script_file": "audio/module3/slide_10_knowledge_check.txt", "wav_file": "audio/module3/slide_10_knowledge_check.wav", "approved": true, "delivery_file": "audio/module3/slide_10_knowledge_check.mp3"},
           "source_refs": [{"source": "SROI White Paper 1.0.0.pdf", "pages": "55-65"}]
         },
         {
@@ -938,7 +1017,7 @@
           "next_module_number": 4,
           "next_module_title": "Choosing an Optical Architecture and Roadmap",
           "thank_you_message": "Nice work — you've finished Module 3: Engineering for Reliability at Pod Scale.",
-          "audio": {"script_file": "audio/module3/slide_11_up_next.txt", "wav_file": "audio/module3/slide_11_up_next.wav", "approved": true},
+          "audio": {"script_file": "audio/module3/slide_11_up_next.txt", "wav_file": "audio/module3/slide_11_up_next.wav", "approved": true, "delivery_file": "audio/module3/slide_11_up_next.mp3"},
           "source_refs": [{"source": "SROI White Paper 1.0.0.pdf", "pages": "66-81"}]
         }
       ]
@@ -957,7 +1036,7 @@
           "title": "Choosing an Optical Architecture and Roadmap",
           "subtitle": "Placement, signaling, switching, deployment readiness, and ecosystem action.",
           "version_chip": "Whitepaper v1.0.0 · August 2026",
-          "audio": {"script_file": "audio/module4/slide_01_title.txt", "wav_file": "audio/module4/slide_01_title.wav", "approved": true},
+          "audio": {"script_file": "audio/module4/slide_01_title.txt", "wav_file": "audio/module4/slide_01_title.wav", "approved": true, "delivery_file": "audio/module4/slide_01_title.mp3"},
           "source_refs": [{"source": "SROI White Paper 1.0.0.pdf", "pages": "34-38, 66-81"}]
         },
         {
@@ -973,27 +1052,73 @@
             "Evaluate PAM4, slow-and-wide optics, and short-reach copper at the 400G roadmap boundary.",
             "Identify the coordinated ecosystem actions required for broad adoption."
           ],
-          "audio": {"script_file": "audio/module4/slide_02_objectives.txt", "wav_file": "audio/module4/slide_02_objectives.wav", "approved": true},
+          "audio": {"script_file": "audio/module4/slide_02_objectives.txt", "wav_file": "audio/module4/slide_02_objectives.wav", "approved": true, "delivery_file": "audio/module4/slide_02_objectives.mp3"},
           "source_refs": [{"source": "SROI White Paper 1.0.0.pdf", "pages": "66-81"}]
         },
         {
           "id": 3,
           "type": "content_table",
           "slug": "placement_landscape",
-          "section_label": "Implementation Options",
-          "title": "Placement Options Span Serviceable to Fully Integrated",
-          "subtitle": "Paper values are directional system estimates, not guaranteed product specifications.",
-          "columns": ["Option", "Approx. optics power", "Serviceability", "Near-term readiness"],
-          "rows": [
-            ["LPO / RTLR", "~5-10 pJ/b", "Front-panel replaceable", "Highest"],
-            ["NPO", "~5 pJ/b", "Board removal", "High; 6.4T developing"],
-            ["CPO", "~4-5 pJ/b", "Package/factory repair", "Moderate; integration-led"],
-            ["Slow-and-wide", "~3 pJ/b optics", "Host dependent", "Emerging ecosystem"],
-            ["Fully retimed pluggable", "~13-15 pJ/b", "Front-panel replaceable", "Established but inefficient"]
+          "section_label": "Location and Attachment",
+          "title": "Five Optical Placement Options",
+          "subtitle": "Use the optical engine’s position to identify the family. Attachment determines the repair path.",
+          "columns": [
+            "Option",
+            "Engine location",
+            "Attachment and service"
           ],
-          "term_refs": ["lpo", "npo", "cpo"],
-          "audio": {"script_file": "audio/module4/slide_03_placement_landscape.txt", "wav_file": "audio/module4/slide_03_placement_landscape.wav", "approved": true},
-          "source_refs": [{"source": "SROI White Paper 1.0.0.pdf", "pages": "66-72, 96-97"}]
+          "rows": [
+            [
+              "FPO",
+              "System faceplate",
+              "Front-panel receptacle. Generally hot swappable."
+            ],
+            [
+              "NPO-PCB",
+              "Printed circuit board",
+              "Socketed or soldered. Socketed engines are replaceable after blade removal."
+            ],
+            [
+              "NPO-HDI",
+              "HDI substrate outside the host package",
+              "Socketed or soldered. Socketed engines are replaceable after blade removal."
+            ],
+            [
+              "CPO",
+              "Inside package · standard packaging",
+              "Soldered. Chiplet-level interoperability with no engine replacement."
+            ],
+            [
+              "CPO-AP",
+              "Inside package · advanced packaging",
+              "Soldered. Chiplet-level interoperability with no engine replacement."
+            ]
+          ],
+          "term_refs": [
+            "fpo",
+            "npo",
+            "hdi",
+            "cpo",
+            "lpo"
+          ],
+          "audio": {"script_file": "audio/module4/slide_03_placement_landscape.txt", "wav_file": "audio/module4/slide_03_placement_landscape.wav", "approved": true, "delivery_file": "audio/module4/slide_03_placement_landscape.mp3"},
+          "source_refs": [
+            {
+              "source": "Optical Connectivity Options · FTI SROI workstream draft v0.5.5",
+              "url": "https://github.com/opencomputeproject/integrated-optics-reqs",
+              "section": "Table 1 and terminology notes"
+            }
+          ],
+          "reference_links": [
+            {
+              "label": "Optical Connectivity Options v0.5.5 · comparison",
+              "url": "https://opencomputeproject.github.io/integrated-optics-reqs/#comparison"
+            },
+            {
+              "label": "Optical Connectivity Options v0.5.5 · source of record",
+              "url": "https://github.com/opencomputeproject/integrated-optics-reqs"
+            }
+          ]
         },
         {
           "id": 4,
@@ -1004,15 +1129,51 @@
           "subtitle": "The correct answer depends on the constraint the deployment cannot relax.",
           "grid_cols": 3,
           "cards": [
-            {"title": "Power", "body": "Moving conversion toward the ASIC reduces electrical loss and equalization.", "tone": "green"},
-            {"title": "Serviceability", "body": "Front-panel modules minimize field-repair scope and downtime.", "tone": "blue"},
+            {
+              "title": "Power",
+              "body": "A shorter path can reduce electrical loss and equalization. Use the white paper’s optics-only estimates for early sizing.",
+              "tone": "green"
+            },
+            {
+              "title": "Serviceability",
+              "body": "Front-panel modules typically support hot swap. Socketed NPO calls for blade removal.",
+              "tone": "blue"
+            },
             {"title": "Density", "body": "NPO and CPO better match package escape and faceplate pressure.", "tone": "green"},
             {"title": "Reliability evidence", "body": "New dense solutions need field data and qualification before scale-up deployment.", "tone": "amber"},
-            {"title": "Supply chain", "body": "Tighter integration can concentrate sourcing and interoperability risk.", "tone": "red"},
-            {"title": "Repair cost", "body": "Behind-panel failures can require board, package, or factory-level replacement.", "tone": "red"}
+            {
+              "title": "Interoperability",
+              "body": "CPO can interoperate at the chiplet level. Field service depends on how the engine is attached.",
+              "tone": "red"
+            },
+            {
+              "title": "Repair cost",
+              "body": "Soldered NPO and CPO increase the scope of a repair to the board or package assembly.",
+              "tone": "red"
+            }
           ],
-          "audio": {"script_file": "audio/module4/slide_04_system_tradeoffs.txt", "wav_file": "audio/module4/slide_04_system_tradeoffs.wav", "approved": true},
-          "source_refs": [{"source": "SROI White Paper 1.0.0.pdf", "pages": "69-72, 96-97"}]
+          "audio": {"script_file": "audio/module4/slide_04_system_tradeoffs.txt", "wav_file": "audio/module4/slide_04_system_tradeoffs.wav", "approved": true, "delivery_file": "audio/module4/slide_04_system_tradeoffs.mp3"},
+          "source_refs": [
+            {
+              "source": "SROI White Paper 1.0.0.pdf",
+              "pages": "69-72, 96-97"
+            },
+            {
+              "source": "Optical Connectivity Options · FTI SROI workstream draft v0.5.5",
+              "url": "https://github.com/opencomputeproject/integrated-optics-reqs",
+              "section": "Table 1"
+            }
+          ],
+          "reference_links": [
+            {
+              "label": "SROI white paper · Table A-5 · pp. 96–97",
+              "url": "https://www.opencompute.org/documents/sroi-white-paper-1-0-0-pdf#page=96"
+            },
+            {
+              "label": "Optical Connectivity Options v0.5.5 · comparison",
+              "url": "https://opencomputeproject.github.io/integrated-optics-reqs/#comparison"
+            }
+          ]
         },
         {
           "id": 5,
@@ -1038,7 +1199,7 @@
               ]
             }
           },
-          "audio": {"script_file": "audio/module4/slide_05_two_tier_path.txt", "wav_file": "audio/module4/slide_05_two_tier_path.wav", "approved": true},
+          "audio": {"script_file": "audio/module4/slide_05_two_tier_path.txt", "wav_file": "audio/module4/slide_05_two_tier_path.wav", "approved": true, "delivery_file": "audio/module4/slide_05_two_tier_path.mp3"},
           "source_refs": [{"source": "SROI White Paper 1.0.0.pdf", "pages": "71-72"}]
         },
         {
@@ -1077,7 +1238,7 @@
           },
           "term_refs": ["ocs"],
           "reference_links": [{"label": "OCP OCS subproject", "url": "https://www.opencompute.org/community/optical-circuit-switching"}],
-          "audio": {"script_file": "audio/module4/slide_06_optical_circuit_switching.txt", "wav_file": "audio/module4/slide_06_optical_circuit_switching.wav", "approved": true},
+          "audio": {"script_file": "audio/module4/slide_06_optical_circuit_switching.txt", "wav_file": "audio/module4/slide_06_optical_circuit_switching.wav", "approved": true, "delivery_file": "audio/module4/slide_06_optical_circuit_switching.mp3"},
           "source_refs": [{"source": "SROI White Paper 1.0.0.pdf", "pages": "34-38"}]
         },
         {
@@ -1109,7 +1270,7 @@
             }
           },
           "term_refs": ["pam4", "ber", "snr", "rin", "imdd"],
-          "audio": {"script_file": "audio/module4/slide_07_pam4_at_400g.txt", "wav_file": "audio/module4/slide_07_pam4_at_400g.wav", "approved": true},
+          "audio": {"script_file": "audio/module4/slide_07_pam4_at_400g.txt", "wav_file": "audio/module4/slide_07_pam4_at_400g.wav", "approved": true, "delivery_file": "audio/module4/slide_07_pam4_at_400g.mp3"},
           "source_refs": [{"source": "SROI White Paper 1.0.0.pdf", "pages": "73-75, 93"}]
         },
         {
@@ -1146,7 +1307,7 @@
             }
           },
           "term_refs": ["wdm"],
-          "audio": {"script_file": "audio/module4/slide_08_slow_and_wide.txt", "wav_file": "audio/module4/slide_08_slow_and_wide.wav", "approved": true},
+          "audio": {"script_file": "audio/module4/slide_08_slow_and_wide.txt", "wav_file": "audio/module4/slide_08_slow_and_wide.wav", "approved": true, "delivery_file": "audio/module4/slide_08_slow_and_wide.mp3"},
           "source_refs": [{"source": "SROI White Paper 1.0.0.pdf", "pages": "70-75, 80, 93-97"}]
         },
         {
@@ -1176,7 +1337,7 @@
               ]
             }
           },
-          "audio": {"script_file": "audio/module4/slide_09_copper_at_400g.txt", "wav_file": "audio/module4/slide_09_copper_at_400g.wav", "approved": true},
+          "audio": {"script_file": "audio/module4/slide_09_copper_at_400g.txt", "wav_file": "audio/module4/slide_09_copper_at_400g.wav", "approved": true, "delivery_file": "audio/module4/slide_09_copper_at_400g.mp3"},
           "source_refs": [{"source": "SROI White Paper 1.0.0.pdf", "pages": "76-78"}]
         },
         {
@@ -1191,7 +1352,7 @@
             "Keep both fast PAM4 and slow-and-wide WDM paths open while 400G technology matures.",
             "Coordinate reach classes, qualification tiers, interface objectives, and protocol roadmaps."
           ],
-          "audio": {"script_file": "audio/module4/slide_10_takeaways.txt", "wav_file": "audio/module4/slide_10_takeaways.wav", "approved": true},
+          "audio": {"script_file": "audio/module4/slide_10_takeaways.txt", "wav_file": "audio/module4/slide_10_takeaways.wav", "approved": true, "delivery_file": "audio/module4/slide_10_takeaways.mp3"},
           "source_refs": [{"source": "SROI White Paper 1.0.0.pdf", "pages": "79-81"}]
         },
         {
@@ -1203,14 +1364,28 @@
           "questions": [
             {
               "id": "m4_q1",
-              "prompt": "Which option best matches a near-term deployment where field serviceability is the top priority?",
+              "prompt": "A technician can remove a blade during maintenance. Which behind-panel option allows the optical engine to be replaced after blade removal?",
               "choices": [
-                {"id": "a", "text": "LPO or RTLR front-panel pluggables", "correct": true},
-                {"id": "b", "text": "A proprietary soldered CPO assembly", "correct": false, "feedback_incorrect": "CPO can improve power and signal integrity, but it raises the field-repair scope."},
-                {"id": "c", "text": "An unqualified slow-and-wide ecosystem", "correct": false, "feedback_incorrect": "Slow-and-wide approaches remain promising but need a mature manufacturing and connector ecosystem."}
+                {
+                  "id": "a",
+                  "text": "Socketed NPO-PCB",
+                  "correct": true
+                },
+                {
+                  "id": "b",
+                  "text": "Soldered NPO-HDI",
+                  "correct": false,
+                  "feedback_incorrect": "The soldered NPO-HDI engine remains attached to its substrate when the blade is removed."
+                },
+                {
+                  "id": "c",
+                  "text": "Soldered CPO-AP",
+                  "correct": false,
+                  "feedback_incorrect": "The CPO-AP engine is soldered inside the package. Chiplet interoperability does not provide a replaceable engine."
+                }
               ],
-              "feedback_correct": "Correct. The paper identifies LPO and RTLR as the accessible serviceability-first entry point.",
-              "feedback_incorrect": "Start with the paper's two-tier recommendation and the repair path of each option."
+              "feedback_correct": "Correct. The socketed NPO engine is replaceable after blade removal.",
+              "feedback_incorrect": "Check whether the optical engine is mounted in a socket or soldered to the assembly."
             },
             {
               "id": "m4_q2",
@@ -1226,8 +1401,18 @@
               "feedback_incorrect": "Fragmented protocol-specific optics work against the volume, cost, and reliability goals of SROI."
             }
           ],
-          "audio": {"script_file": "audio/module4/slide_11_knowledge_check.txt", "wav_file": "audio/module4/slide_11_knowledge_check.wav", "approved": true},
-          "source_refs": [{"source": "SROI White Paper 1.0.0.pdf", "pages": "66-81"}]
+          "audio": {"script_file": "audio/module4/slide_11_knowledge_check.txt", "wav_file": "audio/module4/slide_11_knowledge_check.wav", "approved": true, "delivery_file": "audio/module4/slide_11_knowledge_check.mp3"},
+          "source_refs": [
+            {
+              "source": "SROI White Paper 1.0.0.pdf",
+              "pages": "66-81"
+            },
+            {
+              "source": "Optical Connectivity Options · FTI SROI workstream draft v0.5.5",
+              "url": "https://github.com/opencomputeproject/integrated-optics-reqs",
+              "section": "Table 1 · Interoperability & Binding"
+            }
+          ]
         },
         {
           "id": 12,
@@ -1238,9 +1423,21 @@
           "cert_message": "You've completed the full course. You can now evaluate SROI as a reach-defined system architecture across topology, power, reliability, placement, and ecosystem readiness.",
           "reference_links": [
             {"label": "Read the SROI whitepaper", "url": "https://www.opencompute.org/documents/sroi-white-paper-1-0-0-pdf"},
-            {"label": "Join the SROI workstream", "url": "https://www.opencompute.org/community/short-reach-optical-interconnect"}
+            {"label": "Join the SROI workstream", "url": "https://www.opencompute.org/community/short-reach-optical-interconnect"},
+            {
+              "label": "Read Optical Connectivity Options v0.5.5",
+              "url": "https://opencomputeproject.github.io/integrated-optics-reqs/"
+            },
+            {
+              "label": "Placement drawings · side and top views",
+              "url": "https://opencomputeproject.github.io/integrated-optics-reqs/#illustrations"
+            },
+            {
+              "label": "Optical Connectivity Options v0.5.5 · source of record",
+              "url": "https://github.com/opencomputeproject/integrated-optics-reqs"
+            }
           ],
-          "audio": {"script_file": "audio/module4/slide_12_course_complete.txt", "wav_file": "audio/module4/slide_12_course_complete.wav", "approved": true},
+          "audio": {"script_file": "audio/module4/slide_12_course_complete.txt", "wav_file": "audio/module4/slide_12_course_complete.wav", "approved": true, "delivery_file": "audio/module4/slide_12_course_complete.mp3"},
           "source_refs": [{"source": "SROI White Paper 1.0.0.pdf", "pages": "79-81"}]
         }
       ]
@@ -1275,5 +1472,6 @@
         "summary": "Compare optical integration, signaling, circuit switching, and near-term deployment choices. Evaluate roadmap boundaries and identify the coordinated ecosystem actions needed for adoption."
       }
     ]
-  }
+  },
+  "index_show_module_status": false
 }

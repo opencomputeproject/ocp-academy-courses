@@ -5,14 +5,14 @@ const { spawn } = require('child_process');
 const { chromium } = require('playwright');
 
 const ROOT = path.resolve(__dirname, '..');
-const QA_DIR = path.resolve(ROOT, '..', 'tmp', 'video-qa');
-const FFMPEG = '/Applications/Logi Tune.app/Contents/Resources/ffmpeg/ffmpeg';
+const QA_DIR = process.env.SROI_VIDEO_QA_DIR || path.resolve(ROOT, '..', 'tmp', 'video-qa');
+const FFMPEG = process.env.FFMPEG_BIN || '/Applications/Logi Tune.app/Contents/Resources/ffmpeg/ffmpeg';
 const FPS = 24;
 const CLEARANCE = 12;
 
 const animations = [
   { name: 'scale_up_bottleneck', duration: 22, poster: 0.57 },
-  { name: 'optical_placement', duration: 22, poster: 0.72 },
+  { name: 'optical_placement', duration: Number(process.env.SROI_PLACEMENT_DURATION || 51.3907), poster: 1 },
   { name: 'retry_tax', duration: 24, poster: 0.72 },
   { name: 'optical_circuit_switching', duration: 22, poster: 0.72 },
   { name: 'slow_wide_wdm', duration: 20, poster: 0.64 },
