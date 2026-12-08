@@ -38,6 +38,7 @@ It also includes the `academy-wizard` Codex skill used to author and rebuild cou
 | [OCP L.O.C.K.: Secure Key Management for Self-Encrypting Storage](courses/ocp-lock-secure-key-management-for-self-encrypting-storage/README.md) | Trace secure key management for self-encrypting storage through threat models, key hierarchies, lifecycle rules, controller interfaces, and compliance requirements. |
 | [OCP MHS Modular Plug-and-Play (M-PNP)](courses/ocp-mhs-modular-plug-and-play-m-pnp/README.md) | Explore modular hardware discovery, FRU data, boot coordination, programmable-device interfaces, and conformance requirements for interoperable platforms. |
 | [OCP NIC 3.0 Technical Overview](courses/ocp-nic-3-0-technical-overview/README.md) | Review NIC form factors, mechanical and electrical interfaces, management, firmware, signal integrity, thermal design, and compliance requirements. |
+| [OCP NVMe SSD Qualification and Operations](courses/ocp-nvme-ssd-qualification-and-operations/README.md) | Qualify datacenter SSDs against v2.8, interpret fleet health and latency, trace an Admin timeout, and verify recovery, firmware activation, and device security. |
 | [Understanding and Procuring Open Technologies and Products](courses/ocp-orientation/understanding-and-procuring-open-technologies-and-products/README.md) | Assess open-technology ecosystems, commercial models, benefits, and qualification criteria to support informed procurement decisions. |
 | [Introduction to the OCP Solution Provider Program](courses/ocp-orientation/introduction-to-the-ocp-solution-provider-program/README.md) | Understand how OCP Marketplace listings, recognition programs, agreements, and fees help solution providers bring offerings to the OCP market. |
 | [OCP's Volunteer Leadership Guide](courses/ocp-orientation/ocp-volunteer-leadership-guide/README.md) | Learn volunteer leadership responsibilities, project onboarding, community collaboration, contribution processes, and product and data-center recognition. |
@@ -124,6 +125,7 @@ courses/
   ocp-lock-secure-key-management-for-self-encrypting-storage/
   ocp-mhs-modular-plug-and-play-m-pnp/
   ocp-nic-3-0-technical-overview/
+  ocp-nvme-ssd-qualification-and-operations/
   ocp-orientation/understanding-and-procuring-open-technologies-and-products/
   ocp-orientation/introduction-to-the-ocp-solution-provider-program/
   ocp-orientation/ocp-volunteer-leadership-guide/

@@ -1,0 +1,9 @@
+# pronunciation: I/O -> I O
+
+Start by capturing the running firmware revision, the active slot, device health, and a sample of host I/O. Establish a comparison point before the update, so you can detect changes in both the drive and the workload.
+
+Image Download transfers the candidate image. The drive still has a currently running image. Keep the intended image and device identity visible in the change record as you move from transfer to commit.
+
+Firmware Commit selects the action. Depending on that action and the completion status, activation can happen without reset or at the applicable reset. Treat the command completion and the currently active revision as separate observations.
+
+After activation, read Firmware Slot Information and Identify Controller. Use the Persistent Event Log to correlate firmware commit and reset events. Check health and run controlled Admin and I O checks. Close the change once the intended image is active and the device meets the acceptance criteria.

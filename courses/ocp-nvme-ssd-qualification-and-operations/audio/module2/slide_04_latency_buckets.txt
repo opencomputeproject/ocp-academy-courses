@@ -1,0 +1,9 @@
+# pronunciation: I/O -> I O; C3h -> C three hex
+
+Start at the host. It will usually time an I O request from a point before the controller fetches it to a point after the completion becomes visible. Queueing and software can both affect that interval.
+
+The controller measures a narrower interval, from fetching the command from the submission queue to posting its completion. Comparing those two timing windows helps you ask where the extra time might have accumulated.
+
+A threshold crossing increments the associated Latency Monitor counter for that command type. Log page C three hex also carries measured latency and timestamps for diagnosing long commands. Compare readings against the configured thresholds. A bucket count by itself gives you no fleet percentile.
+
+When the window ends, the device takes a static snapshot of the active buckets. The active buckets then accumulate measurements for the next window. When a qualifying event triggers the separate Latency Monitor Debug log, that capture can provide more context. Line it up with your host trace before you attribute the stall.
