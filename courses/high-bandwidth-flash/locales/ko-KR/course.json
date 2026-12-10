@@ -376,10 +376,11 @@
           "slug": "performance_envelope",
           "section_label": "사양 목표",
           "title": "v0.7.0 성능 범위",
-          "subtitle": "세 가지 등급은 16채널 모델을 유지하면서 채널 속도와 스택 높이를 확장합니다.",
+          "subtitle": "등급 1은 채널당 48 GB/s인 호스트 채널 8개로 최대 384 GB/s를 제공합니다.",
           "columns": [
             "등급",
             "UCIe 속도",
+            "최대 UCIe 모듈 수",
             "최대 사용자 대역폭",
             "최대 스택 높이"
           ],
@@ -387,18 +388,21 @@
             [
               "1",
               "8 GT/s",
+              "8",
               "0.384 TB/s",
               "8단"
             ],
             [
               "2",
               "16 GT/s",
+              "16",
               "1.536 TB/s",
               "16단"
             ],
             [
               "3",
               "32 GT/s",
+              "16",
               "3.072 TB/s",
               "16단"
             ]
@@ -416,6 +420,18 @@
             {
               "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
               "page": 16
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 29
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 32
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 35
             }
           ]
         },
@@ -429,7 +445,7 @@
             "HBF는 xPU 가까이에 새로운 NAND 기반 계층을 추가하여 HBM과 SSD를 보완합니다.",
             "OCP 사양은 특정 공급업체의 완성품이 아니라 개방형 통합 경계를 정의합니다.",
             "512 GiB 용량 계산과 세 가지 대역폭 등급이 버전 0.7.0의 범위를 제시합니다.",
-            "16채널 병렬성이 총 성능의 기반입니다."
+            "여러 호스트 채널을 병렬로 사용해야 최대 대역폭을 낼 수 있습니다."
           ],
           "audio": {
             "script_file": "audio/module1/slide_07_module1_summary.txt",
@@ -492,7 +508,7 @@
               "choices": [
                 {
                   "id": "a",
-                  "text": "16개의 독립 호스트 채널",
+                  "text": "속도 등급에 따라 최대 16개의 독립 호스트 채널 지원",
                   "correct": true
                 },
                 {
@@ -516,7 +532,7 @@
                   "correct": false
                 }
               ],
-              "feedback_correct": "정답입니다. HBF는 xPU 인접 비일관성 NAND 계층과 16개의 병렬 호스트 채널을 결합합니다.",
+              "feedback_correct": "정답입니다. HBF는 xPU 가까이에 배치되는 비일관성 NAND 계층입니다. 독립 호스트 채널 수는 등급 1에서 최대 8개, 등급 2와 3에서 최대 16개입니다.",
               "feedback_incorrect": "HBF는 읽기에 최적화되어 있고 내구성에 한계가 있습니다. 사양은 영구 데이터를 위해 SSD와 같은 영구 스토리지를 계속 권장합니다."
             }
           ],
@@ -564,7 +580,7 @@
           "type": "title",
           "slug": "module_title",
           "title": "HBF가 용량을 xPU에 연결하는 방식",
-          "subtitle": "스택 구성, UCIe 채널, AXI 및 데이터 스트라이핑",
+          "subtitle": "16채널 구성의 스택 구조, UCIe, AXI 및 데이터 스트라이핑",
           "module_number": 2,
           "version_chip": "OCP HBF v0.7.0 · 2026년 8월",
           "audio": {
@@ -954,7 +970,7 @@
           "type": "title",
           "slug": "module_title",
           "title": "AI 서빙을 위한 HBF 프로그래밍",
-          "subtitle": "메모리 매핑, 수명 주기 관리 및 워크로드 인식형 배치",
+          "subtitle": "16채널 스택의 메모리 매핑, 수명 주기 관리 및 데이터 배치",
           "module_number": 3,
           "version_chip": "OCP HBF v0.7.0 · 2026년 8월",
           "audio": {
