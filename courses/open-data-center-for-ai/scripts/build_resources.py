@@ -37,17 +37,64 @@ body='<p>Authority: published Revision 1.0, effective November 12, 2026. Use thi
 for row in ledger: body+='<tr>'+''.join('<td>'+e(v)+'</td>' for v in row)+'</tr>'
 body+='</tbody></table><h2 id="table3">Table 3 cooling capacity</h2><p>The table uses 3 m/s based on the ASHRAE Fundamentals pipe-sizing reference identified in the specification. Capacities are in kW. Use the flow ratio for the equipment under review.</p><table><thead><tr><th>Diameter (in)</th><th>1 L/min/kW</th><th>1.5 L/min/kW</th></tr></thead><tbody>'
 for row in [(1,91,61),(2,365,243),(3,820,547),(4,1459,972)]: body+='<tr>'+''.join('<td>'+str(v)+'</td>' for v in row)+'</tr>'
-body+='</tbody></table><p class="note">At 300 kW, a 2 in flow path clears the table screen at 1 L/min/kW (365 kW) and falls short at 1.5 L/min/kW (243 kW). Verify actual bore, pressure loss, fluid and temperature conditions, branches, valves, connectors, and operating margins. The specification notes availability up to 2 in for quick connects at publication. Larger table diameters describe flow paths.</p><h2 id="section7">Future directions in Section 7</h2><p>Use these informative directions for planning. Current acceptance uses the applicable provisions in Sections 4–6.</p><ul><li>Modular busway taps spanning 100–500 A and envisioned hot-swappable interfaces.</li><li>Possible medium-voltage to 800 V DC conversion and different usable row space. Density details remain open, and timing depends on coordination with the LVDC workstream.</li><li>Liquid-cooled networking and compute from 2028 onward, with storage expected to remain air-cooled.</li><li>Building controls and automated valve isolation for local loops. Protocols and operating agreements remain open.</li></ul><p>The specification targets a Q2 2027 revision for follow-up on modular power interfaces, cooling alignment, and controls. These dates describe the outlook at publication.</p>'
+body+='</tbody></table><p class="note">Both designs transfer 300 kW to water. At the required flows, water warms about 14.3°C in A and 9.6°C in B. In a series loop, more flow helps keep the second cold plate inlet cooler. The temperature rises illustrate the heat balance for water. Table 3 supplies the flow ratios. Hold the 2 in bore and 3 m/s speed fixed. The path carries about 365 L/min. At 300 kW, System A requires 300 × 1 = 300 L/min. System B requires 300 × 1.5 = 450 L/min. Dividing the same flow limit by these requirements per kW gives 365 and 243 kW respectively. <a href="row_b.html#flow">Try another heat load</a>. Verify actual bore, pressure loss, fluid and temperature conditions, branches, valves, connectors, and operating margins. The specification notes availability up to 2 in for quick connects at publication. Larger table diameters describe flow paths.</p><h2 id="section7">Future directions in Section 7</h2><p>Use these informative directions for planning. Current acceptance uses the applicable provisions in Sections 4–6.</p><ul><li>Modular busway taps spanning 100–500 A and envisioned hot-swappable interfaces.</li><li>Possible medium-voltage to 800 V DC conversion and different usable row space. Density details remain open, and timing depends on coordination with the LVDC workstream.</li><li>Liquid-cooled networking and compute from 2028 onward, with storage expected to remain air-cooled.</li><li>Building controls and automated valve isolation for local loops. Protocols and operating agreements remain open.</li></ul><p>The specification targets a Q2 2027 revision for follow-up on modular power interfaces, cooling alignment, and controls. These dates describe the outlook at publication.</p>'
 (RES/'requirements_ledger.html').write_text(page('Requirements ledger and capacity assumptions',body))
 
-body='<p>A one-page review record. Fill it locally, then print or save as PDF. No values are sent to a server or stored automatically.</p><button id="printWorksheet">Print / save as PDF</button><div class="grid">'
-fields=[('Project / equipment / date',''),('Source authority','Revision 1.0 · November 12, 2026 · section/page:'),('Requirement / target / recommendation + datum',''),('Measured site or equipment condition',''),('Proposed design / variation + assumptions',''),('Required evidence','Moving and installed loads, space and access, power, fluid and operating conditions:'),('Owners + required reviewers',''),('Disposition + open actions','OPEN / accepted / rejected / superseded. Record the evidence, owner and date.'),('Future options to plan for','Record space, interfaces or controls and what evidence is still needed.')]
-for label,value in fields: body+=f'<label class="field">{e(label)}<textarea aria-label="{e(label)}">{e(value)}</textarea></label>'
-body+='</div><p class="note">Do not close the record on a drawing or a checkmark alone. Identify the evidence and accountable decision. Appendix examples do not replace the core text; custom-design language is not blanket permission to vary other requirements.</p><h2 class="print-break">Filled learning example — constrained overhead</h2><table><tbody>'
-for a,b in [('Authority','§4.2, p. 8. The two-busway reference is 18 ft floor to beam underside including the plenum. Constrained facilities need a custom design.'),('Site','Illustrative measured height of 17 ft 6 in floor to beam underside.'),('Proposal','Custom coordinated overhead arrangement, pending review.'),('Evidence','Measured section, clearances, plenum and thermal analysis, structure, fire protection, maintenance and actual equipment interfaces.'),('Owners','MEP lead coordinates accountable structural, electrical, mechanical, fire and operator reviewers.'),('Disposition','OPEN. Confirm scope, assumptions, evidence and required acceptance.')]: body+='<tr><th>'+e(a)+'</th><td>'+e(b)+'</td></tr>'
-body+='</tbody></table>'
+body="""<style>
+select{display:block;margin:8px 0;background:white;border:1px solid #909782;font:inherit;color:#252659;max-width:100%;padding:8px}
+.paper{display:none}.field{font-weight:600;color:#343895}.field textarea,.field select{font-weight:400;margin-top:6px}.examples{margin-top:22px}
+@media print{.grid{display:block}.field{display:block;min-height:0;padding:6px 8px;margin-bottom:4px;break-inside:auto}.field select,textarea{display:none!important}.paper{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font-weight:400;min-height:1.4em;color:#25252a}.field>strong{display:block;break-after:avoid}tr{break-inside:avoid}.examples{break-before:page}.note{padding:8px 10px;margin:7px 0}}
+</style><p class="no-print">Use a separate record for each decision. This page keeps your entries only while it stays open. Print or save a PDF before leaving. <a href="row_b.html" target="_blank" rel="noopener">Open the Row B exercises</a> in another tab.</p>
+<p class="note"><b>Open</b> means evidence is missing. <b>Verified</b> means this specific check has supporting evidence. <b>Failed</b> means the proposal missed the stated condition. A single verified check cannot approve an installation.</p>
+<button id="printWorksheet">Print / save as PDF</button><div class="grid">"""
+fields=[
+ ('Project, equipment and date',''),
+ ('Source, section and page','Open Data Center Specification · Revision 1.0 · '),
+ ('Requirement, target or recommendation and measurement points',''),
+ ('Measured site or equipment condition',''),
+ ('Proposed arrangement and assumptions',''),
+ ('Required evidence',''),
+ ('Owner and required reviewers',''),
+ ('Next action, due date and decision record',''),
+ ('Future options to plan for separately','')]
+for label,value in fields:
+    body+=f'<label class="field"><strong>{e(label)}</strong><textarea aria-label="{e(label)}">{e(value)}</textarea><span class="paper"></span></label>'
+body+="""
+<label class="field"><strong>Current check</strong>
+<select aria-label="Current check" id="decision"><option>Open</option><option>Verified</option><option>Failed</option></select><span class="paper"></span></label></div>
+<script>
+(function(){
+  function mirror(){
+    document.querySelectorAll('.field').forEach(field=>{
+      field.querySelector('.paper').textContent=field.querySelector('textarea,select').value || '______________________';
+    });
+  }
+  window.addEventListener('beforeprint',mirror);
+  document.addEventListener('input',mirror);
+  document.addEventListener('change',mirror);
+  mirror();
+})();
+</script>
+<div class="examples"><h2>Two decisions for Row B</h2><p>These examples show how the same project can have different outcomes for separate checks.</p>"""
+for title,rows in [
+ ('Overhead clearance · Open',[
+ ('Authority','§4.2, p. 8. The two-busway reference is 18 ft from the floor to the beam underside including the plenum. Constrained facilities need a custom design.'),
+ ('Site','The measured distance is 17 ft 6 in. The proposed two-busway arrangement is 6 in short.'),
+ ('Evidence','Request a coordinated section with plenum, thermal, structural, fire protection and maintenance clearances.'),
+ ('Action','The MEP lead coordinates the operator and specialists. Keep acceptance open pending a documented design review.')]),
+ ('System B liquid path · Failed',[
+ ('Authority','§6.2, Table 3, p. 10. For this first check, assume one 2-inch bore at 3 m/s. The ideal flow limit is about 365 L/min.'),
+ ('Demand','300 kW × 1.5 L/min/kW = 450 L/min. The proposed path falls short by about 85 L/min. At this ratio the table gives 243 kW.'),
+ ('Evidence','Ask the supplier for the operating point, actual bore, fluid, temperature, losses, branch balance and required margin.'),
+ ('Action','The mechanical lead requests a revised path or equipment proposal. Repeat the check before closing the record.'),
+ ('Future planning','Document alarm handling and isolation responsibilities separately. A future control system cannot resolve the present flow shortfall.')])]:
+    body+='<h3>'+e(title)+'</h3><table><tbody>'
+    for a,b in rows:body+='<tr><th>'+e(a)+'</th><td>'+e(b)+'</td></tr>'
+    body+='</tbody></table>'
+body+='</div>'
 (RES/'compatibility_review.html').write_text(page('Compatibility review worksheet',body))
-
+practice=Path(__file__).with_name('row_b.html.in').read_text()
+(RES/'row_b.html').write_text(practice.replace('%%SPEC_URL%%', SPEC_URL) + '\n')
 body='<p>Complete narration text, with conventional acronym spelling. Use the slide’s Transcript control for the same text while studying. Technical figures remain illustrative unless specifically identified as source material.</p>'
 durations={}
 for m in course['modules']:
@@ -68,7 +115,7 @@ for m in course['modules']:
     durations[str(m['id'])]=round(duration,3) if audio_complete else None
 (RES/'course_transcript.html').write_text(page('Open Data Center for AI — complete transcript',body))
 (OUT/'narration_durations.json').write_text(json.dumps({'modules':durations,'total':round(sum(durations.values()),3) if all(v is not None for v in durations.values()) else None},indent=2)+'\n')
-print('Built worksheet, requirements ledger, full transcript, and measured narration durations.')
+print('Built Row B practice, worksheet, requirements ledger, full transcript, and measured narration durations.')
 
 figures=[
 ('source_fig01_row_envelope.png','Google · typical row layout with multiple rack depths',10),

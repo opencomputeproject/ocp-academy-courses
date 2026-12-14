@@ -8,20 +8,42 @@ The course uses the published specification as its technical baseline, with the 
 
 | Module | Title | Narration | Learner focus |
 |---|---|---:|---|
-| 1 | Why Open Data Center for AI, Why Now | 5:37 | Recognize deployment blockers, follow the specification's evolution, and preserve supplier choice through common interfaces. |
-| 2 | The Facility Compatibility Envelope | 4:49 | Check moving and installed loads, dimensional references, overhead clearance, and modular row density. |
-| 3 | Power and Cooling at AI Density | 5:40 | Apply capacity at the right scale, trace parallel rack loops, and screen a cooling path against the required flow ratio. |
-| 4 | Apply the Specification Without Freezing Innovation | 5:20 | Evaluate design examples and current acceptance evidence, then record options for future power, cooling, and controls. |
+| 1 | Why Open Data Center for AI, Why Now | 5:01 | Recognize deployment blockers, follow the specification's evolution, and preserve supplier choice through common interfaces. |
+| 2 | The Facility Compatibility Envelope | 4:38 | Check moving and installed loads, dimensional references, overhead clearance, and modular row density. |
+| 3 | Power and Cooling at AI Density | 6:12 | Apply capacity at the right scale, trace parallel rack loops, and screen a cooling path against the required flow ratio. |
+| 4 | Apply the Specification Without Freezing Innovation | 5:18 | Evaluate design examples and current acceptance evidence, then record options for future power, cooling, and controls. |
 
-There are 37 slides, four narrated two-question knowledge checks, and ten silent teaching videos. Measured narration is about **21:26**. The **45-minute** learner estimate includes interaction and reference review. See [LMS catalog metadata](lms-catalog.md).
+There are 37 slides, four narrated two-question knowledge checks, and twelve silent teaching videos. Measured narration is about **21:10**. The **45-minute** learner estimate includes interaction and reference review. See [LMS catalog metadata](lms-catalog.md).
+
+## Row B case
+
+A fictional neocloud operator has seven positions in a 32 ft row and an illustrative 800 kW allowance. A customer requests seven racks and 1 MW. The same case connects delivery, site capacity and supplier decisions. The example numbers belong to the case. For normative text use the linked specification.
+
+The optional practice page includes the brief, lift, row length, peak load, flow, rack space and source interpretation. It stores no answers or learner state. The worksheet prints expanded answers and two sample records. Each module retains one single-choice question with specific feedback for each incorrect answer and one multi-select question with a common explanation. Learners can retry after submitting.
+
+### Teaching animation source
+
+The delivered MP4s and posters are course assets. Rebuilding learner pages uses these files directly. For video editing, use `animations/row_b.py` for M1S3, M2S3, M2S4, M2S6, M3S3, M3S5–7, M4S3–4 and M4S6. M2S5 retains the previous overhead animation. To regenerate a scene you need Pillow, PyAV, FFmpeg with libx264, Franklin Gothic Book and Demi, and the corresponding paced WAV master. Set `COURSE_FONTS` to the font directory and `FFMPEG_BIN` to the encoder when needed. The earlier animation sources remain available for physical reference scenes.
+
+For M2S3, M3S6, M3S7, M4S3 and M4S6, supply the earlier video with the same file name as a source plate. The example below retrieves the correct original from repository history. Use a separate folder so re-encoding cannot overwrite the input. From the repository root with the approved master directory containing `audio/moduleN` and its WAVs, run the following for M3S7.
+
+```bash
+plates=$(mktemp -d)
+asset=m3_manifold_capacity_motion.mp4
+git show "0b7faa9474:courses/open-data-center-for-ai/figures/$asset" > "$plates/$asset"
+python3 courses/open-data-center-for-ai/animations/row_b.py 37 \
+  --audio "$MASTER_DIRECTORY" --plates "$plates" --review "$REVIEW_OUTPUT"
+```
+
+Use `--preview` for a contact sheet only. A full render writes a poster and movie into the course figures directory. Update the media inventory with visible text from the scene and retained source frames, refresh the SHA-256 in `course.json`, then check narration alignment and rerun course validation.
 
 ## Editable source
 
 - `course.json`: slide content, glossary evidence, source links, transcripts, media assignments and explicit narration settings.
 - `audio/moduleN/*.txt`: narration scripts. Keep the associated `transcript` in `course.json` synchronized when editing narration; scripts use pronunciation spelling while transcripts use conventional acronyms.
-- `figures/`: editable SVG diagrams, ten 1080p H.264 silent videos and posters, and 15 attributed source-figure extracts.
+- `figures/`: editable SVG diagrams, twelve 1080p H.264 silent videos and posters, and 15 attributed source-figure extracts.
 - `animations/`: editable HTML/SVG/CSS and Python teaching scenes. The course player follows the narration clock and holds the final picture. Review the scene cues and media text inventory after editing a video.
-- `scripts/build_resources.py`: builds the compatibility worksheet, requirements ledger, full transcript and source-figure gallery in the staged package. The gallery reserves source-image dimensions for reliable initial fragment navigation.
+- `scripts/build_resources.py`: builds the Row B practice page from `scripts/row_b.html.in`, the compatibility worksheet, requirements ledger, full transcript and source-figure gallery in the staged package. The gallery reserves source-image dimensions for reliable initial fragment navigation.
 - `thumbnail.png`, `LMS_Open_DC_800x400.svg`, `open_dc_course_mark.svg`: approved LMS art and simplified rack-row course mark.
 - `lms-catalog.json`, `lms-catalog.md`: formal versionless course title, short description, and module-by-module LMS overview.
 
@@ -68,7 +90,7 @@ node skills/academy-wizard/scripts/test_quiz_resume_browser.mjs build/open-data-
 
 The disposable browser tests block external network calls and audio playback. They check informational tiles, exact wording and styling, canonical button parity, keyboard focus, mobile layout down to 320px, first-module review navigation, zero home progress reads, and per-slide bookmarking for all four modules. Resume tests cover abandoning/reopening unfinished modules, independent module bookmarks, completed-module revisits, answers/feedback/Retry, and review-state isolation. The separate single-SCO regression tests remain for courses that explicitly select that organization; they do not describe this course.
 
-Revision 1.0 preserves the existing course slug for manifest and learner-state keys. The altered rack-trip and future-guidance questions have new IDs so persisted answers cannot be applied to the new prompts.
+Revision 1.0 preserves the existing course slug for manifest and learner-state keys. All eight Row B questions use new identifiers. This keeps earlier responses separate from revised questions. Existing module completion and slide bookmarks retain their identifiers.
 
 ## Approved presentation choices
 

@@ -6,18 +6,18 @@ Review the route, structure, power and cooling a facility needs for the next gen
 
 **Long Description**
 
-A rack can fit its bay and still get stuck at the loading dock. Learn to check the route, floor, power and cooling as one facility review. Apply the current Open Data Center Specification, compare physical layouts and record what needs to be verified before the design is accepted.
+A customer wants seven AI racks and a megawatt of power. Can you promise both? Follow a fictional neocloud operator from the loading dock to Row B. Use the Open Data Center Specification to check the lift, row layout, power and cooling. Decide what the facility can support and what evidence to request from suppliers.
 
 **Overall duration: 45 minutes**
 
 **Module 1: Why Open Data Center for AI, Why Now — 11 minutes.**\
-See why next-generation AI systems make the facility part of the computer. Trace the specification's evolution from the earlier Google-authored 0.5 baseline to wider collaboration, understand fungible infrastructure, and connect the initiative’s five workstreams. Practice deciding which facility boundaries can be established before the accelerator supplier is selected—and which candidate-specific evidence still matters.
+Meet the Row B customer. Trace the origins of the specification, see how five workstreams connect and decide which facility limits can be set before a supplier is selected.
 
 **Module 2: The Facility Compatibility Envelope — 10 minutes.**\
-Follow a rack from dock to row. Check the moving load with the transporter and the installed rack-plus-sidecar case separately. Confirm aisle, rack and overhead dimensions against the correct measurement points.
+Test two equipment moves against a lift rating. Check dimensions from the correct reference points and explore how shortening a row affects the available power.
 
 **Module 3: Power and Cooling at AI Density — 12 minutes.**\
-Interpret cluster, hall, row and rack targets. Trace a full-row manifold into individual rack coolant loops, then use the specified assumptions to screen a cooling path at two flow ratios.
+Distinguish a local peak from a blended average. Trace a supply loss through four power blocks. Follow water through two cold plates and see why two racks can need different flow rates to remove the same heat.
 
 **Module 4: Apply the Specification Without Freezing Innovation — 12 minutes.**\
-Compare Appendix designs, work through a constrained-site proposal, and separate current acceptance criteria from future directions for power, cooling and fault isolation. Take a reusable record into your next review.
+Compare two suppliers and two cooling layouts. Weigh a constrained overhead proposal, separate requirements from future plans and record the evidence needed for a decision.

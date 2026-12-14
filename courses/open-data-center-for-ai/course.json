@@ -19,7 +19,9 @@
     "syllabus_home": "Approved September 23, 2026: informational tiles without progress, exact left-sidebar instruction at body size, indigo Start label and canonical first-module double-chevron action. SCORM 1.2 with five syllabus entries.",
     "navigation": "September 24, 2026: user explicitly retired the module-only compatibility profile and requested consistency with the maintained AcademyWizard Slides player and SCORM wrapper. Resume unfinished modules at their saved slide and completed modules at their final slide, preserving quiz answers. Keep SCORM 1.2, five syllabus entries, the approved syllabus-led home, and relative Start/Next/Home links. No LMS access is authorized; direct links are not standard SCORM 1.2 target-SCO requests.",
     "delivery": "Browser home review approved and ZIP requested September 23, 2026; PR update subsequently authorized. No live LMS mutation is authorized.",
-    "spec_and_media_refresh": "Approved December 7, 2026: revise the course for published 1.0, produce Astra teaching video upgrades, re-record narration with full Eleven v4 and the approved Leo voice, deliver MP3, and deliver a local review and validated ZIP."
+    "spec_and_media_refresh": "Approved December 7, 2026: revise the course for published 1.0, produce Astra teaching video upgrades, re-record narration with full Eleven v4 and the approved Leo voice, deliver MP3, and deliver a local review and validated ZIP.",
+    "applied_review": "December 14, 2026. Implement the four-module facility case and approved teaching improvements. Single choice uses targeted feedback. Multi-select gives one explanation. Target 45 minutes, under one hour. Keep the existing narration and SCORM settings.",
+    "flow_example": "Explain why two racks with the same liquid heat load may need different flows. Temperatures are illustrative water calculations. Keep Table 3 values and the approved course settings."
   },
   "course_slug": "open_data_center_for_ai_v0_7",
   "course_title": "Open Data Center for AI",
@@ -198,13 +200,14 @@
     },
     {
       "id": "lpm_per_kw",
-      "term": "lpm/kW",
-      "tooltip": "Liters per minute per kilowatt, a liquid-flow sizing ratio.",
+      "term": "L/min/kW",
+      "tooltip": "Liters of coolant required per minute for each kilowatt of heat. Multiply by the liquid heat load in kW to find the flow in L/min.",
       "reference_label": "Open Data Center Revision 1.0",
       "url": "https://www.opencompute.org/wp-content/uploads/2026/12/Open-Data-Center-Specification-V1.0.0-FINAL.pdf",
       "aliases": [
         "liters per minute per kilowatt",
-        "liter per minute per kilowatt"
+        "liter per minute per kilowatt",
+        "lpm/kW"
       ]
     }
   ],
@@ -228,7 +231,7 @@
             "delivery_file": "audio/module1/slide_01_title.mp3"
           },
           "title": "Why Open Data Center for AI, Why Now",
-          "subtitle": "See which facility decisions determine whether the next rack generation can arrive, connect, and operate without redesign.",
+          "subtitle": "A neocloud customer wants seven racks in Row B. What can you promise before the supplier is chosen?",
           "version_chip": "Revision 1.0 · November 12, 2026",
           "source_refs": [
             {
@@ -242,7 +245,7 @@
               "page": 3
             }
           ],
-          "transcript": "Welcome to Open Data Center for AI. The expensive question is no longer whether a facility can support today's rack. It is whether the next rack—heavier, denser, and possibly from a different supplier—can move from dock to row, land on the floor, connect to power and cooling, and operate without a redesign.\n\nRevision 1.0 turns those risks into measurable facility interfaces. By the end of this course, you will know which constraints to test first, which capacity figures belong at rack, row, or hall level, and where the specification deliberately protects implementation choice. The specification is our technical center of gravity, with context from the OCP strategic initiative and its EMEA Summit discussion, including perspectives from AMD, Google, Meta, and NVIDIA."
+          "transcript": "A customer wants seven rack positions in Row B. The building is ready. The customer hasn't chosen an accelerator supplier yet. What can you promise?\n\nWelcome to Open Data Center for AI. You'll help a fictional neocloud operator answer that question. You'll follow a rack from the loading dock to the row, check power and cooling, and compare two suppliers. Each time a number looks convincing, ask what it measures and what you still need to know.\n\nWe'll use the Open Data Center Specification, revision 1.0. The site measurements and customer proposals are practice examples. By the end you'll have a record you can bring to a real design review."
         },
         {
           "id": 2,
@@ -313,58 +316,90 @@
             "delivery_file": "audio/module1/slide_03_facility_part_of_computer.mp3"
           },
           "section_label": "Why Change",
-          "title": "One Rack Change Reaches Beyond the Rack",
+          "title": "What Changes When One Rack Is Replaced?",
           "figure": {
             "path": "figures/m1_facility_system_motion.mp4",
             "media_type": "video",
             "poster": "figures/m1_facility_system_motion_poster.png",
-            "alt": "One rack is exchanged in a physical row; power, liquid circuits and service clearance are traced before a wider hall is revealed. Liquid pipes use blue for supply and red for return.",
-            "caption": "Teaching model: a rack change propagates through power, cooling, space and hall planning. Geometry is illustrative; source concepts are available in the specification Appendix. Pipe key: blue = cooler supply; red = warmer return.",
+            "alt": "A replacement rack enters a row. Its busway, coolant paths, service space and shared hall systems come into view.",
+            "caption": "Row B has room for the rack. Trace its power, coolant and service needs back to the hall before committing to the swap.",
             "source": "custom",
             "autoplay": false,
             "loop": false,
             "muted": true,
             "timing": "narration-length",
             "text_inventory": {
+              "sha256": "fe190ed17f1a54b1a3056e951362058effc9379d998a5d3e78abb51e077316c8",
               "entries": [
                 {
-                  "text": "CANDIDATE RACK",
+                  "text": "Row B",
                   "at_seconds": 0.0
                 },
                 {
-                  "text": "RACK CHANGE",
+                  "text": "Replacement rack",
                   "at_seconds": 0.0
                 },
                 {
-                  "text": "Power · flow · weight · access",
+                  "text": "Same width   ·   New power and flow requirements",
                   "at_seconds": 0.0
                 },
                 {
-                  "text": "TRACE THE ROW INTERFACES",
-                  "at_seconds": 15.868
+                  "text": "Upstream power",
+                  "at_seconds": 9.0
                 },
                 {
-                  "text": "Electrical + liquid + space",
-                  "at_seconds": 15.868
+                  "text": "Row busway",
+                  "at_seconds": 9.0
                 },
                 {
-                  "text": "SERVICE / MOVEMENT ENVELOPE",
-                  "at_seconds": 15.868
+                  "text": "How much power is available upstream?",
+                  "at_seconds": 9.0
                 },
                 {
-                  "text": "HALL CONSEQUENCES",
-                  "at_seconds": 38.108
+                  "text": "Hall",
+                  "at_seconds": 14.83
                 },
                 {
-                  "text": "Shared supply and heat rejection",
-                  "at_seconds": 38.108
+                  "text": "supply",
+                  "at_seconds": 14.83
                 },
                 {
-                  "text": "WIDER HALL",
-                  "at_seconds": 38.108
+                  "text": "Shared coolant paths",
+                  "at_seconds": 20.5
+                },
+                {
+                  "text": "Supply to the rack  /  Return to the manifold",
+                  "at_seconds": 20.5
+                },
+                {
+                  "text": "Heat",
+                  "at_seconds": 23.0
+                },
+                {
+                  "text": "rejection",
+                  "at_seconds": 23.0
+                },
+                {
+                  "text": "Access and service",
+                  "at_seconds": 27.0
+                },
+                {
+                  "text": "Keep the service aisle clear",
+                  "at_seconds": 27.0
+                },
+                {
+                  "text": "Hall connections",
+                  "at_seconds": 31.8
+                },
+                {
+                  "text": "Utility",
+                  "at_seconds": 31.8
+                },
+                {
+                  "text": "Confirm supply, heat rejection and access together",
+                  "at_seconds": 31.8
                 }
-              ],
-              "sha256": "9d0d65fcc6bd0658768c350cd6510042cf4e18867c4091222e75571729909e6f"
+              ]
             },
             "sync_to_narration": true
           },
@@ -403,7 +438,7 @@
             }
           ],
           "media_focus": true,
-          "transcript": "Start with the rack in the foreground. A different accelerator system arrives. Its power demand, liquid flow, weight, or maintenance needs can differ even when the nominal rack width looks familiar.\n\nFollow the electrical path upward to the row busways. More distribution hardware still needs adequate upstream supply. Now follow the liquid supply and return. The row manifold and each branch must support the equipment's flow and operating conditions. Finally, look at the aisle and overhead space. A system that connects can still be impossible to move or maintain.\n\nAs the view opens to the hall, these are no longer isolated rack decisions. They affect shared electrical and thermal infrastructure and ultimately the utility connection. This is the whitepaper's system-level idea: the facility becomes part of the computer. Early interface planning reduces late surprises, but every candidate system still needs verification."
+          "transcript": "Row B has an open position. The proposed replacement rack fits the space, but its power and coolant needs have changed. Follow the connections before you commit to the swap.\n\nStart overhead. The new rack draws more power. Can the existing busway serve it? Trace the supply back to the hall. An extra connection at the rack only helps if the power is available upstream.\n\nNow trace the blue supply and red return. A higher flow requirement affects the rack branch and the shared manifold. Look at the front of the row, too. The crew needs room to bring the rack in and service it.\n\nOne equipment change reaches all the way to the utility connection and the equipment that rejects heat outside the hall. That's what the Open Data Center whitepaper means when it treats the facility as part of the computer."
         },
         {
           "id": 4,
@@ -526,7 +561,7 @@
           "figure": {
             "path": "figures/interface_fungibility.svg",
             "alt": "Two different rack implementations are tested against the same separately named physical, power and liquid requirements.",
-            "caption": "Shared review criteria do not make different connectors or equipment automatically interchangeable. Each proposed system still needs evidence at the boundary.",
+            "caption": "System A uses one cabinet. System B adds an adjacent power cabinet. Ask both suppliers for evidence against the same facility limits.",
             "source": "custom",
             "text_inventory": {
               "sha256": "5f6baca3e17bb1bb96b04de58d88a33036b200c0f7edadaf475ed55f054853dc",
@@ -566,6 +601,10 @@
           },
           "reference_links": [
             {
+              "label": "Row B case",
+              "url": "resources/row_b.html#brief"
+            },
+            {
               "label": "OCP call for collaboration",
               "url": "https://www.opencompute.org/about/a-call-for-collaboration-on-ai-data-center-infrastructure-standards"
             }
@@ -589,7 +628,7 @@
             "sla",
             "telemetry"
           ],
-          "transcript": "These two rack implementations are deliberately different. Fungibility does not require matching internals. It means the facility can accommodate different systems and generations with limited retrofit.\n\nHold the review boundary steady: structural and moving loads, physical clearances, power delivery, liquid operating conditions, and service access. Then require evidence from each proposed implementation. A matching nominal envelope is useful, but it does not prove that plugs, fluid connections, or operating agreements match.\n\nThis is what makes late binding practical. The site can advance before the final accelerator decision, while unresolved interfaces remain visible. The wider strategic initiative also addresses telemetry and service-level agreements. These are continuing coordination needs, not a promise that Revision 1.0 already defines a universal connection for everything.",
+          "transcript": "Two suppliers offer equipment for Row B. System A fits in a single cabinet. System B puts power conversion beside the rack. Both can serve the same customer, but how much of the building can they share?\n\nFungibility means that the facility can accommodate different systems or generations with limited retrofit. Agree on the loads, clearances, power, liquid conditions and access that the site can provide. Each supplier then shows how its equipment fits those limits.\n\nThis lets the building team proceed while the equipment choice stays open. People call that late binding. Ask who shares operating data, too. Telemetry and service-level agreements are part of the wider initiative. The project team still needs to agree on responsibilities.",
           "media_focus": true
         },
         {
@@ -676,8 +715,8 @@
           },
           "title": "Why the Specification Matters",
           "items": [
-            "AI infrastructure couples IT, racks, rows, facilities, and the grid more tightly than traditional cloud systems.",
-            "Revision 1.0 is jointly authored by AMD, Google, Meta, and NVIDIA.",
+            "Agree on what the facility can provide before committing to a particular rack.",
+            "AMD, Google, Meta and NVIDIA developed the shared baseline in 0.7 and carried it into 1.0.",
             "The specification defines a shared facility compatibility envelope, not a single vendor design.",
             "Stable interfaces support fungibility, faster deployment, and stronger supply-chain alignment.",
             "Reference designs are one workstream within a wider Open Data Center for AI initiative."
@@ -700,7 +739,7 @@
               "page": 7
             }
           ],
-          "transcript": "Keep one distinction: a shared facility baseline preserves choice only when its boundaries are explicit and tested. Revision 1.0 brings AMD, Google, Meta, and NVIDIA into that common effort.\n\nA rack decision can affect movement, power, cooling, space, and operations. The next step is to identify which boundary could stop deployment first—not to assume that a common envelope guarantees interchangeability."
+          "transcript": "You can give the customer a useful answer today. Reserve a route, space, power and cooling against written limits. Keep the final equipment choice open until you have evidence for each connection. That's the value of a common baseline.\n\nGoogle, AMD, Meta and NVIDIA established the shared approach in 0.7. Revision 1.0 carries it forward. The first test for Row B happens at the loading dock."
         },
         {
           "id": 8,
@@ -713,73 +752,68 @@
             "delivery_file": "audio/module1/slide_08_knowledge_check.mp3"
           },
           "title": "Make the Review Decision",
-          "subtitle": "Submit both questions once to continue. Correctness is not required, and retry feedback is available.",
+          "subtitle": "Submit each question once to continue. You can review the feedback and try again.",
           "questions": [
             {
-              "id": "m1_review_q1",
-              "prompt": "A site must progress before the accelerator supplier is selected. Which approach best preserves later choice?",
+              "id": "rowb_m1_q1",
+              "prompt": "The customer has yet to pick a rack supplier. What should the Row B team agree on first?",
               "multiple": false,
               "choices": [
                 {
                   "id": "a",
-                  "text": "Freeze the floor and services around the first available vendor drawing, then request equivalent racks.",
+                  "text": "Adopt the first supplier’s cabinet drawing as the site standard.",
                   "correct": false,
-                  "feedback_incorrect": "Early work can use explicit facility boundaries, but each candidate still needs physical and interface verification. Neither a vendor drawing nor extra capacity substitutes for that work."
+                  "feedback_incorrect": "That drawing describes one solution. The second supplier may meet the same facility limits with a different arrangement."
                 },
                 {
                   "id": "b",
-                  "text": "Agree measurable load, access, power and cooling boundaries; validate candidate systems against them.",
-                  "correct": true,
-                  "feedback_incorrect": "Early work can use explicit facility boundaries, but each candidate still needs physical and interface verification. Neither a vendor drawing nor extra capacity substitutes for that work."
+                  "text": "Document load, clearance, power and cooling limits for both suppliers.",
+                  "correct": true
                 },
                 {
                   "id": "c",
-                  "text": "Fix only the cluster MW target and defer rack movement and connection decisions until delivery.",
+                  "text": "Set a total power budget and leave access checks until delivery.",
                   "correct": false,
-                  "feedback_incorrect": "Early work can use explicit facility boundaries, but each candidate still needs physical and interface verification. Neither a vendor drawing nor extra capacity substitutes for that work."
+                  "feedback_incorrect": "Power is only one constraint. A tight turn could rule out a candidate before it reaches the row."
                 },
                 {
                   "id": "d",
-                  "text": "Reserve the highest peak everywhere so physical interface details no longer affect deployment.",
+                  "text": "Require both suppliers to use the same internal cooling design.",
                   "correct": false,
-                  "feedback_incorrect": "Early work can use explicit facility boundaries, but each candidate still needs physical and interface verification. Neither a vendor drawing nor extra capacity substitutes for that work."
+                  "feedback_incorrect": "The facility team needs evidence about flow and connections. Different internal designs can meet those conditions."
                 }
               ],
-              "feedback_correct": "Correct. Early work can use explicit facility boundaries, but each candidate still needs physical and interface verification. Neither a vendor drawing nor extra capacity substitutes for that work.",
-              "feedback_incorrect": "Early work can use explicit facility boundaries, but each candidate still needs physical and interface verification. Neither a vendor drawing nor extra capacity substitutes for that work."
+              "feedback_correct": "Correct. A shared set of measurable limits lets the site team proceed while both suppliers demonstrate fit.",
+              "feedback_incorrect": "A shared set of measurable limits lets the site team proceed while both suppliers demonstrate fit."
             },
             {
-              "id": "m1_review_q2",
-              "prompt": "Two suppliers say their racks fit the same nominal row envelope. What still needs evidence? Select all that apply.",
+              "id": "rowb_m1_q2",
+              "prompt": "Two proposals fit the same nominal rack space. Which evidence should the reviewer request? Select all that apply.",
               "multiple": true,
               "choices": [
                 {
                   "id": "a",
-                  "text": "The loaded movement route, including handling equipment and turns.",
-                  "correct": true,
-                  "feedback_incorrect": "A shared envelope preserves implementation choice, not automatic interoperability. Route, connection and operating evidence remain necessary; identical internals do not."
+                  "text": "Loaded dimensions and the delivery route.",
+                  "correct": true
                 },
                 {
                   "id": "b",
-                  "text": "Electrical and liquid connection details, capacities and operating conditions.",
-                  "correct": true,
-                  "feedback_incorrect": "A shared envelope preserves implementation choice, not automatic interoperability. Route, connection and operating evidence remain necessary; identical internals do not."
+                  "text": "Electrical ratings and coolant connection details.",
+                  "correct": true
                 },
                 {
                   "id": "c",
-                  "text": "An identical internal rack architecture, because fungibility requires matching internals.",
-                  "correct": false,
-                  "feedback_incorrect": "A shared envelope preserves implementation choice, not automatic interoperability. Route, connection and operating evidence remain necessary; identical internals do not."
+                  "text": "Proof that both cabinets contain identical components.",
+                  "correct": false
                 },
                 {
                   "id": "d",
-                  "text": "The ownership of service, telemetry and operating agreements remains a project decision.",
-                  "correct": true,
-                  "feedback_incorrect": "A shared envelope preserves implementation choice, not automatic interoperability. Route, connection and operating evidence remain necessary; identical internals do not."
+                  "text": "Service clearances and responsibility for operating data.",
+                  "correct": true
                 }
               ],
-              "feedback_correct": "Correct. A shared envelope preserves implementation choice, not automatic interoperability. Route, connection and operating evidence remain necessary; identical internals do not.",
-              "feedback_incorrect": "A shared envelope preserves implementation choice, not automatic interoperability. Route, connection and operating evidence remain necessary; identical internals do not."
+              "feedback_correct": "Correct. Check the route, connections and service arrangements. The equipment inside the cabinets can differ.",
+              "feedback_incorrect": "Check the route, connections and service arrangements. The equipment inside the cabinets can differ."
             }
           ],
           "source_refs": [
@@ -800,7 +834,7 @@
               "page": 7
             }
           ],
-          "transcript": "Apply the design intent to two procurement situations. First, a facility must progress before the accelerator supplier is selected. Choose the approach that preserves choice without deferring critical interface work.\n\nThen consider two racks with the same nominal envelope. Select every item that still needs evidence. Submit both answers to continue; the feedback explains the boundary each decision protects."
+          "transcript": "Row B needs a plan before the customer selects a supplier. Choose what the team can agree on now. Then select the evidence you would still ask each supplier to provide. Submit each question once to continue. You can try again after the feedback, even if you got it right."
         },
         {
           "id": 9,
@@ -846,7 +880,7 @@
             "delivery_file": "audio/module2/slide_01_title.mp3"
           },
           "title": "The Facility Compatibility Envelope",
-          "subtitle": "Coordinate what the facility must carry, clear, connect, and adapt",
+          "subtitle": "Row B has space on the floor. Can the crew deliver the equipment and connect it?",
           "version_chip": "Revision 1.0 - Facility and Infrastructure",
           "source_refs": [
             {
@@ -862,7 +896,7 @@
               "effective_date": "2026-11-12"
             }
           ],
-          "transcript": "Module two is the Facility Compatibility Envelope. The question is not merely whether a rack fits in its final position. The facility must carry it, move it, clear it, connect it, and remain adaptable as equipment generations change.\n\nWe will translate Revision 1.0 into an end-to-end physical review, from the structural load basis and moving load to row dimensions and the overhead coordination zone."
+          "transcript": "A neocloud operator has reserved Row B for a new tenant. The rack fits its bay. Can the crew get it there? You'll follow two deliveries, measure the aisles and check the overhead space. Then the customer asks for a megawatt in a shorter row. You'll work out what else has to change."
         },
         {
           "id": 2,
@@ -877,10 +911,10 @@
           "title": "Facility Constraints You Will Translate",
           "subtitle": "By the end of this module, you will be able to:",
           "objectives": [
-            "Interpret the rack and sidecar structural load bases.",
-            "Coordinate row dimensions with safe equipment movement.",
-            "Apply the ceiling and overhead-infrastructure requirements.",
-            "Explain why Revision 1.0 replaces fixed row lengths with modular density."
+            "Calculate the moving load for each trip and the installed load for the pair.",
+            "Identify where each rack and aisle measurement starts and ends.",
+            "Measure overhead clearance for the proposed services.",
+            "Calculate the density needed when usable row length changes."
           ],
           "source_refs": [
             {
@@ -896,7 +930,7 @@
               "effective_date": "2026-11-12"
             }
           ],
-          "transcript": "By the end of this module, you should be able to review the total moving load, interpret the row dimensions and their measurement points, and check overhead space for the chosen services.\n\nKeep the forty-eight-inch structural depth basis separate from Table one's seventy-one-inch row-envelope target. The table is headed minimum dimensions; we will not silently reinterpret that target as a maximum. We will also distinguish a source recommendation from a requirement."
+          "transcript": "For each move, work out what will ride on the lift. Then check the installed load separately. You'll use different measurements for structural loading, rack space and access. Look for the two ends of each dimension, including the one that sets overhead clearance. Finally, calculate how much power a shorter row would need per foot to serve the same customer."
         },
         {
           "id": 3,
@@ -909,90 +943,118 @@
             "delivery_file": "audio/module2/slide_03_moving_load.mp3"
           },
           "section_label": "Structural Loads",
-          "title": "A Rack That Fits Can Still Fail to Arrive",
+          "title": "Which Trip Exceeds the Lift Rating?",
           "figure": {
             "path": "figures/m2_moving_load_motion.mp4",
             "media_type": "video",
             "poster": "figures/m2_moving_load_motion_poster.png",
-            "alt": "A loaded equipment transporter moves a rack through the dock, lift and turn. In a separate illustrative move the sidecar joins the rack in the final bay.",
-            "caption": "Check each moving load with its transporter. The installed peak case is 8,000 lb for the rack plus 7,000 lb for the sidecar over 56 × 48 in.",
+            "alt": "The loaded rack stops before an overloaded lift. The sidecar is weighed separately. The installed view follows a verified alternative delivery plan.",
+            "caption": "Example with a 1,200 lb transporter and a 9,000 lb lift. The rack trip exceeds the rating by 200 lb. The installed pair is a separate 15,000 lb case.",
             "source": "custom",
             "autoplay": false,
             "loop": false,
             "muted": true,
             "timing": "narration-length",
             "text_inventory": {
+              "sha256": "e6f46f8231aafe39e7cb84736c801f82a694d2b3c5f3bed4df50aa8dbbb93840",
               "entries": [
                 {
-                  "text": "Cross the dock threshold",
-                  "at_seconds": 0
+                  "text": "Trip 1    /    Rack",
+                  "at_seconds": 0.0
                 },
                 {
-                  "text": "Moving rack: 8,000 lb + transfer equipment",
-                  "at_seconds": 0
+                  "text": "8,000 lb",
+                  "at_seconds": 0.0
                 },
                 {
                   "text": "Dock leveler",
                   "at_seconds": 0
                 },
                 {
-                  "text": "Check the lift capacity",
-                  "at_seconds": 17.39
+                  "text": "Lift rating    9,000 lb",
+                  "at_seconds": 7.8
                 },
                 {
-                  "text": "Lift platform",
-                  "at_seconds": 17.39
+                  "text": "Check the load",
+                  "at_seconds": 7.8
                 },
                 {
-                  "text": "Allow room for the turn",
-                  "at_seconds": 20.37
+                  "text": "Which trip is over?",
+                  "at_seconds": 10.0
                 },
                 {
-                  "text": "Turn into the row",
-                  "at_seconds": 20.37
+                  "text": "8,000 lb  +  1,200 lb",
+                  "at_seconds": 13.0
                 },
                 {
-                  "text": "Move the sidecar separately",
-                  "at_seconds": 22.65
+                  "text": "8,000 lb  +  1,200 lb  =  9,200 lb",
+                  "at_seconds": 18.8
                 },
                 {
-                  "text": "Illustrative second move: 7,000 lb sidecar + mover",
-                  "at_seconds": 22.65
+                  "text": "200 lb over   /   Stop",
+                  "at_seconds": 20.6
+                },
+                {
+                  "text": "Trip 2    /    Sidecar",
+                  "at_seconds": 24.47
+                },
+                {
+                  "text": "7,000  +  1,200 lb",
+                  "at_seconds": 24.47
+                },
+                {
+                  "text": "8,200 lb",
+                  "at_seconds": 26.23
+                },
+                {
+                  "text": "800 lb below rating",
+                  "at_seconds": 29.0
+                },
+                {
+                  "text": "Verify wheel loads, platform, threshold and turns",
+                  "at_seconds": 30.3
+                },
+                {
+                  "text": "After an alternative rack route is verified",
+                  "at_seconds": 35.5
+                },
+                {
+                  "text": "Separate deliveries",
+                  "at_seconds": 35.5
                 },
                 {
                   "text": "Rack in position",
-                  "at_seconds": 22.65
+                  "at_seconds": 35.5
                 },
                 {
-                  "text": "Check the installed load",
-                  "at_seconds": 25.82
+                  "text": "Installed pair",
+                  "at_seconds": 39.03
                 },
                 {
-                  "text": "8,000 lb rack + 7,000 lb sidecar = 15,000 lb",
-                  "at_seconds": 25.82
+                  "text": "8,000 lb  +  7,000 lb  =  15,000 lb",
+                  "at_seconds": 39.03
                 },
                 {
                   "text": "Structural design bases",
-                  "at_seconds": 25.82
+                  "at_seconds": 42
                 },
                 {
                   "text": "Rack alone 28 × 48 in",
-                  "at_seconds": 25.82
+                  "at_seconds": 42
                 },
                 {
                   "text": "Installed pair 56 × 48 in",
-                  "at_seconds": 25.82
+                  "at_seconds": 42
                 },
                 {
                   "text": "56 in",
-                  "at_seconds": 25.82
+                  "at_seconds": 42
                 },
                 {
                   "text": "48 in",
-                  "at_seconds": 25.82
+                  "at_seconds": 42
                 }
-              ],
-              "sha256": "42b8d68485a4ac09ee21d6b5f45a4f267c8bc9baa128dff3a50b883d509a81e5"
+              ]
             },
             "sync_to_narration": true
           },
@@ -1013,12 +1075,16 @@
           ],
           "reference_links": [
             {
+              "label": "Try the lift",
+              "url": "resources/row_b.html#lift"
+            },
+            {
               "label": "Spec · p. 8",
               "url": "https://www.opencompute.org/wp-content/uploads/2026/12/Open-Data-Center-Specification-V1.0.0-FINAL.pdf#page=8"
             }
           ],
           "media_focus": true,
-          "transcript": "Start at the loading dock. The single-rack design target is 8,000 lb over 28 × 48 in. For this example, the rack and power sidecar travel separately. For each trip, count the equipment being moved and the transporter carrying it.\n\nAt the dock threshold, check the concentrated wheel loads. At the lift, check the platform and allowable load. At the turn, check the space swept by the loaded transporter, not just the width of the rack.\n\nNow look at the installed row. An 8,000 lb rack beside a 7,000 lb sidecar makes the 15,000 lb peak equipment case, over 56 × 48 in. The source does not prescribe moving them as one assembly. Check the installed support separately, and validate the delivery method and route with the equipment supplier and site team."
+          "transcript": "A supplier plans two trips to Row B. The rack weighs 8,000 lb. Its power sidecar weighs 7,000 lb. In this example, the lift is rated for 9,000 lb. Can both trips go ahead?\n\nLook under the rack. The transporter weighs 1,200 lb. Which trip crosses the limit?\n\nThe rack and transporter together weigh 9,200 lb. That's 200 lb over. Stop the rack move. The sidecar on the same transporter totals 8,200 lb. That clears the weight comparison. The site team still needs to check wheel loads, the dock threshold, the platform and the turn.\n\nSuppose the team verifies a different route for the rack. Once both units are in place, the floor carries 15,000 lb of equipment over 56 × 48 in in the specification's peak example. The supplier and site team determine how to move the units. Check each trip separately."
         },
         {
           "id": 4,
@@ -1031,51 +1097,128 @@
             "delivery_file": "audio/module2/slide_04_row_dimensions.mp3"
           },
           "section_label": "Physical Geometry",
-          "title": "Keep Each Dimension Attached to Its Datum",
-          "subtitle": "The structural footprint and the deployable row envelope answer different questions.",
+          "title": "Where Does Each Measurement Start?",
           "figure": {
-            "path": "figures/row_dimensions.svg",
-            "alt": "Dimensioned plan and elevation separating aisle clearances, rack-envelope targets and structural footprint.",
-            "caption": "Table 1 is headed “Minimum dimensions” and lists 71 in rack depth and 100 in height. These are row-envelope targets here—not an invented maximum. Section 4.2 calls 12 ft transport clearance a recommendation; Table 1 lists it among minimums.",
-            "source": "reuse",
+            "path": "figures/m2_rack_dimensions.mp4",
+            "alt": "The load footprint gives way to the full row envelope. Opposing rack faces align, then a filler panel closes the gap behind a shallow rack.",
+            "caption": "The 48 in depth belongs to the load footprint. Table 1 lists 71 in for the row envelope. Compare the aligned rack fronts and filler panel in Appendix Figures 1 and 2.",
+            "source": "custom",
             "text_inventory": {
-              "sha256": "d589073b481cd481b5e1013888f9b79b8b991baade1b13ef906004d3a47f60e9",
+              "sha256": "f8172c200cc7dce45a3886e557a1df298037ba2ca99d4706b24c3c24951a76e3",
               "entries": [
                 {
-                  "text": "ROW PLAN"
+                  "text": "Structural load footprint",
+                  "at_seconds": 0.0
                 },
                 {
-                  "text": "COLD AISLE · FACE TO FACE"
+                  "text": "§4.1",
+                  "at_seconds": 0.0
                 },
                 {
-                  "text": "82 in"
+                  "text": "48 in",
+                  "at_seconds": 0.0
                 },
                 {
-                  "text": "71 in*"
+                  "text": "28 in",
+                  "at_seconds": 0.0
                 },
                 {
-                  "text": "71 in* shown along rack depth"
+                  "text": "Single rack",
+                  "at_seconds": 0.0
                 },
                 {
-                  "text": "HOT AISLE: 54 in · TRANSPORT: 12 ft†"
+                  "text": "8,000 lb",
+                  "at_seconds": 0.0
                 },
                 {
-                  "text": "*Table 1 row-envelope targets. †See source-wording note."
+                  "text": "Load design target",
+                  "at_seconds": 0.0
                 },
                 {
-                  "text": "ELEVATION"
+                  "text": "Space in the row",
+                  "at_seconds": 9.5
                 },
                 {
-                  "text": "100 in*"
+                  "text": "Table 1",
+                  "at_seconds": 9.5
                 },
                 {
-                  "text": "Structural depth"
+                  "text": "71 in",
+                  "at_seconds": 9.5
                 },
                 {
-                  "text": "basis: 48 in"
+                  "text": "100 in",
+                  "at_seconds": 9.5
+                },
+                {
+                  "text": "Row envelope",
+                  "at_seconds": 9.5
+                },
+                {
+                  "text": "Minimum dimensions in Table 1",
+                  "at_seconds": 9.5
+                },
+                {
+                  "text": "Cabinet depth can vary",
+                  "at_seconds": 9.5
+                },
+                {
+                  "text": "Keep the fronts aligned",
+                  "at_seconds": 19.63
+                },
+                {
+                  "text": "Plan view    /    Rack fronts aligned to the cold aisle",
+                  "at_seconds": 22.0
+                },
+                {
+                  "text": "Cold aisle",
+                  "at_seconds": 22.0
+                },
+                {
+                  "text": "82 in",
+                  "at_seconds": 22.0
+                },
+                {
+                  "text": "Hot aisle",
+                  "at_seconds": 22.0
+                },
+                {
+                  "text": "54 in",
+                  "at_seconds": 27.5
+                },
+                {
+                  "text": "Gap",
+                  "at_seconds": 30.8
+                },
+                {
+                  "text": "Filler panel",
+                  "at_seconds": 34.0
+                },
+                {
+                  "text": "Transport access    /    Verify the loaded route",
+                  "at_seconds": 38.0
+                },
+                {
+                  "text": "12 ft",
+                  "at_seconds": 38.0
+                },
+                {
+                  "text": "§4.2 recommendation",
+                  "at_seconds": 38.0
+                },
+                {
+                  "text": "Table 1 minimum",
+                  "at_seconds": 38.0
                 }
               ]
-            }
+            },
+            "media_type": "video",
+            "poster": "figures/m2_rack_dimensions_poster.png",
+            "autoplay": false,
+            "loop": false,
+            "muted": true,
+            "timing": "narration-length",
+            "sync_to_narration": true
           },
           "source_refs": [
             {
@@ -1107,7 +1250,7 @@
               "url": "resources/source_figures.html#figure1"
             }
           ],
-          "transcript": "Keep each dimension attached to its datum. Table one lists a fifty-four-inch hot aisle and an eighty-two-inch cold aisle, the latter measured from IT rack face to face. It also lists a one-hundred-inch rack-height target and a seventy-one-inch rack-depth target under its minimum-dimensions heading.\n\nThose row-envelope targets are separate from the forty-eight-inch depth used in the structural load example. Do not relabel seventy-one inches as a maximum without clarification from the authors.\n\nThere is another wording distinction. Section four point two calls twelve feet of transport clearance a design recommendation; Table one lists twelve feet among minimum dimensions. Preserve both statements and resolve their application in the project review. The recommended twenty-four-foot aisle pitch and the Appendix row plan provide further context; the drawing does not override the core text.",
+          "transcript": "Where would you put the ends of the tape measure? For structural loading, section 4.1 uses a footprint 28 inches wide and 48 inches deep for the heaviest single rack.\n\nNow plan the space in the row. Table one lists 71 inches for depth and 100 inches for height under minimum dimensions. Those numbers describe space to accommodate equipment. A particular cabinet can be shallower.\n\nLine up the rack fronts along the cold aisle. Measure 82 inches from face to face. Behind the racks, the hot aisle dimension is 54 inches. See the gap behind the shallower rack? In the Google example, a filler panel closes the gap so warm air stays in containment.\n\nFor transport, section 4.2 recommends 12 feet. Table one also lists it among the minimums. Confirm the project's interpretation and check the actual loaded route.",
           "media_focus": true
         },
         {
@@ -1219,66 +1362,98 @@
             "delivery_file": "audio/module2/slide_06_modular_density.mp3"
           },
           "section_label": "Adaptable Rows",
-          "title": "Changing Row Length Changes Capacity",
+          "title": "Where Will the Missing 200 kW Go?",
           "figure": {
             "path": "figures/m2_modular_rows_motion.mp4",
             "media_type": "video",
             "poster": "figures/m2_modular_rows_motion_poster.png",
-            "alt": "Two distinct fixed-building layouts show different available row lengths, with a continuous length datum and an illustrative linear-density calculation. Liquid pipes use blue for supply and red for return.",
-            "caption": "Illustrative arithmetic at an assumed uniform 25 kW/ft: 40 ft × 25 = 1,000 kW; 32 ft × 25 = 800 kW. This teaches units, not a required row length or a complete blended-facility capacity model. Pipe key: blue = cooler supply; red = warmer return.",
+            "alt": "Two rows share a length scale. A fixed 1 MW request in the shorter row needs higher density or additional space elsewhere.",
+            "caption": "Row B offers 32 ft. Delivering 1 MW there would take 31.25 kW/ft on average, 25% above the illustrative allowance. Verify the local services or use another row.",
             "source": "custom",
             "autoplay": false,
             "loop": false,
             "muted": true,
             "timing": "narration-length",
             "text_inventory": {
+              "sha256": "28f7a656f5ae7e2858447e2ff810445130526384a508778b99158e1dca0ba8c3",
               "entries": [
                 {
-                  "text": "Linear row length · schematic, not to scale",
+                  "text": "Tenant request",
                   "at_seconds": 0.0
                 },
                 {
-                  "text": "SITE A · 40 FT",
+                  "text": "1,000 kW",
                   "at_seconds": 0.0
                 },
                 {
-                  "text": "Illustrative 25 kW/ft",
+                  "text": "First space",
                   "at_seconds": 0.0
                 },
                 {
-                  "text": "40 × 25 = 1,000 kW",
+                  "text": "40 ft",
                   "at_seconds": 0.0
                 },
                 {
-                  "text": "SITE B · 32 FT",
-                  "at_seconds": 26.286
+                  "text": "25 kW/ft",
+                  "at_seconds": 0.0
                 },
                 {
-                  "text": "Same assumed 25 kW/ft",
-                  "at_seconds": 26.286
+                  "text": "Row B",
+                  "at_seconds": 0.0
                 },
                 {
-                  "text": "32 × 25 = 800 kW",
-                  "at_seconds": 26.286
+                  "text": "32 ft",
+                  "at_seconds": 0.0
                 },
                 {
-                  "text": "DIFFERENT EQUIPMENT MIX",
-                  "at_seconds": 37.958
+                  "text": "Compare the same allowance per foot",
+                  "at_seconds": 0.0
                 },
                 {
-                  "text": "Verify actual demand",
-                  "at_seconds": 37.958
+                  "text": "40 × 25  =  1,000 kW",
+                  "at_seconds": 11.0
                 },
                 {
-                  "text": "and service connections",
-                  "at_seconds": 37.958
+                  "text": "32 × 25  =  800 kW",
+                  "at_seconds": 15.0
                 },
                 {
-                  "text": "Linear row length at a common scale",
-                  "at_seconds": 0
+                  "text": "Where will 200 kW go?",
+                  "at_seconds": 18.0
+                },
+                {
+                  "text": "200 kW",
+                  "at_seconds": 18.03
+                },
+                {
+                  "text": "gap",
+                  "at_seconds": 18.03
+                },
+                {
+                  "text": "1,000 kW  ÷  32 ft",
+                  "at_seconds": 23.0
+                },
+                {
+                  "text": "Option 1    /    Check higher power and cooling density",
+                  "at_seconds": 23.0
+                },
+                {
+                  "text": "31.25 kW/ft",
+                  "at_seconds": 26.63
+                },
+                {
+                  "text": "+25%",
+                  "at_seconds": 29.03
+                },
+                {
+                  "text": "800 kW here",
+                  "at_seconds": 35.0
+                },
+                {
+                  "text": "Option 2    /    Verify capacity in a second row",
+                  "at_seconds": 35.0
                 }
-              ],
-              "sha256": "6feae0c2c29c6185df88132a46c611d33a5f6dd38a6e9819948dd2d45fe2f9af"
+              ]
             },
             "sync_to_narration": true
           },
@@ -1319,6 +1494,10 @@
           ],
           "reference_links": [
             {
+              "label": "Change row length",
+              "url": "resources/row_b.html#row"
+            },
+            {
               "label": "Spec · pp. 8–9",
               "url": "https://www.opencompute.org/wp-content/uploads/2026/12/Open-Data-Center-Specification-V1.0.0-FINAL.pdf#page=8"
             },
@@ -1328,7 +1507,7 @@
             }
           ],
           "media_focus": true,
-          "transcript": "The building columns stay fixed. What changes is the proposed row arrangement. Revision 1.0 replaces rigid row-length prescriptions with modular density in kilowatts per linear foot.\n\nUse an illustrative calculation to see the units. At an assumed uniform twenty-five kilowatts per foot, forty usable feet correspond to one thousand kilowatts. If the available row is thirty-two feet, the same assumed density gives eight hundred kilowatts. Neither length is a specification requirement, and this simple arithmetic is not a complete blended-facility capacity model.\n\nThe second design accommodates a different equipment mix and site geometry. Shortening the row does not make the lost capacity disappear. Reconcile the actual length, equipment demand, power, cooling, access, and structural conditions before accepting the arrangement."
+          "transcript": "The tenant wants 1 MW. Can a shorter row deliver it? Compare two spaces drawn at the same scale. For this exercise, give each foot of usable row an allowance of 25 kW.\n\nIn the first space, 40 feet gives you 1,000 kW. Row B has only 32 feet available. At the same allowance, that's 800 kW. Where will you find the missing 200 kW?\n\nKeep the full megawatt in Row B and divide by 32. You'd need an average of 31.25 kW/ft. That's a 25% increase. Ask the power and cooling teams to check that proposal. Alternatively, move some equipment to another row and verify its connections there.\n\nThe specification gives a blended planning baseline across mixed equipment. These row lengths and allocations are examples for comparing options."
         },
         {
           "id": 7,
@@ -1345,8 +1524,8 @@
             "The single-rack target is 8,000 lb. The rack and sidecar total 15,000 lb in the installed case. For each trip, include the handling equipment.",
             "Docks, doors, lifts, floor routes, and placement tools belong in the same movement analysis.",
             "Minimum row dimensions coordinate hot aisle, cold aisle, rack depth and height, and transport access.",
-            "Two-busway configurations require an 18 ft minimum ceiling height; denser overhead systems may require more.",
-            "Modular kW/ft guidance replaces fixed row lengths so the design can evolve with power and fluid connections."
+            "For two busways, measure 18 ft from floor to beam underside, including the plenum. Constrained sites need a custom design.",
+            "At 25 kW/ft, reducing usable length from 40 to 32 ft leaves Row B 200 kW short of the 1 MW request."
           ],
           "source_refs": [
             {
@@ -1375,73 +1554,68 @@
             "delivery_file": "audio/module2/slide_08_knowledge_check.mp3"
           },
           "title": "Make the Review Decision",
-          "subtitle": "Submit both questions once to continue. Correctness is not required, and retry feedback is available.",
+          "subtitle": "Submit each question once to continue. You can review the feedback and try again.",
           "questions": [
             {
-              "id": "m2_rack_trip_q1",
-              "prompt": "The 8,000 lb rack and 7,000 lb sidecar will move separately. The rack fits a 9,000 lb lift, but its transporter weight and wheel loads are unknown. What should the reviewer do?",
+              "id": "rowb_m2_q1",
+              "prompt": "A new transporter weighs 800 lb. The rack weighs 8,000 lb and the lift is rated for 9,000 lb. What can you conclude?",
               "multiple": false,
               "choices": [
                 {
                   "id": "a",
-                  "text": "Approve. The rack nameplate weight is below the lift rating.",
+                  "text": "The trip has 1,000 lb to spare.",
                   "correct": false,
-                  "feedback_incorrect": "The 15,000 lb case is for the two installed units. Verify the actual moving load, load distribution and the lift's applicable conditions for each trip."
+                  "feedback_incorrect": "That leaves out the transporter. It uses 800 lb of the difference between the rack weight and the rating."
                 },
                 {
                   "id": "b",
-                  "text": "Reject. The 15,000 lb installed equipment case applies to every trip.",
+                  "text": "The lift needs a 15,000 lb rating for this trip.",
                   "correct": false,
-                  "feedback_incorrect": "The 15,000 lb case is for the two installed units. Verify the actual moving load, load distribution and the lift's applicable conditions for each trip."
+                  "feedback_incorrect": "The 15,000 lb case describes the installed pair. The sidecar travels separately."
                 },
                 {
                   "id": "c",
-                  "text": "Hold the decision until the actual rack-plus-transporter load and applicable lift conditions are verified.",
-                  "correct": true,
-                  "feedback_incorrect": "The 15,000 lb case is for the two installed units. Verify the actual moving load, load distribution and the lift's applicable conditions for each trip."
+                  "text": "The 8,800 lb total is below the rating. Verify wheel loads and platform conditions.",
+                  "correct": true
                 },
                 {
                   "id": "d",
-                  "text": "Approve if the final floor can support both units.",
+                  "text": "The route is approved because the total is below the rating.",
                   "correct": false,
-                  "feedback_incorrect": "The 15,000 lb case is for the two installed units. Verify the actual moving load, load distribution and the lift's applicable conditions for each trip."
+                  "feedback_incorrect": "The total is one check. Wheel loading, platform limits, turns and the delivery route still need review."
                 }
               ],
-              "feedback_correct": "Correct. The 15,000 lb case is for the two installed units. Verify the actual moving load, load distribution and the lift's applicable conditions for each trip.",
-              "feedback_incorrect": "The 15,000 lb case is for the two installed units. Verify the actual moving load, load distribution and the lift's applicable conditions for each trip."
+              "feedback_correct": "Correct. The rack and transporter total 8,800 lb. That leaves 200 lb on this comparison. The site team still needs to verify the route and lift conditions.",
+              "feedback_incorrect": "The rack and transporter total 8,800 lb. That leaves 200 lb on this comparison. The site team still needs to verify the route and lift conditions."
             },
             {
-              "id": "m2_review_q2",
-              "prompt": "A proposed two-busway hall has an 18 ft ceiling-finish height. What should the reviewer verify before accepting the overhead arrangement? Select all that apply.",
+              "id": "rowb_m2_q2",
+              "prompt": "A drawing lists 18 ft to the ceiling finish for two busways. Which checks still matter? Select all that apply.",
               "multiple": true,
               "choices": [
                 {
                   "id": "a",
-                  "text": "The floor-to-beam-underside dimension, with air-plenum space included.",
-                  "correct": true,
-                  "feedback_incorrect": "The source’s 18 ft datum is floor to beam underside, including the plenum—not ceiling finish. Services and maintenance need coordinated volume, and additional tiers may need more height."
+                  "text": "Measure from the floor to the underside of the beam.",
+                  "correct": true
                 },
                 {
                   "id": "b",
-                  "text": "Coordination of power, liquid, cable, fire-protection and maintenance space.",
-                  "correct": true,
-                  "feedback_incorrect": "The source’s 18 ft datum is floor to beam underside, including the plenum—not ceiling finish. Services and maintenance need coordinated volume, and additional tiers may need more height."
+                  "text": "Include the air plenum and space for the other services.",
+                  "correct": true
                 },
                 {
                   "id": "c",
-                  "text": "A new height check if extra busways or tray tiers are introduced.",
-                  "correct": true,
-                  "feedback_incorrect": "The source’s 18 ft datum is floor to beam underside, including the plenum—not ceiling finish. Services and maintenance need coordinated volume, and additional tiers may need more height."
+                  "text": "Check the height again if the design adds busways or tray tiers.",
+                  "correct": true
                 },
                 {
                   "id": "d",
-                  "text": "Only that the highest rack is below the ceiling finish.",
-                  "correct": false,
-                  "feedback_incorrect": "The source’s 18 ft datum is floor to beam underside, including the plenum—not ceiling finish. Services and maintenance need coordinated volume, and additional tiers may need more height."
+                  "text": "Use the rack height as the only overhead measurement.",
+                  "correct": false
                 }
               ],
-              "feedback_correct": "Correct. The source’s 18 ft datum is floor to beam underside, including the plenum—not ceiling finish. Services and maintenance need coordinated volume, and additional tiers may need more height.",
-              "feedback_incorrect": "The source’s 18 ft datum is floor to beam underside, including the plenum—not ceiling finish. Services and maintenance need coordinated volume, and additional tiers may need more height."
+              "feedback_correct": "Correct. Use the floor-to-beam dimension, include the plenum and services, and recheck clearance when the layout changes.",
+              "feedback_incorrect": "Use the floor-to-beam dimension, include the plenum and services, and recheck clearance when the layout changes."
             }
           ],
           "source_refs": [
@@ -1464,7 +1638,7 @@
               "effective_date": "2026-11-12"
             }
           ],
-          "transcript": "First, review a rack move in a lift. The rack and sidecar will arrive separately. Decide what evidence you still need for the actual load on the rack trip.\n\nThen review an eighteen-foot ceiling-finish claim. Select every check needed to evaluate the overhead arrangement. Submit both answers to continue. You can retry after reading the feedback."
+          "transcript": "The supplier has proposed a lighter transporter. Check the new total against the lift rating. Then review the overhead drawing and select the checks that matter for this arrangement. Submit each question once to continue. You can read the explanation and try again."
         },
         {
           "id": 9,
@@ -1516,7 +1690,7 @@
             "delivery_file": "audio/module3/slide_01_title.mp3"
           },
           "title": "Power and Cooling at AI Density",
-          "subtitle": "Use the right density measure at the right level of the facility",
+          "subtitle": "The tenant wants 1 MW in a 32 ft row. Which connections would limit that plan?",
           "version_chip": "Revision 1.0 - Power and Thermal Management",
           "source_refs": [
             {
@@ -1532,7 +1706,7 @@
               "effective_date": "2026-11-12"
             }
           ],
-          "transcript": "Module three examines Power and Cooling at AI Density. The central discipline is to use the right number at the right level.\n\nA blended value describes a mixed facility. A peak value protects the most demanding local zone. Cluster megawatts, hall power blocks, row busways, cooling splits, pipe diameters, and quick connects are related, but they are not interchangeable. We will keep each target attached to its scope and assumptions."
+          "transcript": "Row B is a 32-foot space with an 800 kW planning allowance. A neocloud tenant is asking for a megawatt. Before promising the extra power, find out where the most demanding equipment will sit. A hall average can hide an overloaded connection. You'll trace the electrical supply, follow the heat and test one coolant path against two different racks."
         },
         {
           "id": 2,
@@ -1579,35 +1753,76 @@
             "delivery_file": "audio/module3/slide_03_density_context.mp3"
           },
           "section_label": "Density Vocabulary",
-          "title": "Peak and Blended Density Answer Different Questions",
+          "title": "How Can 25 kW/ft Hide a 350 kW/ft Peak?",
           "figure": {
-            "path": "figures/density_context.svg",
-            "alt": "A mixed equipment row is contrasted with one local high-density rack zone; the highlighted area is not a numerical proportion.",
-            "caption": "The mixed-facility baseline and local peak protect different planning boundaries. Schematic only: box area is not a peak-zone percentage, and the peak is not a uniform load on every row.",
+            "path": "figures/m3_row_budget.mp4",
+            "alt": "A 32-foot row and an 800 kW power budget share a scale. A short high-density section consumes seven eighths of the budget.",
+            "caption": "Illustration with an 800 kW row budget. Two feet at 350 kW/ft use 700 kW, leaving 100 kW for 30 ft. The specification’s blended baseline applies across mixed equipment.",
             "source": "custom",
             "text_inventory": {
-              "sha256": "df01c6c125624cc339eb0d1ca718fd433f3f3de389b55fd83d0a4e88a216c182",
+              "sha256": "0f70867150e341e112f563ce664cfa429e3aef927fc12ef13558704618253fcc",
               "entries": [
                 {
-                  "text": "MIXED-FACILITY PLANNING"
+                  "text": "Row B    /    32 ft",
+                  "at_seconds": 0.0
                 },
                 {
-                  "text": "25 kW/ft blended baseline"
+                  "text": "800 kW allocated",
+                  "at_seconds": 0.0
                 },
                 {
-                  "text": "ML · network · compute · storage"
+                  "text": "32 feet",
+                  "at_seconds": 0.0
                 },
                 {
-                  "text": "350 kW/ft local peak target"
+                  "text": "800 kW  ÷  32 ft  =  25 kW/ft",
+                  "at_seconds": 0.0
                 },
                 {
-                  "text": "2027 expected rack peak: 125 kW/ft"
+                  "text": "Would each foot draw the same power?",
+                  "at_seconds": 0.0
                 },
                 {
-                  "text": "Schematic area—not a peak-zone percentage"
+                  "text": "2 ft  ×  350 kW/ft",
+                  "at_seconds": 10.0
+                },
+                {
+                  "text": "Power used by the peak section",
+                  "at_seconds": 10.0
+                },
+                {
+                  "text": "One short section can use most of the power budget",
+                  "at_seconds": 10.0
+                },
+                {
+                  "text": "700 kW in 2 ft",
+                  "at_seconds": 15.0
+                },
+                {
+                  "text": "Remaining power?",
+                  "at_seconds": 17.8
+                },
+                {
+                  "text": "100 kW for 30 ft",
+                  "at_seconds": 20.9
+                },
+                {
+                  "text": "Blended baseline   25 kW/ft      ·      Local peak   350 kW/ft",
+                  "at_seconds": 26.0
+                },
+                {
+                  "text": "2027 expectation   125 kW/ft     ·     Peak target   350 kW/ft",
+                  "at_seconds": 39.0
                 }
               ]
-            }
+            },
+            "media_type": "video",
+            "poster": "figures/m3_row_budget_poster.png",
+            "autoplay": false,
+            "loop": false,
+            "muted": true,
+            "timing": "narration-length",
+            "sync_to_narration": true
           },
           "term_refs": [
             "blended_density",
@@ -1622,8 +1837,18 @@
               "effective_date": "2026-11-12"
             }
           ],
-          "transcript": "The mixed equipment view includes machine learning, network, general compute, and storage. Blended density describes that planning mix. Peak IT density protects the highest-powered machine-learning rack condition in a local high-density zone.\n\nRevision 1.0 gives a twenty-five-kilowatt-per-foot blended baseline and a three-hundred-fifty-kilowatt-per-foot peak IT target. The document separately identifies an expected twenty twenty-seven rack peak of one hundred twenty-five kilowatts per foot.\n\nThe highlighted area is schematic; it is not a specified percentage of the hall. Do not apply the largest peak uniformly to every row, and do not average it away where demanding racks will be installed. Map the actual equipment mix and local demand, then size the relevant supply and cooling paths.",
-          "media_focus": true
+          "transcript": "Row B has 32 feet of usable length. For this example, allocate 800 kW to the row. That's an average of 25 kW/ft. Would every foot use the same amount?\n\nImagine concentrating 350 kW/ft in a 2-foot section. That short stretch alone would use 700 kW. How much would the other 30 feet have left? Just 100 kW.\n\nThis deliberately extreme example shows why location matters. Blended density describes the mix of machine learning, networking, general compute and storage across the facility. Peak density describes a local demand. Plot where the racks will go, then check the connections at those positions.\n\nTable two also gives a 2027 expectation of 125 kW/ft. Keep that forecast separate from the broader peak target.",
+          "media_focus": true,
+          "reference_links": [
+            {
+              "label": "Shift peak load",
+              "url": "resources/row_b.html#peak"
+            },
+            {
+              "label": "Spec · p. 9",
+              "url": "https://www.opencompute.org/wp-content/uploads/2026/12/Open-Data-Center-Specification-V1.0.0-FINAL.pdf#page=9"
+            }
+          ]
         },
         {
           "id": 4,
@@ -1703,66 +1928,90 @@
             "delivery_file": "audio/module3/slide_05_power_blocks.mp3"
           },
           "section_label": "Power Architecture",
-          "title": "Four Power Blocks Is a Hall Minimum",
+          "title": "Four Power Blocks. How Many Supplies?",
           "figure": {
             "path": "figures/m3_power_busway_motion.mp4",
             "media_type": "video",
             "poster": "figures/m3_power_busway_motion_poster.png",
-            "alt": "A hall contains four correctly proportioned power blocks; a separate row detail compares two and four overhead busways without assigning blocks to fixed zones.",
-            "caption": "Section 5.2 specifies at least four blocks per hall. Block ratings, independence, redundancy and row mapping are not defined there. More busways do not create more upstream power.",
+            "alt": "Four power blocks share a source in one drawing and split across two in another. A source loss affects different blocks. Two and four row busways are compared separately.",
+            "caption": "Each illustrative hall has four power blocks. Follow the upstream connections to see which remain energized. Verify actual ratings, switching and load paths before claiming redundancy.",
             "source": "custom",
             "autoplay": false,
             "loop": false,
             "muted": true,
             "timing": "narration-length",
             "text_inventory": {
+              "sha256": "d19489bbc4c891cf7dc3f7ebcb53ac8161a9f5d3443a1337e022f8261f400bac",
               "entries": [
                 {
-                  "text": "BLOCK 1",
+                  "text": "Shared source",
                   "at_seconds": 0.0
                 },
                 {
-                  "text": "BLOCK 2",
+                  "text": "A   ON",
                   "at_seconds": 0.0
                 },
                 {
-                  "text": "BLOCK 3",
+                  "text": "B1",
                   "at_seconds": 0.0
                 },
                 {
-                  "text": "BLOCK 4",
+                  "text": "B2",
                   "at_seconds": 0.0
                 },
                 {
-                  "text": "≥ 4 per hall · ratings and topology require the design",
+                  "text": "B3",
                   "at_seconds": 0.0
                 },
                 {
-                  "text": "HALL MINIMUM",
+                  "text": "B4",
                   "at_seconds": 0.0
                 },
                 {
-                  "text": "SEPARATE ROW DESIGN",
-                  "at_seconds": 20.491
+                  "text": "4 of 4 energized",
+                  "at_seconds": 0.0
                 },
                 {
-                  "text": "2",
-                  "at_seconds": 20.491
+                  "text": "Two sources",
+                  "at_seconds": 0.0
                 },
                 {
-                  "text": "BUSWAYS",
-                  "at_seconds": 20.491
+                  "text": "B   ON",
+                  "at_seconds": 0.0
                 },
                 {
-                  "text": "Distribution hardware ≠ additional upstream supply",
-                  "at_seconds": 20.491
+                  "text": "A   OFF",
+                  "at_seconds": 11.0
                 },
                 {
-                  "text": "4",
-                  "at_seconds": 32.204
+                  "text": "0 of 4 energized",
+                  "at_seconds": 11.0
+                },
+                {
+                  "text": "2 of 4 energized",
+                  "at_seconds": 20.6
+                },
+                {
+                  "text": "Remaining capacity unknown",
+                  "at_seconds": 24.0
+                },
+                {
+                  "text": "Hall minimum    /    4 power blocks",
+                  "at_seconds": 30.5
+                },
+                {
+                  "text": "Row distribution",
+                  "at_seconds": 30.5
+                },
+                {
+                  "text": "Two busways",
+                  "at_seconds": 30.5
+                },
+                {
+                  "text": "Four busways    /    Same upstream supply",
+                  "at_seconds": 37.5
                 }
-              ],
-              "sha256": "c4cfd3d610ec7e508f48f36f4f394c4497476171a1923771decb42667021caa1"
+              ]
             },
             "sync_to_narration": true
           },
@@ -1807,7 +2056,7 @@
             }
           ],
           "media_focus": true,
-          "transcript": "Count the power blocks at hall level. Section five point two requires at least four. That sentence does not define a block's megawatt rating, independent feeds, redundancy, or a mandatory one-block-to-one-row mapping. Those details need the actual electrical design.\n\nNow move to the separate row detail. Two busways and four busways are different distribution arrangements. Their number depends on the design and desired row power density. Adding busways does not create upstream power or prove independent supplies.\n\nThe Appendix drawings help visualize routing and equipment, but they are examples. Keep three records distinct: the hall's minimum block count, the available supply and topology, and the row's distribution and connection design. Component specifications can support that review; they do not remove the need to connect these levels."
+          "transcript": "Both drawings show four power blocks. If one supply is lost, will both halls respond the same way?\n\nIn the first drawing, trace all four blocks back to the same upstream source. Imagine that source goes offline. All four paths lose power in this simplified example.\n\nNow look at the second drawing. Two blocks connect to one source and two to another. Take the first source offline. The other pair still has a supply. Can it carry the tenant's entire load? You'd need the ratings, the switching arrangement and evidence of what the equipment can tolerate.\n\nSection 5.2 requires at least four power blocks per hall. It leaves the number of busways in a row to the design. Adding two more busways changes how you distribute power. It can't create upstream capacity.\n\nAsk for the actual electrical diagram and the load each path must carry when a supply is lost."
         },
         {
           "id": 6,
@@ -1820,20 +2069,29 @@
             "delivery_file": "audio/module3/slide_06_cooling_density.mp3"
           },
           "section_label": "Thermal Architecture",
-          "title": "Keep Blended Capability Separate From the Peak",
+          "title": "When Should You Add Air and Liquid Cooling?",
           "figure": {
             "path": "figures/m3_cooling_split_motion.mp4",
             "media_type": "video",
             "poster": "figures/m3_cooling_split_motion_poster.png",
-            "alt": "A connected liquid supply-and-return circuit serves physical racks while a distinct residual-air path remains visible; one local peak zone is highlighted. Liquid pipes use blue for supply and red for return.",
-            "caption": "Blended planning by 2028: 25 kW/ft liquid and 15 kW/ft air capabilities—not a universal 40 kW/ft operating load. At the local 350 kW/ft peak condition, the stated split is 335 liquid + 15 air. Pipe key: blue = cooler supply; red = warmer return.",
+            "alt": "The blue supply and red return serve a mixed row. Separate cooling limits give way to a single local heat load divided between liquid and air.",
+            "caption": "Mixed cluster by 2028: liquid and air are separate capabilities. At the local peak, 335 kW/ft liquid plus 15 kW/ft air accounts for a single 350 kW/ft heat load.",
             "source": "custom",
             "autoplay": false,
             "loop": false,
             "muted": true,
             "timing": "narration-length",
             "text_inventory": {
+              "sha256": "8a45d064c709faf10db6ee1a1589c9850a4b9f88b2abd301076fc88e1ffe8fd9",
               "entries": [
+                {
+                  "text": "CDU    /    Coolant distribution unit",
+                  "at_seconds": 0.0
+                },
+                {
+                  "text": "Follow the heat",
+                  "at_seconds": 0.0
+                },
                 {
                   "text": "CDU",
                   "at_seconds": 0.0
@@ -1851,43 +2109,70 @@
                   "at_seconds": 0.0
                 },
                 {
-                  "text": "BLENDED CAPABILITIES BY 2028",
-                  "at_seconds": 0.0
-                },
-                {
-                  "text": "25 liquid · 15 air kW/ft",
-                  "at_seconds": 0.0
-                },
-                {
                   "text": "Supply → equipment → return",
                   "at_seconds": 0.0
                 },
                 {
-                  "text": "Separate capabilities",
-                  "at_seconds": 0.0
+                  "text": "Mixed cluster    /    2028",
+                  "at_seconds": 13.3
                 },
                 {
-                  "text": "—not a universal 40 kW/ft load",
-                  "at_seconds": 0.0
+                  "text": "Two cooling capabilities",
+                  "at_seconds": 13.3
                 },
                 {
-                  "text": "LOCAL PEAK CONDITION",
-                  "at_seconds": 31.678
+                  "text": "Liquid",
+                  "at_seconds": 13.3
                 },
                 {
-                  "text": "335 liquid + 15 air = 350 kW/ft",
-                  "at_seconds": 31.678
+                  "text": "Air",
+                  "at_seconds": 13.3
                 },
                 {
-                  "text": "LOCAL ZONE",
-                  "at_seconds": 31.678
+                  "text": "How much can each system handle?",
+                  "at_seconds": 13.3
                 },
                 {
-                  "text": "Local zone—not the whole row",
-                  "at_seconds": 31.678
+                  "text": "Up to 25 kW/ft",
+                  "at_seconds": 15.23
+                },
+                {
+                  "text": "Up to 15 kW/ft",
+                  "at_seconds": 18.23
+                },
+                {
+                  "text": "The equipment load still needs to be measured",
+                  "at_seconds": 23.5
+                },
+                {
+                  "text": "Row B    /    Local peak",
+                  "at_seconds": 28.6
+                },
+                {
+                  "text": "Heat from one foot of row",
+                  "at_seconds": 28.6
+                },
+                {
+                  "text": "Where does this heat go?",
+                  "at_seconds": 28.6
+                },
+                {
+                  "text": "350 kW",
+                  "at_seconds": 32.03
+                },
+                {
+                  "text": "335 kW",
+                  "at_seconds": 35.0
+                },
+                {
+                  "text": "15 kW",
+                  "at_seconds": 38.0
+                },
+                {
+                  "text": "335 liquid  +  15 air  =  350 kW/ft",
+                  "at_seconds": 39.5
                 }
-              ],
-              "sha256": "366849e5e59fd55156a7a325256c45858d4b840b51c9c0a0f226f2d32635c3bc"
+              ]
             },
             "sync_to_narration": true
           },
@@ -1926,7 +2211,7 @@
           "term_refs": [
             "cdu"
           ],
-          "transcript": "Follow the liquid supply into the row, through the equipment branches, and back along the return. The connected circuit matters: floating drops do not explain a cooling system. The separate air path remains visible because liquid-cooled installations can still include air-cooled equipment.\n\nFor blended planning by twenty twenty-eight, the source calls for up to twenty-five kilowatts per foot of liquid capability and fifteen of air capability. These are separately named capabilities, not a universal forty-kilowatt-per-foot operating load.\n\nNow focus on the local high-density zone. At the three-hundred-fifty-kilowatt-per-foot peak condition, Section six point three states three hundred thirty-five liquid plus fifteen air. That split belongs to the peak case, not the entire row by default. The physical loop shown is illustrative; the actual flow, temperatures, pressure losses, and equipment interfaces need engineering verification."
+          "transcript": "Should you add these two cooling figures? First, follow the blue supply from the coolant distribution unit, or CDU. Liquid picks up heat in the equipment and returns along the red line. Air still carries heat away from other components.\n\nFor a mixed cluster by 2028, plan for up to 25 kW/ft of liquid cooling and 15 kW/ft of air cooling. These figures describe what each system can handle. They don't tell you that the equipment is producing 40 kW/ft.\n\nNow zoom in on a peak section of Row B. Here we know the heat load. For each foot at 350 kW, liquid carries away 335 kW and air carries away 15 kW. This time the two quantities add up because they divide the same load.\n\nAsk which question you're answering. How much could each system handle? Or where does the heat from this load go?"
         },
         {
           "id": 7,
@@ -1939,115 +2224,262 @@
             "delivery_file": "audio/module3/slide_07_manifold_capacity.mp3"
           },
           "section_label": "Liquid Distribution",
-          "title": "The Same Pipe Can Pass One Screen and Fail Another",
-          "subtitle": "Screen the flow path using the equipment's required liters per minute per kilowatt.",
+          "title": "When Does the Pipe Fall Short?",
           "figure": {
             "path": "figures/m3_manifold_capacity_motion.mp4",
             "media_type": "video",
             "poster": "figures/m3_manifold_capacity_motion_poster.png",
-            "alt": "A row manifold feeds parallel rack loops. A close-up compares the planned 1-inch and 2-inch disconnect sizes. A fixed 300 kW example is screened at two flow ratios.",
-            "caption": "The row manifold serves the full row. Revision 1.0 describes planned 1-inch and 2-inch rack disconnect configurations with multiple loops. Table 3 is a capacity screen at 3 m/s.",
+            "alt": "Two chips share a water loop. At the same 300 kW liquid load, a smaller temperature rise means each liter carries less heat. Rack B needs 450 L/min, beyond the path’s 365 L/min limit.",
+            "caption": "Same 300 kW of heat. A smaller allowed water temperature rise means more liters per minute. The temperature examples illustrate the two flow ratios in Table 3.",
             "source": "custom",
             "autoplay": false,
             "loop": false,
             "muted": true,
             "timing": "narration-length",
             "text_inventory": {
+              "sha256": "ed9d36ace37b6206beccf6d0daa2488018edddedca711ec1c09b5816c9bdbb6a",
               "entries": [
                 {
-                  "text": "Full-row manifold",
-                  "at_seconds": 0
+                  "text": "Same heat into water",
+                  "at_seconds": 0.0
                 },
                 {
-                  "text": "The shared supply and return serve the entire row.",
-                  "at_seconds": 0
-                },
-                {
-                  "text": "Supply",
-                  "at_seconds": 0
-                },
-                {
-                  "text": "Return",
-                  "at_seconds": 0
-                },
-                {
-                  "text": "Parallel loops in one rack",
-                  "at_seconds": 5.75
-                },
-                {
-                  "text": "Trace each drop from the supply to the return.",
-                  "at_seconds": 5.75
-                },
-                {
-                  "text": "Loop 1",
-                  "at_seconds": 5.75
-                },
-                {
-                  "text": "Loop 2",
-                  "at_seconds": 5.75
-                },
-                {
-                  "text": "Liquid-to-rack quick disconnects",
-                  "at_seconds": 9.68
-                },
-                {
-                  "text": "Planned connections shown at the same scale.",
-                  "at_seconds": 9.68
-                },
-                {
-                  "text": "1 inch",
-                  "at_seconds": 9.68
-                },
-                {
-                  "text": "2 inches",
-                  "at_seconds": 9.68
-                },
-                {
-                  "text": "Nominal diameter · connector geometry is illustrative",
-                  "at_seconds": 9.68
-                },
-                {
-                  "text": "Screen one 2-inch path",
-                  "at_seconds": 19.82
-                },
-                {
-                  "text": "Table 3 · fluid speed 3 m/s",
-                  "at_seconds": 19.82
-                },
-                {
-                  "text": "Fixed liquid load",
-                  "at_seconds": 19.82
+                  "text": "Rack A",
+                  "at_seconds": 0.0
                 },
                 {
                   "text": "300 kW",
-                  "at_seconds": 19.82
+                  "at_seconds": 0.0
                 },
                 {
-                  "text": "Cooling limit",
-                  "at_seconds": 19.82
+                  "text": "Rack B",
+                  "at_seconds": 0.0
                 },
                 {
-                  "text": "Capacity screen only. Verify branch hydraulics and component limits in design.",
-                  "at_seconds": 19.82
+                  "text": "Why would one rack need more flow?",
+                  "at_seconds": 0.0
                 },
                 {
-                  "text": "1 L/min per kW",
-                  "at_seconds": 29.4
+                  "text": "Supply",
+                  "at_seconds": 5
                 },
                 {
-                  "text": "365 kW",
-                  "at_seconds": 31.2
+                  "text": "Return",
+                  "at_seconds": 5
                 },
                 {
-                  "text": "1.5 L/min per kW",
-                  "at_seconds": 35.5
+                  "text": "Full-row manifold",
+                  "at_seconds": 5
                 },
                 {
-                  "text": "243 kW",
-                  "at_seconds": 37.3
+                  "text": "The shared supply and return serve the entire row.",
+                  "at_seconds": 5
+                },
+                {
+                  "text": "Parallel loops in one rack",
+                  "at_seconds": 7.1
+                },
+                {
+                  "text": "Trace each drop from the supply to the return.",
+                  "at_seconds": 7.1
+                },
+                {
+                  "text": "Loop 1",
+                  "at_seconds": 7.1
+                },
+                {
+                  "text": "Loop 2",
+                  "at_seconds": 7.1
+                },
+                {
+                  "text": "Liquid-to-rack quick disconnects",
+                  "at_seconds": 10.1
+                },
+                {
+                  "text": "Planned connections shown at the same scale.",
+                  "at_seconds": 10.1
+                },
+                {
+                  "text": "1 inch",
+                  "at_seconds": 10.1
+                },
+                {
+                  "text": "2 inches",
+                  "at_seconds": 10.1
+                },
+                {
+                  "text": "Nominal diameter · connector geometry is illustrative",
+                  "at_seconds": 10.1
+                },
+                {
+                  "text": "One 2-inch path   ·   3 m/s",
+                  "at_seconds": 15.8
+                },
+                {
+                  "text": "Fixed speed",
+                  "at_seconds": 15.8
+                },
+                {
+                  "text": "Fixed bore",
+                  "at_seconds": 15.8
+                },
+                {
+                  "text": "How much flow does the equipment need?",
+                  "at_seconds": 15.8
+                },
+                {
+                  "text": "Flow limit  ≈ 365 L/min",
+                  "at_seconds": 20.53
+                },
+                {
+                  "text": "Two cold plates in series",
+                  "at_seconds": 23.5
+                },
+                {
+                  "text": "Example cooling loop",
+                  "at_seconds": 23.5
+                },
+                {
+                  "text": "Chip 1",
+                  "at_seconds": 23.5
+                },
+                {
+                  "text": "Chip 2",
+                  "at_seconds": 23.5
+                },
+                {
+                  "text": "Water picks up heat at each chip",
+                  "at_seconds": 23.5
+                },
+                {
+                  "text": "Warmer water",
+                  "at_seconds": 26.0
+                },
+                {
+                  "text": "The second chip receives water warmed by the first",
+                  "at_seconds": 29.0
+                },
+                {
+                  "text": "300 kW per rack",
+                  "at_seconds": 34.6
+                },
+                {
+                  "text": "+14.3°C",
+                  "at_seconds": 34.6
+                },
+                {
+                  "text": "Inlet",
+                  "at_seconds": 34.6
+                },
+                {
+                  "text": "Outlet",
+                  "at_seconds": 34.6
+                },
+                {
+                  "text": "How much can the water warm up?",
+                  "at_seconds": 34.6
+                },
+                {
+                  "text": "Water example   ·   Temperature rises are illustrative",
+                  "at_seconds": 34.6
+                },
+                {
+                  "text": "+9.6°C",
+                  "at_seconds": 39.4
+                },
+                {
+                  "text": "Smaller rise per liter   →   More liters per minute",
+                  "at_seconds": 42.0
+                },
+                {
+                  "text": "300 L/min",
+                  "at_seconds": 45.0
+                },
+                {
+                  "text": "1 L/min/kW",
+                  "at_seconds": 45.0
+                },
+                {
+                  "text": "450 L/min",
+                  "at_seconds": 45.0
+                },
+                {
+                  "text": "1.5 L/min/kW",
+                  "at_seconds": 45.0
+                },
+                {
+                  "text": "Rack A     300 kW  ×  1 L/min/kW",
+                  "at_seconds": 56.2
+                },
+                {
+                  "text": "Water rise ≈ 14.3°C",
+                  "at_seconds": 56.2
+                },
+                {
+                  "text": "The marker stays at 365 L/min",
+                  "at_seconds": 56.2
+                },
+                {
+                  "text": "300 L/min required",
+                  "at_seconds": 59.07
+                },
+                {
+                  "text": "65 L/min spare",
+                  "at_seconds": 60.37
+                },
+                {
+                  "text": "Rack B     300 kW  ×  1.5 L/min/kW",
+                  "at_seconds": 63.0
+                },
+                {
+                  "text": "Water rise ≈ 9.6°C",
+                  "at_seconds": 63.0
+                },
+                {
+                  "text": "Same heat. Smaller water temperature rise. Higher flow.",
+                  "at_seconds": 63.03
+                },
+                {
+                  "text": "450 L/min required",
+                  "at_seconds": 65.87
+                },
+                {
+                  "text": "85 L/min short",
+                  "at_seconds": 67.17
+                },
+                {
+                  "text": "Rack B    /    365 L/min  ÷  1.5 L/min/kW  ≈  243 kW",
+                  "at_seconds": 71.2
+                },
+                {
+                  "text": "Open area    /    Same velocity",
+                  "at_seconds": 77.8
+                },
+                {
+                  "text": "Ideal circular bores",
+                  "at_seconds": 77.8
+                },
+                {
+                  "text": "One 2-inch path",
+                  "at_seconds": 77.8
+                },
+                {
+                  "text": "Two 1-inch paths",
+                  "at_seconds": 77.8
+                },
+                {
+                  "text": "≈ 365 L/min",
+                  "at_seconds": 81.2
+                },
+                {
+                  "text": "≈ 182 L/min combined",
+                  "at_seconds": 81.2
+                },
+                {
+                  "text": "Check actual bore and pressure losses",
+                  "at_seconds": 81.2
                 }
-              ],
-              "sha256": "8cd959d1c0b26a9c3f4e1795bbc08d09e27261373cf4550fbc61ac33daa5eb09"
+              ]
             },
             "sync_to_narration": true
           },
@@ -2056,11 +2488,15 @@
           ],
           "reference_links": [
             {
+              "label": "Try the flow check",
+              "url": "resources/row_b.html#flow"
+            },
+            {
               "label": "Spec · p. 10",
               "url": "https://www.opencompute.org/wp-content/uploads/2026/12/Open-Data-Center-Specification-V1.0.0-FINAL.pdf#page=10"
             },
             {
-              "label": "Full Table 3 + assumptions",
+              "label": "Table 3",
               "url": "resources/requirements_ledger.html#table3"
             },
             {
@@ -2083,7 +2519,7 @@
             }
           ],
           "media_focus": true,
-          "transcript": "The row manifold serves the full machine row. Follow the supply into a rack and the return back out. A rack can have multiple loops, each with its own flow path.\n\nRevision 1.0 describes planned 1-inch and 2-inch quick disconnect configurations with multiple loops per rack. The row manifold and the rack connectors have different jobs.\n\nNow hold the liquid load at 300 kW and the flow path at 2 inches. Table 3 uses 3 m/s, based on the ASHRAE pipe-sizing reference. At 1 L/min/kW, the table gives 365 kW. That clears the screen.\n\nAt 1.5 L/min/kW, the same path supports 243 kW. That misses the load. Verify the real connector, pressure loss, fluid, and operating conditions before selecting equipment."
+          "transcript": "Both racks transfer 300 kW of heat to water. Why would one need more flow?\n\nFollow the row manifold into the rack. Each cooling loop has a supply and a return. Revision 1.0 describes planned 1-inch and 2-inch quick disconnects for racks with multiple loops.\n\nFor this example, take one 2-inch flow path. At 3 m/s, it can carry about 365 L/min.\n\nNow imagine two cold plates in series. Water leaving the first plate cools the next chip. If that chip needs cooler water, the supplier may specify a smaller temperature rise across the rack.\n\nFor example, suppose Rack A lets the water warm by about 14°C. Rack B allows only about 10°C. Each liter in B carries away less heat. So more liters must pass through each minute to remove the same 300 kW.\n\nThat’s one reason suppliers might specify the two flow rates in Table 3. The temperatures are illustrative.\n\nRack A needs 1 L/min per kW. That’s 300 L/min, with about 65 L/min to spare.\n\nRack B needs 1.5 L/min per kW. That’s 450 L/min. The same path falls short by about 85 L/min.\n\nDivide 365 by 1.5 and you get Table 3’s limit of 243 kW.\n\nWould two 1-inch paths help? Together they have only half the open area of one 2-inch path. Try the flow check. Then verify actual bore, pressure losses and operating temperatures with the supplier."
         },
         {
           "id": 8,
@@ -2101,7 +2537,7 @@
             "Revision 1.0 sets a 25 kW/ft blended baseline and a 350 kW/ft peak-IT target.",
             "The cluster baseline is 12 MW minimum and 24 MW preferred.",
             "Each data hall provides at least four power blocks, while busway count per row remains design-specific.",
-            "Cooling splits, row-manifold sizing, flow ratio, and quick-connect availability must be interpreted together."
+            "Compare required flow with available flow. At 300 kW, a rack that needs 1.5 L/min/kW requires 450 L/min."
           ],
           "source_refs": [
             {
@@ -2130,73 +2566,68 @@
             "delivery_file": "audio/module3/slide_09_knowledge_check.mp3"
           },
           "title": "Make the Review Decision",
-          "subtitle": "Submit both questions once to continue. Correctness is not required, and retry feedback is available.",
+          "subtitle": "Submit each question once to continue. You can review the feedback and try again.",
           "questions": [
             {
-              "id": "m3_review_q1",
-              "prompt": "Illustrative screen: a 300 kW liquid load uses a 2 in path at Table 3’s 3 m/s. Capacity is 365 kW at 1 lpm/kW, but 243 kW at 1.5 lpm/kW. If the equipment needs 1.5 lpm/kW, what follows?",
+              "id": "rowb_m3_q1",
+              "prompt": "A rack transfers 200 kW to liquid and needs 1.5 L/min per kW. One path can supply about 365 L/min in this example. What does the first check show?",
               "multiple": false,
               "choices": [
                 {
                   "id": "a",
-                  "text": "The capacity screen passes because 365 kW exceeds the load.",
+                  "text": "Demand is 200 L/min. The path has 165 L/min spare.",
                   "correct": false,
-                  "feedback_incorrect": "Use the required flow ratio: 243 kW is below 300 kW. A screening failure needs design review; pipe length and a larger upstream manifold do not establish connector suitability."
+                  "feedback_incorrect": "That would be true at 1 L/min per kW. Multiply the 200 kW load by the required 1.5 to get 300 L/min."
                 },
                 {
                   "id": "b",
-                  "text": "The capacity screen fails at the required ratio; revisit the design and validate actual hydraulics.",
-                  "correct": true,
-                  "feedback_incorrect": "Use the required flow ratio: 243 kW is below 300 kW. A screening failure needs design review; pipe length and a larger upstream manifold do not establish connector suitability."
+                  "text": "Demand is 300 L/min. The path clears the initial flow check.",
+                  "correct": true
                 },
                 {
                   "id": "c",
-                  "text": "The path passes if the same pipe is made longer.",
+                  "text": "Demand is 450 L/min. The path falls short.",
                   "correct": false,
-                  "feedback_incorrect": "Use the required flow ratio: 243 kW is below 300 kW. A screening failure needs design review; pipe length and a larger upstream manifold do not establish connector suitability."
+                  "feedback_incorrect": "450 L/min was the demand for the 300 kW rack. This rack puts only 200 kW into the liquid."
                 },
                 {
                   "id": "d",
-                  "text": "A 4 in row manifold proves a matching 4 in quick connect is suitable.",
+                  "text": "Two 1-inch paths must provide the same flow as a 2-inch path.",
                   "correct": false,
-                  "feedback_incorrect": "Use the required flow ratio: 243 kW is below 300 kW. A screening failure needs design review; pipe length and a larger upstream manifold do not establish connector suitability."
+                  "feedback_incorrect": "Flow area depends on diameter squared. At the same speed those smaller bores together provide about half the flow."
                 }
               ],
-              "feedback_correct": "Correct. Use the required flow ratio: 243 kW is below 300 kW. A screening failure needs design review; pipe length and a larger upstream manifold do not establish connector suitability.",
-              "feedback_incorrect": "Use the required flow ratio: 243 kW is below 300 kW. A screening failure needs design review; pipe length and a larger upstream manifold do not establish connector suitability."
+              "feedback_correct": "Correct. 200 × 1.5 gives 300 L/min, about 65 L/min below the limit. The supplier still needs to verify the real circuit.",
+              "feedback_incorrect": "200 × 1.5 gives 300 L/min, about 65 L/min below the limit. The supplier still needs to verify the real circuit."
             },
             {
-              "id": "m3_review_q2",
-              "prompt": "A proposal claims: “Four hall power blocks and four row busways prove four independent feeds and enough liquid capacity.” Which review responses are justified? Select all that apply.",
+              "id": "rowb_m3_q2",
+              "prompt": "The drawings show four hall blocks and four row busways. Which actions help verify the design? Select all that apply.",
               "multiple": true,
               "choices": [
                 {
                   "id": "a",
-                  "text": "Ask for ratings, topology and redundancy evidence; §5.2’s minimum block count does not define these.",
-                  "correct": true,
-                  "feedback_incorrect": "Counts, upstream supply, distribution topology and liquid performance are separate evidence requirements. The minimum block count does not imply independent feeds or thermal adequacy."
+                  "text": "Trace the blocks to their upstream sources.",
+                  "correct": true
                 },
                 {
                   "id": "b",
-                  "text": "Evaluate the full-row manifold, branch demands and actual connection hardware separately.",
-                  "correct": true,
-                  "feedback_incorrect": "Counts, upstream supply, distribution topology and liquid performance are separate evidence requirements. The minimum block count does not imply independent feeds or thermal adequacy."
+                  "text": "Compare branch flow limits with the rack requirements.",
+                  "correct": true
                 },
                 {
                   "id": "c",
-                  "text": "Accept independence because the block and busway counts match.",
-                  "correct": false,
-                  "feedback_incorrect": "Counts, upstream supply, distribution topology and liquid performance are separate evidence requirements. The minimum block count does not imply independent feeds or thermal adequacy."
+                  "text": "Mark the supplies as independent because the counts match.",
+                  "correct": false
                 },
                 {
                   "id": "d",
-                  "text": "Check local peak demand separately from the mixed-facility baseline.",
-                  "correct": true,
-                  "feedback_incorrect": "Counts, upstream supply, distribution topology and liquid performance are separate evidence requirements. The minimum block count does not imply independent feeds or thermal adequacy."
+                  "text": "Size each rack connection using only the row average.",
+                  "correct": false
                 }
               ],
-              "feedback_correct": "Correct. Counts, upstream supply, distribution topology and liquid performance are separate evidence requirements. The minimum block count does not imply independent feeds or thermal adequacy.",
-              "feedback_incorrect": "Counts, upstream supply, distribution topology and liquid performance are separate evidence requirements. The minimum block count does not imply independent feeds or thermal adequacy."
+              "feedback_correct": "Correct. Trace the upstream sources and check each rack’s flow demand. A matching count or a row average can hide a local limit.",
+              "feedback_incorrect": "Trace the upstream sources and check each rack’s flow demand. A matching count or a row average can hide a local limit."
             }
           ],
           "source_refs": [
@@ -2213,7 +2644,7 @@
               "effective_date": "2026-11-12"
             }
           ],
-          "transcript": "First, evaluate the illustrative three-hundred-kilowatt load using the required flow ratio. The relevant values from Table three are in the question; decide which capacity screen applies.\n\nSecond, review a claim that matching power-block and busway counts prove independent feeds and enough cooling. Select every justified response. Submit both answers to continue. Separate the source's explicit statements from the engineering conclusions that still need evidence."
+          "transcript": "Try a different liquid load. The question gives you the flow limit and the rack's requirement per kilowatt. Work out the flow the rack needs and compare the two. Then choose what the team still needs to verify about the power and cooling design. Submit both questions once to continue. You can retry after reading the feedback."
         },
         {
           "id": 10,
@@ -2264,7 +2695,7 @@
             "delivery_file": "audio/module4/slide_01_title.mp3"
           },
           "title": "Apply the Specification Without Freezing Innovation",
-          "subtitle": "Turn the requirement set into a repeatable design and review practice",
+          "subtitle": "Can Row B serve seven racks? Decide what is ready and which questions remain open.",
           "version_chip": "Revision 1.0 - Implementation",
           "source_refs": [
             {
@@ -2286,7 +2717,7 @@
               "effective_date": "2026-11-12"
             }
           ],
-          "transcript": "A building can outlast the equipment it opens with. How do you apply the current specification while leaving room for hardware that has yet to arrive?\n\nStart with the facility baseline, use the Appendix to compare physical options, then decide what evidence is needed for the site. We will finish by examining four future directions and deciding what to record as an open design choice."
+          "transcript": "A neocloud customer wants seven racks in Row B. Your job is to decide what you can promise today. You'll compare cooling layouts and two supplier proposals, then review a building with limited height. At the end, you'll sort current requirements from future options and leave the team a record of what still needs an answer."
         },
         {
           "id": 2,
@@ -2339,50 +2770,82 @@
             "delivery_file": "audio/module4/slide_03_appendix_options.mp3"
           },
           "section_label": "Normative Boundary",
-          "title": "Compare One Design Choice at a Time",
+          "title": "Can Seven Racks Still Fit With In-Row Cooling?",
           "figure": {
             "path": "figures/m4_appendix_options_motion.mp4",
             "media_type": "video",
             "poster": "figures/m4_appendix_options_motion_poster.png",
-            "alt": "A physical rack line compares a rear fanwall with in-row coolers occupying real gaps, then separately compares busway count and overhead space.",
-            "caption": "Google and NVIDIA Appendix concepts illustrate different cooling placements and busway arrangements. Recheck access and overhead clearances for the design being reviewed.",
+            "alt": "Seven cabinets sit in front of a rear fanwall. Two leave to make room for coolers, then the number of overhead busways changes while the five remaining cabinets stay fixed.",
+            "caption": "In this layout two in-row coolers occupy two of seven positions. Five remain for IT, about 29% fewer positions. The effect on compute capacity depends on the equipment.",
             "source": "custom",
             "autoplay": false,
             "loop": false,
             "muted": true,
             "timing": "narration-length",
             "text_inventory": {
+              "sha256": "65801257009635b0bc89ee0613622563cd3768271d44a7f62d75e4d4feba6df9",
               "entries": [
                 {
-                  "text": "REAR FANWALL → IN-ROW COOLING",
+                  "text": "Rear fanwall",
                   "at_seconds": 0.0
                 },
                 {
-                  "text": "First: keep two busways unchanged",
+                  "text": "7 IT positions",
                   "at_seconds": 0.0
                 },
                 {
-                  "text": "COOLERS TAKE REAL RACK-LINE POSITIONS",
-                  "at_seconds": 17.478
+                  "text": "IT",
+                  "at_seconds": 0.0
                 },
                 {
-                  "text": "Service aisle stays in front of the equipment",
-                  "at_seconds": 17.478
+                  "text": "In-row cooling",
+                  "at_seconds": 9.5
                 },
                 {
-                  "text": "NOW CHANGE DISTRIBUTION ONLY",
-                  "at_seconds": 32.065
+                  "text": "How many positions remain?",
+                  "at_seconds": 9.5
+                },
+                {
+                  "text": "5 IT positions   +   2 coolers",
+                  "at_seconds": 15.8
+                },
+                {
+                  "text": "7 positions total",
+                  "at_seconds": 15.8
+                },
+                {
+                  "text": "Cooler",
+                  "at_seconds": 15.8
+                },
+                {
+                  "text": "≈ 29% fewer IT positions",
+                  "at_seconds": 18.2
+                },
+                {
+                  "text": "Verify power, cooling and access in the second row",
+                  "at_seconds": 25.5
+                },
+                {
+                  "text": "More overhead distribution",
+                  "at_seconds": 31.4
+                },
+                {
+                  "text": "Still 5 IT positions",
+                  "at_seconds": 31.4
+                },
+                {
+                  "text": "Recheck height and service access",
+                  "at_seconds": 31.4
                 },
                 {
                   "text": "4 busways",
-                  "at_seconds": 32.065
+                  "at_seconds": 35
                 },
                 {
                   "text": "Check height",
-                  "at_seconds": 32.065
+                  "at_seconds": 35
                 }
-              ],
-              "sha256": "b581310a73c58e0832af466845886966db8f5fa8363ec7e072a36fbf4d8cd0e5"
+              ]
             },
             "sync_to_narration": true
           },
@@ -2430,6 +2893,10 @@
           "media_focus": true,
           "reference_links": [
             {
+              "label": "Compare layouts",
+              "url": "resources/row_b.html#space"
+            },
+            {
               "label": "Spec Appendix · pp. 14–18",
               "url": "https://www.opencompute.org/wp-content/uploads/2026/12/Open-Data-Center-Specification-V1.0.0-FINAL.pdf#page=14"
             },
@@ -2438,7 +2905,7 @@
               "url": "resources/source_figures.html#figure5"
             }
           ],
-          "transcript": "First compare cooling placement while the busway arrangement stays unchanged. A rear fanwall and in-row coolers use space differently. In-row units occupy real positions in the rack line; they cannot simply cover the rack fronts. Service access and air paths need to remain workable.\n\nThen compare busway count separately. Additional busways and tray tiers can change the overhead coordination problem. Recheck the height; do not assume that different arrangements fit the same volume.\n\nThe Google and NVIDIA Appendix concepts provide useful reference views for these questions. They are non-normative examples, not mandatory construction details. The course animation separates the design variables to make the tradeoffs visible; it does not certify a combined design. Return to the core text and the actual site evidence for each acceptance decision."
+          "transcript": "The customer wants seven racks. Count the positions with a fanwall behind the row. All seven hold computing equipment.\n\nKeep the same row length and the same two busways. Move cooling into the row. Each of these two coolers needs a position. How many positions are left for the customer?\n\nFive. That's a loss of two out of seven, or about 29% of the rack positions in this example. The equipment mix determines how much computing capacity that represents. Where could the other two racks go? Another row would need its own power, cooling and access checks.\n\nNow keep the coolers in place and change just the busways. Another tier can affect overhead clearance, but it won't give you the two positions back.\n\nUse the Google and NVIDIA Appendix drawings to explore physical choices. Verify each layout against the site before making a commitment."
         },
         {
           "id": 4,
@@ -2451,20 +2918,25 @@
             "delivery_file": "audio/module4/slide_04_standardize_handshake.mp3"
           },
           "section_label": "Implementation Principle",
-          "title": "Compatibility Must Be Demonstrated",
+          "title": "Same Heat Load, Different Facility Needs",
           "figure": {
             "path": "figures/m4_interface_flexibility_motion.mp4",
             "media_type": "video",
             "poster": "figures/m4_interface_flexibility_motion_poster.png",
-            "alt": "Different rack systems are evaluated separately for physical fit, electrical connection, liquid connection and operational agreement; no universal docking connector is depicted. Liquid pipes use blue for supply and red for return.",
-            "caption": "Compare physical, electrical, liquid and operating evidence at each boundary. The facility baseline leaves implementation decisions to the project.",
+            "alt": "Systems A and B share a 300 kW liquid load. Comparing physical space and required flow shows where B needs a new proposal.",
+            "caption": "A needs one position and 300 L/min. B adds a power cabinet and needs 450 L/min. Only A clears the illustrative flow check. Neither proposal has full site approval.",
             "source": "custom",
             "autoplay": false,
             "loop": false,
             "muted": true,
             "timing": "narration-length",
             "text_inventory": {
+              "sha256": "7f2dccaeefea2dc9e82d7bb87e1ef70c25d9dbff3b96d76308af834fcdbc4375",
               "entries": [
+                {
+                  "text": "300 kW into liquid per proposal",
+                  "at_seconds": 0.0
+                },
                 {
                   "text": "System A",
                   "at_seconds": 0.0
@@ -2474,55 +2946,46 @@
                   "at_seconds": 0.0
                 },
                 {
-                  "text": "SHARED TARGETS ≠ IDENTICAL CONNECTIONS",
-                  "at_seconds": 0.0
+                  "text": "One rack position",
+                  "at_seconds": 5.8
                 },
                 {
-                  "text": "PHYSICAL",
-                  "at_seconds": 0.0
+                  "text": "300 L/min",
+                  "at_seconds": 7.3
                 },
                 {
-                  "text": "Load · route · fit",
-                  "at_seconds": 0.0
+                  "text": "Rack + power cabinet",
+                  "at_seconds": 9.5
                 },
                 {
-                  "text": "ELECTRICAL",
-                  "at_seconds": 0.0
+                  "text": "450 L/min",
+                  "at_seconds": 12.7
                 },
                 {
-                  "text": "Rating · topology",
-                  "at_seconds": 0.0
+                  "text": "One 2-inch path each at 3 m/s",
+                  "at_seconds": 15.63
                 },
                 {
-                  "text": "LIQUID",
-                  "at_seconds": 0.0
+                  "text": "Each path has an ideal limit of about 365 L/min",
+                  "at_seconds": 21.0
                 },
                 {
-                  "text": "Flow · conditions",
-                  "at_seconds": 0.0
+                  "text": "Flow check passes",
+                  "at_seconds": 24.7
                 },
                 {
-                  "text": "FIT",
-                  "at_seconds": 0.0
+                  "text": "Revise flow and space",
+                  "at_seconds": 26.7
                 },
                 {
-                  "text": "Verify each candidate’s envelope and movement route",
-                  "at_seconds": 0.0
+                  "text": "Request branch flows and pressure losses",
+                  "at_seconds": 31.0
                 },
                 {
-                  "text": "Different implementations need connection evidence",
-                  "at_seconds": 15.37
-                },
-                {
-                  "text": "The actual fluid interface must be validated",
-                  "at_seconds": 24.598
-                },
-                {
-                  "text": "OPERATING AGREEMENTS: define owners and evidence",
-                  "at_seconds": 36.881
+                  "text": "Both decisions open   /   Verify delivery, power and responsibilities",
+                  "at_seconds": 35.5
                 }
-              ],
-              "sha256": "959c2f7547514708c9529d01db4036b43fb72e8231d9bcb1a9690a5d77d34a9a"
+              ]
             },
             "sync_to_narration": true
           },
@@ -2557,11 +3020,19 @@
           "media_focus": true,
           "reference_links": [
             {
+              "label": "Compare suppliers",
+              "url": "resources/row_b.html#brief"
+            },
+            {
+              "label": "Spec · p. 10",
+              "url": "https://www.opencompute.org/wp-content/uploads/2026/12/Open-Data-Center-Specification-V1.0.0-FINAL.pdf#page=10"
+            },
+            {
               "label": "Explore source figures",
               "url": "resources/source_figures.html#figure10"
             }
           ],
-          "transcript": "Different rack systems can be evaluated against the same facility targets without sharing an identical connector. Start with the physical boundary: weight, movement, envelope, and access. Then examine the electrical connection, rating, and supply arrangement. Next check the liquid connection, required flow, pressure, and temperature conditions.\n\nThe second system may need a different implementation or a documented adaptation. That is not automatic failure, but it is also not plug-and-play proof. Each boundary requires evidence and a responsible reviewer.\n\nFinally, agree on service responsibilities and operating information. Telemetry and service-level agreements belong to the broader initiative and project coordination; Revision 1.0 does not fully specify universal interfaces for them. This is a conceptual review model, not a new standardized docking product."
+          "transcript": "Two suppliers quote the same 300 kW liquid load. Which proposal is closer to fitting Row B?\n\nSystem A fits one position and needs 300 L/min. System B uses a separate power cabinet beside the rack and needs 450 L/min. Both suppliers propose a single 2-inch path.\n\nAt the Table three assumption of 3 m/s, that path can carry about 365 L/min. A clears the initial flow check. B needs a revised cooling proposal and space for the extra cabinet. Ask the supplier to show the proposed branches, flow balance and pressure losses.\n\nKeep both decisions open. A still needs delivery, power and operating evidence. For each system, agree who will monitor telemetry and respond to alarms. Record those responsibilities in the project's service-level agreements."
         },
         {
           "id": 5,
@@ -2665,20 +3136,16 @@
             "delivery_file": "audio/module4/slide_06_living_baseline.mp3"
           },
           "section_label": "Future Trends",
-          "title": "What Might Change in the Next Equipment Cycle?",
+          "title": "Does “Must” Always Mean Required Today?",
           "subtitle": "Section 7 gives future guidance. Design acceptance today uses the applicable provisions of Sections 4–6.",
           "reference_links": [
             {
+              "label": "Classify five statements",
+              "url": "resources/row_b.html#scope"
+            },
+            {
               "label": "Spec · §7 · p. 11",
               "url": "https://www.opencompute.org/wp-content/uploads/2026/12/Open-Data-Center-Specification-V1.0.0-FINAL.pdf#page=11"
-            },
-            {
-              "label": "Review worksheet",
-              "url": "resources/compatibility_review.html"
-            },
-            {
-              "label": "Requirements ledger",
-              "url": "resources/requirements_ledger.html"
             }
           ],
           "source_refs": [
@@ -2691,116 +3158,144 @@
             }
           ],
           "mobile_scroll": true,
-          "transcript": "The specification gives four directions for future hardware. First, modular busway taps. A future interface could span 100 to 500 A and let a design change tap ratings without replacing the busway.\n\nSecond, a possible shift from conversion equipment in the row to converting medium voltage directly to 800 V DC. Moving the conversion equipment changes what fits in the row. Future work will establish the relevant density figures.\n\nThird, networking and more compute may move to liquid cooling from 2028 onward. Storage is expected to stay air cooled. Check how such a mix would change the facility’s air and liquid needs.\n\nFourth, imagine a leak in one loop. Detection signals the building controls, and valves isolate the affected branch. The communication protocols and operating agreements are still open. These are planning directions. The current facility review uses the applicable provisions in Sections 4–6.",
+          "transcript": "A supplier points to the word “must” in section 7.1. Does that settle what Row B needs today? Read the opening of section seven first. It makes the whole section informative for revision 1.0.\n\nLook at the planned taps. The range from 100 to 500 A could let a different rack connect without replacing the whole busway.\n\nNow move conversion out of the row. A future design could convert medium voltage directly to 800 V DC. That could free a position for equipment. Before counting that space, ask where conversion goes and which density figures apply.\n\nA third change is the mix of equipment. From 2028, more networking and compute may use liquid while storage still needs air.\n\nFinally, follow a leak in one loop. The sensor signals the controls. Valves isolate the affected branch while the other keeps flowing in this example. Who receives the alarm? Which systems need to communicate? Those agreements still need work.\n\nUse sections four through six for current review. Keep these four future options in a separate planning record.",
           "media_focus": true,
           "figure": {
             "path": "figures/m4_future_row_motion.mp4",
             "media_type": "video",
             "poster": "figures/m4_future_row_motion_poster.png",
             "source": "custom",
-            "alt": "Four possible future changes: modular taps, out-of-row conversion to 800 volts DC, liquid cooling for networking and compute, and local leak isolation.",
-            "caption": "Four informative directions from Section 7. Use them to ask what space, connections and controls could accommodate the next equipment cycle.",
+            "alt": "Modular taps, the position freed by remote conversion, different cooling media and an isolated leaking branch illustrate four planning choices.",
+            "caption": "Section 7 is informative for 1.0, including §7.1. Consider future tap ratings, conversion space, the cooling mix and local fault isolation separately from current acceptance.",
             "sync_to_narration": true,
             "autoplay": false,
             "loop": false,
             "muted": true,
             "timing": "narration-length",
             "text_inventory": {
+              "sha256": "6fbad22cc9313bd46ea289763040da38dadc17926baba2f4305f6b84c4fd7da1",
               "entries": [
                 {
+                  "text": "§7    /    Future trends",
+                  "at_seconds": 0.0
+                },
+                {
+                  "text": "§7.1     Power interfaces",
+                  "at_seconds": 0.0
+                },
+                {
+                  "text": "“must”     ·     100–500 A taps",
+                  "at_seconds": 0.0
+                },
+                {
+                  "text": "Scope of Section 7",
+                  "at_seconds": 5.03
+                },
+                {
+                  "text": "Informative guidance for future planning",
+                  "at_seconds": 5.03
+                },
+                {
+                  "text": "Current review    /    Apply Sections 4–6",
+                  "at_seconds": 5.03
+                },
+                {
                   "text": "§7 / INFORMATIVE OUTLOOK",
-                  "at_seconds": 0
+                  "at_seconds": 10.8
                 },
                 {
                   "text": "100–500 A",
-                  "at_seconds": 0
+                  "at_seconds": 10.8
                 },
                 {
                   "text": "Illustrative tap range",
-                  "at_seconds": 0
+                  "at_seconds": 10.8
                 },
                 {
                   "text": "Common busway",
-                  "at_seconds": 0
+                  "at_seconds": 10.8
                 },
                 {
                   "text": "Different taps can serve different rack loads",
-                  "at_seconds": 0
+                  "at_seconds": 10.8
                 },
                 {
                   "text": "In-row conversion",
-                  "at_seconds": 12.42
+                  "at_seconds": 18.6
                 },
                 {
                   "text": "Power equipment occupies row space",
-                  "at_seconds": 12.42
+                  "at_seconds": 18.6
                 },
                 {
                   "text": "Conversion moved",
-                  "at_seconds": 12.42
+                  "at_seconds": 18.6
                 },
                 {
                   "text": "An 800 V DC feed can free row space",
-                  "at_seconds": 12.42
+                  "at_seconds": 18.6
+                },
+                {
+                  "text": "Recheck usable space",
+                  "at_seconds": 18.63
                 },
                 {
                   "text": "Compute and network",
-                  "at_seconds": 25.36
+                  "at_seconds": 31.7
                 },
                 {
                   "text": "Liquid cooling at high heat density",
-                  "at_seconds": 25.36
+                  "at_seconds": 31.7
                 },
                 {
                   "text": "Storage",
-                  "at_seconds": 25.36
+                  "at_seconds": 31.7
                 },
                 {
                   "text": "Air cooling can coexist in the same facility",
-                  "at_seconds": 25.36
+                  "at_seconds": 31.7
                 },
                 {
                   "text": "Supply",
-                  "at_seconds": 36.62
+                  "at_seconds": 40
                 },
                 {
                   "text": "Return",
-                  "at_seconds": 36.62
+                  "at_seconds": 40
                 },
                 {
                   "text": "Local load",
-                  "at_seconds": 36.62
+                  "at_seconds": 40
                 },
                 {
                   "text": "Affected branch",
-                  "at_seconds": 36.62
+                  "at_seconds": 40
                 },
                 {
                   "text": "Other branch",
-                  "at_seconds": 36.62
+                  "at_seconds": 40
                 },
                 {
                   "text": "Flow continues",
-                  "at_seconds": 36.62
+                  "at_seconds": 40
                 },
                 {
                   "text": "Illustrative branch boundary",
-                  "at_seconds": 36.62
+                  "at_seconds": 40
                 },
                 {
                   "text": "Leak detected",
-                  "at_seconds": 39.2
+                  "at_seconds": 42.2
                 },
                 {
                   "text": "Leak sensor",
-                  "at_seconds": 39.2
+                  "at_seconds": 42.2
                 },
                 {
                   "text": "Valves isolate",
-                  "at_seconds": 41.44
+                  "at_seconds": 44.4
                 }
-              ],
-              "sha256": "4559be54c830a0ab6434c1688b58b8404f95d4722c44645c6849b579d5e433b9"
+              ]
             }
           }
         },
@@ -2814,13 +3309,13 @@
             "approved": true,
             "delivery_file": "audio/module4/slide_07_takeaways.mp3"
           },
-          "title": "A Repeatable Path From Specification to Facility",
+          "title": "What Can You Promise for Row B?",
           "items": [
-            "The normative core defines requirements; the Appendix provides non-normative design concepts.",
-            "Common interfaces protect compatibility while implementation details remain open.",
-            "Site and regional constraints require explicit, documented engineering choices.",
-            "A sound review joins structure, conveyance, row geometry, power, cooling, and operations.",
-            "Revision 1.0 is a living baseline supported by broader OCP work on energy, telemetry, SLAs, and power estimation."
+            "Row B is 200 kW short of 1 MW. In-row cooling leaves five IT positions for seven requested racks.",
+            "System A clears the first flow check. System B needs a revised liquid connection and extra space.",
+            "Keep the 17 ft 6 in overhead proposal open until specialists review the custom design.",
+            "Apply Sections 4–6 according to their wording. Keep Section 7 in the planning record.",
+            "Record evidence, a responsible reviewer and a next action for each open decision."
           ],
           "source_refs": [
             {
@@ -2844,7 +3339,17 @@
               "timestamp": "59:10-61:03"
             }
           ],
-          "transcript": "The core and the Appendix have different roles. Preserve the source's wording and use examples to explore physical options, not to bypass review.\n\nA defensible implementation record connects a requirement or target to the site condition, proposed design, evidence, owner, and disposition. Unresolved does not mean failed; it means the missing decision remains visible."
+          "transcript": "Here's the decision for Row B. Five positions remain in the in-row cooling layout, so seven racks need a revised plan. System A clears the first liquid check. System B needs a new flow proposal. The overhead variation still needs evidence.\n\nBefore you file the record, try sorting five statements from the specification. Which are requirements, which guide planning, and which are examples? Read the section heading as well as the sentence. Then give each open question an owner and a next step.",
+          "reference_links": [
+            {
+              "label": "Classify five statements",
+              "url": "resources/row_b.html#scope"
+            },
+            {
+              "label": "Review worksheet",
+              "url": "resources/compatibility_review.html"
+            }
+          ]
         },
         {
           "id": 8,
@@ -2857,73 +3362,68 @@
             "delivery_file": "audio/module4/slide_08_knowledge_check.mp3"
           },
           "title": "Make the Review Decision",
-          "subtitle": "Submit both questions once to continue. Correctness is not required, and retry feedback is available.",
+          "subtitle": "Submit each question once to continue. You can review the feedback and try again.",
           "questions": [
             {
-              "id": "m4_review_q1",
-              "prompt": "A site has 17 ft 6 in from floor to beam. The team cites an Appendix layout and calls its two-busway design compliant without a clearance or thermal review. How should the record read?",
+              "id": "rowb_m4_q1",
+              "prompt": "Row B measures 17 ft 6 in from floor to beam. The two-busway proposal cites an Appendix drawing. What status fits the available evidence?",
               "multiple": false,
               "choices": [
                 {
                   "id": "a",
-                  "text": "Approved, because Appendix drawings permit any lower ceiling.",
+                  "text": "Accepted. The Appendix picture shows the same equipment.",
                   "correct": false,
-                  "feedback_incorrect": "Section 4.2 explicitly recognizes constrained-site custom designs, but an Appendix example is not proof. Record the variation and unresolved engineering reviews; do not declare compliance yourself."
+                  "feedback_incorrect": "A drawing helps compare layouts. It gives no evidence about this site’s actual clearance, plenum or access."
                 },
                 {
                   "id": "b",
-                  "text": "Rejected permanently, because §4.2 never allows a custom ceiling design.",
+                  "text": "Rejected permanently. There is no way to review a lower beam.",
                   "correct": false,
-                  "feedback_incorrect": "Section 4.2 explicitly recognizes constrained-site custom designs, but an Appendix example is not proof. Record the variation and unresolved engineering reviews; do not declare compliance yourself."
+                  "feedback_incorrect": "Section 4.2 calls for a custom design at constrained sites. The design team still has a review path."
                 },
                 {
                   "id": "c",
-                  "text": "Open: §4.2 calls for custom design at constrained sites; the proposal needs documented evidence and accountable review.",
-                  "correct": true,
-                  "feedback_incorrect": "Section 4.2 explicitly recognizes constrained-site custom designs, but an Appendix example is not proof. Record the variation and unresolved engineering reviews; do not declare compliance yourself."
+                  "text": "Open. Request a coordinated custom design and specialist review.",
+                  "correct": true
                 },
                 {
                   "id": "d",
-                  "text": "Approved once the dimension is relabeled floor-to-ceiling.",
+                  "text": "Accepted if the team measures to the ceiling finish instead.",
                   "correct": false,
-                  "feedback_incorrect": "Section 4.2 explicitly recognizes constrained-site custom designs, but an Appendix example is not proof. Record the variation and unresolved engineering reviews; do not declare compliance yourself."
+                  "feedback_incorrect": "The measurement runs to the beam underside and includes the plenum. Changing the endpoint would conceal the shortfall."
                 }
               ],
-              "feedback_correct": "Correct. Section 4.2 explicitly recognizes constrained-site custom designs, but an Appendix example is not proof. Record the variation and unresolved engineering reviews; do not declare compliance yourself.",
-              "feedback_incorrect": "Section 4.2 explicitly recognizes constrained-site custom designs, but an Appendix example is not proof. Record the variation and unresolved engineering reviews; do not declare compliance yourself."
+              "feedback_correct": "Correct. The site falls six inches below the two-busway minimum. Keep the custom proposal open until the team documents the evidence and decision.",
+              "feedback_incorrect": "The site falls six inches below the two-busway minimum. Keep the custom proposal open until the team documents the evidence and decision."
             },
             {
-              "id": "m4_future_guidance_q2",
-              "prompt": "A client wants to prepare for 800 V DC and automated isolation of local leaks. Which review statements are supported by Revision 1.0? Select all that apply.",
+              "id": "rowb_m4_q2",
+              "prompt": "The team is planning for a future equipment change. Which statements are supported by 1.0? Select all that apply.",
               "multiple": true,
               "choices": [
                 {
                   "id": "a",
-                  "text": "Use the applicable Sections 4–6 provisions for current acceptance.",
-                  "correct": true,
-                  "feedback_incorrect": "Section 7 gives informative future directions. Evaluate today's design against the applicable core provisions and keep future choices visible in the review record."
+                  "text": "Check current requirements in Sections 4–6.",
+                  "correct": true
                 },
                 {
                   "id": "b",
-                  "text": "Record the future options and who will verify their space, controls and interfaces.",
-                  "correct": true,
-                  "feedback_incorrect": "Section 7 gives informative future directions. Evaluate today's design against the applicable core provisions and keep future choices visible in the review record."
+                  "text": "Consider 800 V DC and local leak isolation in future planning.",
+                  "correct": true
                 },
                 {
                   "id": "c",
-                  "text": "Reject designs that omit 800 V DC because Section 7 requires it for 1.0 compliance.",
-                  "correct": false,
-                  "feedback_incorrect": "Section 7 gives informative future directions. Evaluate today's design against the applicable core provisions and keep future choices visible in the review record."
+                  "text": "Require 100–500 A taps for acceptance because §7.1 uses the word “must”.",
+                  "correct": false
                 },
                 {
                   "id": "d",
-                  "text": "Treat future density figures and operating agreements as questions to resolve.",
-                  "correct": true,
-                  "feedback_incorrect": "Section 7 gives informative future directions. Evaluate today's design against the applicable core provisions and keep future choices visible in the review record."
+                  "text": "Require the supplier to follow an Appendix layout for acceptance.",
+                  "correct": false
                 }
               ],
-              "feedback_correct": "Correct. Section 7 gives informative future directions. Evaluate today's design against the applicable core provisions and keep future choices visible in the review record.",
-              "feedback_incorrect": "Section 7 gives informative future directions. Evaluate today's design against the applicable core provisions and keep future choices visible in the review record."
+              "feedback_correct": "Correct. Section 7 makes its future directions informative, even where §7.1 uses “must”. Use the core provisions for acceptance and the Appendix for examples.",
+              "feedback_incorrect": "Section 7 makes its future directions informative, even where §7.1 uses “must”. Use the core provisions for acceptance and the Appendix for examples."
             }
           ],
           "source_refs": [
@@ -2953,7 +3453,7 @@
               "section": "7"
             }
           ],
-          "transcript": "First, decide how to record a proposed custom design when the floor-to-beam height is less than eighteen feet. Use the governing text and ask what evidence is missing.\n\nThen consider a proposal to plan for eight hundred volts D C and local leak isolation. Select the statements a reviewer can support today. Submit both answers to continue. You can retry after reading the feedback."
+          "transcript": "The site team has submitted an overhead proposal. Choose how to record the decision given the evidence available. Then consider which planning statements the specification supports today. Submit each question once to continue. You can review the explanation and try again."
         },
         {
           "id": 9,
@@ -2967,7 +3467,7 @@
           },
           "course_title": "Open Data Center for AI",
           "thank_you_message": "Thank you for completing Module 4: Apply the Specification Without Freezing Innovation.",
-          "cert_message": "You have practiced tracing deployment constraints, reading capacity screens, and separating requirements from examples. Use the review worksheet with qualified project reviewers; this course does not approve a facility design.",
+          "cert_message": "Take the worksheet to your next design review. Record what you know, who can verify it and what still needs a decision.",
           "reference_links": [
             {
               "label": "Published specification · Revision 1.0",
@@ -2998,14 +3498,14 @@
               "page": 11
             }
           ],
-          "transcript": "You have completed Open Data Center for AI. You have practiced spotting deployment blockers, keeping capacity values at the correct level, and separating requirements from examples.\n\nTake the compatibility worksheet into your next project discussion. Use the published specification for the technical baseline and the whitepaper and panel for wider context. Record open questions and involve the qualified reviewers who can resolve them. The course helps you frame that review; it does not approve a facility design.\n\nThank you for learning with us. Bring these questions to your next design review, and keep sharing what you learn with the community.",
+          "transcript": "Thank you for working through the Row B review. Take the worksheet to your next meeting. Start with a number someone is relying on. Ask what it measures, where it applies, and who has the evidence. Write down the decision, even if the answer is still open.\n\nThe worksheet includes examples for cooling and overhead clearance. You can print a copy with your own notes. Use the published specification with the qualified people responsible for the design. I hope these questions help your team catch a problem while there's still time to change the plan.",
           "survey_url": "https://opencomputeproject.github.io/ocp-academy-courses/feedback/"
         }
       ]
     }
   ],
   "revision": {
-    "date": "2026-12-07",
+    "date": "2026-12-14",
     "spec_revision": "1.0",
     "effective_date": "2026-11-12",
     "video_timing": "Silent teaching video follows the narration clock, plays one pass and holds the final frame.",
@@ -3019,6 +3519,10 @@
     {
       "label": "Published specification · Revision 1.0",
       "url": "https://www.opencompute.org/wp-content/uploads/2026/12/Open-Data-Center-Specification-V1.0.0-FINAL.pdf"
+    },
+    {
+      "label": "Row B practice",
+      "url": "resources/row_b.html"
     },
     {
       "label": "Compatibility review worksheet",
@@ -3065,7 +3569,7 @@
   "lms_catalog": {
     "title": "Open Data Center for AI: Applying the Specification",
     "short_description": "Review the route, structure, power and cooling a facility needs for the next generation of AI racks.",
-    "overview": "A rack can fit its bay and still get stuck at the loading dock. Learn to check the route, floor, power and cooling as one facility review. Apply the current Open Data Center Specification, compare physical layouts and record what needs to be verified before the design is accepted.",
+    "overview": "A customer wants seven AI racks and a megawatt of power. Can you promise both? Follow a fictional neocloud operator from the loading dock to Row B. Use the Open Data Center Specification to check the lift, row layout, power and cooling. Decide what the facility can support and what evidence to request from suppliers.",
     "duration_minutes": 45,
     "duration_basis": "estimated_learner_time",
     "duration_note": "Estimated learner time includes narration, knowledge checks, reference review, and learner interaction. Completion estimates remain provisional until a learner pilot.",
@@ -3073,22 +3577,22 @@
       {
         "id": 1,
         "duration_minutes": 11,
-        "summary": "See why next-generation AI systems make the facility part of the computer. Trace the specification's evolution from the earlier Google-authored 0.5 baseline to wider collaboration, understand fungible infrastructure, and connect the initiative’s five workstreams. Practice deciding which facility boundaries can be established before the accelerator supplier is selected—and which candidate-specific evidence still matters."
+        "summary": "Meet the Row B customer. Trace the origins of the specification, see how five workstreams connect and decide which facility limits can be set before a supplier is selected."
       },
       {
         "id": 2,
         "duration_minutes": 10,
-        "summary": "Follow a rack from dock to row. Check the moving load with the transporter and the installed rack-plus-sidecar case separately. Confirm aisle, rack and overhead dimensions against the correct measurement points."
+        "summary": "Test two equipment moves against a lift rating. Check dimensions from the correct reference points and explore how shortening a row affects the available power."
       },
       {
         "id": 3,
         "duration_minutes": 12,
-        "summary": "Interpret cluster, hall, row and rack targets. Trace a full-row manifold into individual rack coolant loops, then use the specified assumptions to screen a cooling path at two flow ratios."
+        "summary": "Distinguish a local peak from a blended average. Trace a supply loss through four power blocks. Follow water through two cold plates and see why two racks can need different flow rates to remove the same heat."
       },
       {
         "id": 4,
         "duration_minutes": 12,
-        "summary": "Compare Appendix designs, work through a constrained-site proposal, and separate current acceptance criteria from future directions for power, cooling and fault isolation. Take a reusable record into your next review."
+        "summary": "Compare two suppliers and two cooling layouts. Weigh a constrained overhead proposal, separate requirements from future plans and record the evidence needed for a decision."
       }
     ]
   }
