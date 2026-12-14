@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Row B practice | Open Data Center for AI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f7;color:#303641;font:17px/1.45 "Franklin Gothic Book",Arial,sans-serif;--ink:#19194d;--accent:#343895;--green:#8dc63f;--line:#d9dedf;--quiet:#5f6062;--good:#497316;--attention:#985212;--light:#eef1f5}
+header{background:var(--ink);border-bottom:6px solid var(--green);color:#fff}
+.wrap,main{max-width:1024px;margin:auto;padding:24px 36px}.wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:16px}.brand b{display:block;color:#b9e677;text-transform:uppercase;font:600 13px Arial,sans-serif;letter-spacing:.14em}.brand strong{font-size:26px;font-weight:500}header a{color:white}
+main{background:white;margin:24px auto;box-shadow:0 4px 20px #19194d08}
+nav,.choices,.pairs,.figrow,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav{gap:4px;padding:0 0 19px;border-bottom:1px solid var(--line)}
+a{color:var(--accent);text-underline-offset:4px}nav a,button{padding:10px 15px;color:var(--accent);border:0;background:var(--light);border-radius:8px;font:inherit;font-weight:600;min-height:44px;text-decoration:none;cursor:pointer}
+nav a{background:transparent;font-size:16px;display:inline-flex;align-items:center}
+nav a[aria-current],button[aria-pressed=true]{background:var(--accent);color:white}
+nav a:hover,button:hover{box-shadow:inset 0 0 0 2px #8dc63f}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+section{padding:23px 0}h1,h2,h3{font-family:"Franklin Gothic Medium",Arial,sans-serif;color:var(--ink);line-height:1.13;font-weight:600;margin:0}h1{font-size:clamp(26px,4vw,38px)}h2{font-size:23px}p{margin:12px 0}p.intro{color:var(--quiet);font-size:19px;max-width:850px}
+.pairs{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:30px;margin:22px 0}
+.pairs>div+div{border-left:1px solid var(--line);padding-left:30px}label,legend{color:var(--ink);font-weight:600}fieldset{margin:0;border:0;padding:0;min-width:0}legend{padding:0 0 10px}
+output,.stat,select{font-variant-numeric:tabular-nums}.stat{font-size:clamp(25px,4vw,37px);font-weight:600;line-height:1.2;color:var(--accent);margin:4px 0}
+input[type=range]{width:100%;display:block;min-height:36px;accent-color:var(--accent);cursor:pointer}
+select{display:block;max-width:100%;padding:9px 30px 9px 9px;background:white;color:var(--ink);border:1px solid #9297aa;border-radius:7px;font:inherit;min-height:44px}
+.call{background:#f3f7ec;padding:14px 20px;border-left:5px solid var(--green);color:var(--ink);margin:20px 0}
+.measure{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:10px 0}
+.cutaway{width:100%;max-width:210px;height:auto;display:block;margin:0 auto 10px}
+.center{text-align:center}.small,small,footer{font-size:15px;color:var(--quiet)}.good,.warn{display:block;font-weight:600;color:var(--good);margin-top:6px;font-size:19px}.warn{color:var(--attention)}
+.track{height:22px;background:#e7eae9;position:relative;border-radius:5px;margin:13px 0 8px}
+.track span,.track i{display:block;position:absolute;left:0;top:0;bottom:0;background:var(--green);border-radius:4px}.track i{background:#f6b71c}.track b{position:absolute;height:36px;top:-7px;border-left:3px solid var(--ink)}
+.positions{display:flex;align-items:end;justify-content:space-around;gap:1%;margin:20px auto 12px;max-width:730px}
+.slot{width:12%;background:#3c4445;padding:7px 5px;border-radius:3px;display:flex;align-items:center;flex-direction:column;gap:5px;box-shadow:inset -4px 0 #30363b;border-top:5px solid #879291}
+.slot i{display:block;width:90%;background:linear-gradient(#676e71 10%,#222b2d 12% 80%,#808884 82%);height:clamp(10px,2.8vw,22px);position:relative}
+.slot i:after{position:absolute;content:"";background:#afe468;border-radius:50%;width:5px;height:5px;right:7%;top:25%}
+.slot.cool{background:#dbe4d3;box-shadow:none;border-top-color:var(--green);justify-content:space-around;align-self:stretch}
+.slot.cool i{border-radius:100%;width:84%;height:auto;aspect-ratio:1;background:repeating-conic-gradient(#4d5959 0deg 25deg,#879591 26deg 60deg);border:2px solid #485454}
+.slot.cool i:after{height:18%;width:18%;left:41%;top:41%;background:var(--green)}
+.slot label{font-size:15px;color:white}.slot.cool label{color:var(--ink)}
+#statements>div{display:grid;gap:12px;grid-template-columns:minmax(0,1fr) minmax(180px,260px);border-bottom:1px solid var(--line);padding:14px 0;align-items:center}
+#statements .answer{grid-column:1/-1;font-size:16px}
+summary{color:var(--accent);cursor:pointer;font-weight:600;padding:10px 0}footer{justify-content:space-between;border-top:1px solid var(--line);padding:16px 0 5px}
+[hidden]{display:none!important}
+@media(max-width:690px){.wrap,main{padding:16px}main{margin:0 auto}.pairs,#statements>div{grid-template-columns:minmax(0,1fr);gap:18px}.pairs>div+div{border-left:0;padding:12px 0 0;border-top:1px solid var(--line)}.cutaway{max-width:155px}.brand strong{font-size:22px}.wrap{gap:10px}.choices{gap:6px}nav a,button{padding:9px 11px}nav{padding-bottom:10px}section{padding:16px 0}.slot{padding:5px 2px}.slot label{font-size:12px}.measure{gap:3px}p.intro{font-size:17px}header a{font-size:15px}.call{padding:12px}.stat{font-size:26px}}
+</style></head>
+<body><header><div class="wrap"><div class="brand"><img width="58" height="58" src="../open_dc_course_mark.svg" alt=""><div><b>Open Data Center for AI</b><strong>Row B practice</strong></div></div><a href="compatibility_review.html" target="_blank" rel="noopener">Open review worksheet</a></div></header>
+<main><nav aria-label="Practice topics"><a href="#brief">Case</a><a href="#lift">Lift</a><a href="#row">Row length</a><a href="#peak">Peak load</a><a href="#flow">Coolant flow</a><a href="#space">Rack space</a><a href="#scope">Read the spec</a></nav>
+<section id="case-brief" hidden><h1>What can you promise the tenant?</h1>
+<p class="intro">A fictional neocloud operator has a 32 ft row, an 800 kW planning allowance and seven equipment positions. The tenant wants seven IT racks and 1 MW. The supplier is still deciding how to deliver power and cooling.</p>
+<div class="pairs"><div><h2>What the site offers</h2><p>A 9,000 lb lift and a measured height of 17 ft 6 in from floor to beam. The preliminary plan uses two busways.</p><p>The liquid proposal uses one 2 in flow path for a 300 kW liquid load. The initial check assumes a speed of 3 m/s.</p></div>
+<div><h2>What the suppliers propose</h2><p>System A fits a single position and requires 1 L/min per kW. System B adds an adjacent power cabinet and requires 1.5 L/min per kW.</p><p>Cooling can sit behind the racks or occupy positions in the row. Each layout needs a service and airflow review.</p></div></div>
+<div class="call"><strong>Make a prediction.</strong> Which commitment would you hold back first? Try a check above, then record the evidence you would ask for.</div>
+<details><summary>Compare with the reviewer’s decision</summary><p>Reserve the facility limits. Keep equipment acceptance open. The customer’s request exceeds the row allowance by 200 kW. In-row cooling would leave five IT positions. The second supplier also needs more space and a revised liquid path. A custom overhead arrangement still needs review.</p></details></section>
+<section id="case-lift" hidden><h1>Which trip clears the weight check?</h1><p class="intro">The supplier proposes two moves on a 9,000 lb lift. The rack weighs 8,000 lb and its sidecar weighs 7,000 lb. Each travels with the transporter.</p>
+<div class="measure"><label for="cart">Transporter weight</label><output class="stat" id="cartVal"></output></div><input type="range" id="cart" min="400" max="2400" value="1200" step="100">
+<div class="pairs"><div><h2>Rack trip</h2><div id="rackTrip" aria-live="polite"></div></div><div><h2>Sidecar trip</h2><div id="sideTrip" aria-live="polite"></div></div></div>
+<div class="call">Try an 800 lb transporter. Which trip changes? Both units together still weigh <strong>15,000 lb installed</strong>. Verify the actual handling plan, platform limits, wheel loads, route and any additional loads before moving equipment.</div>
+<a href="requirements_ledger.html">Review the load footprints in §4.1</a></section>
+<section id="case-row" hidden><h1>Can a shorter row serve the same tenant?</h1>
+<p class="intro">The tenant needs 1,000 kW. For this example only, allow 25 kW for each usable foot. Vary the length while keeping demand fixed.</p>
+<div class="measure"><label for="length">Usable row length</label><output class="stat" id="lenVal"></output></div><input type="range" id="length" min="24" max="48" step="1" value="32">
+<div class="pairs"><div><h2>Demand vs. allowance</h2><div id="allowance"></div></div><div><h2>Average needed for 1 MW</h2><div class="stat" id="density"></div><div id="densityDiff"></div></div></div>
+<fieldset><legend>How would you respond?</legend><div class="choices"><button data-plan="density">Recheck density</button><button data-plan="split">Use another row</button><button data-plan="demand">Reduce demand</button></div></fieldset>
+<div class="call" id="rowAdvice" aria-live="polite"></div><p class="small">The specification uses 25 kW/ft as a blended data-center baseline. A dedicated row needs a separate design check.</p></section>
+<section id="case-peak" hidden><h1>Where does the 800 kW go?</h1><p class="intro">Row B has 32 usable feet. Change the local demand in a two-foot section while keeping the illustrative row budget fixed.</p>
+<div class="measure"><label for="hot">Density of the two-foot section</label><output id="hotVal" class="stat"></output></div>
+<input type="range" id="hot" min="25" max="350" step="25" value="350">
+<div class="measure"><strong>2 ft of 32 ft</strong><span>Usable length</span></div><div class="track"><span style="width:6.25%"></span></div>
+<div class="measure"><strong id="share"></strong><span>Power budget used</span></div><div class="track"><span id="shareBar"></span></div>
+<div class="call" id="left" aria-live="polite"></div>
+<p>Try 125 kW/ft, the 2027 expectation in Table 2. Then try the broader 350 kW/ft peak target. Check the equipment mix and local connections before adopting a layout.</p></section>
+<section id="case-flow" hidden><h1>Can the cooling path supply the rack?</h1>
+<p class="intro">Keep the heat load fixed and change the required flow. If the water can warm less, each liter carries away less heat. More liters must pass through each minute. The path limit assumes 3 m/s.</p>
+<div class="pairs"><div><div class="measure"><label for="kw">Liquid load</label><output id="kwVal" class="stat"></output></div><input type="range" id="kw" min="100" max="400" step="10" value="300"></div>
+<fieldset><legend>Required flow per kilowatt</legend><div class="choices"><button data-ratio="1">1 L/min/kW</button><button data-ratio="1.5">1.5 L/min/kW</button></div></fieldset></div>
+<div class="call measure" aria-live="polite"><strong>Flow needed</strong><output class="stat" id="need"></output></div>
+<div class="measure"><b>Water temperature rise at the required flow</b><output class="stat" id="rise" aria-live="polite"></output></div>
+<details><summary>Why would one rack need cooler water?</summary><p>With two cold plates in series, the second chip receives water warmed by the first. A supplier may specify a higher flow so that water reaches the second chip cooler. Both racks can still transfer exactly the same amount of heat to the water.</p><p>For water, approximate the temperature rise in °C as 60 × heat load in kW ÷ (4.184 × flow in L/min). The heat capacity is about 4.184 kJ/kg·°C and each liter weighs about 1 kg. At 300 kW the rise is about 14.3°C at 300 L/min and 9.6°C at 450 L/min. These are illustrative design points. Table 3 gives flow ratios. Check the equipment supplier’s actual thermal limits.</p></details>
+<div class="pairs center">
+<div><svg class="cutaway" viewBox="0 0 240 146" role="img" aria-label="One two-inch circular bore"><circle cx="120" cy="73" r="69" fill="#dce1df" stroke="#5f6062" stroke-width="2"/><circle cx="120" cy="73" r="58" fill="#e7f2ff" stroke="#2474C4" stroke-width="3"/><path d="M62 73H178 M63 65v16 M177 65v16" stroke="#2474C4" stroke-width="2"/></svg><h2>One 2-inch path</h2><div id="wide" aria-live="polite"></div></div>
+<div><svg class="cutaway" viewBox="0 0 240 146" role="img" aria-label="Two one-inch bores at the same scale"><g stroke-width="2"><circle cx="73" cy="73" r="37" fill="#dce1df" stroke="#5f6062"/><circle cx="167" cy="73" r="37" fill="#dce1df" stroke="#5f6062"/><circle cx="73" cy="73" r="29" fill="#e7f2ff" stroke="#2474C4"/><circle cx="167" cy="73" r="29" fill="#e7f2ff" stroke="#2474C4"/><path d="M44 73h58 M138 73h58 M45 67v12 M101 67v12 M139 67v12 M195 67v12" stroke="#2474C4"/></g></svg><h2>Two 1-inch paths</h2><div id="pair" aria-live="polite"></div></div>
+</div><p id="conversion"></p>
+<details><summary>Why do two smaller paths carry less?</summary><p>Halving the diameter leaves a quarter of the open area. Two smaller bores together have half the area of the larger bore. At equal velocity they carry half as much liquid.</p></details>
+<p class="small">Approximate flows assume ideal circular bores and equal branch conditions. Check actual bore, fluid, temperature, pressure losses and equipment limits. A nominal quick disconnect size alone cannot establish capacity. <a href="requirements_ledger.html#table3">See Table 3 and its assumptions</a>.</p></section>
+<section id="case-space" hidden><h1>How many positions can the tenant use?</h1><p class="intro">The example has seven positions. A rear fanwall uses space behind the rack line. In-row cooling occupies two of the seven positions.</p>
+<div class="choices"><button data-cool="0">Rear fanwall</button><button data-cool="2">Two in-row coolers</button></div>
+<div id="slots" class="positions" aria-hidden="true"></div><div class="call" id="count" aria-live="polite"></div>
+<p>If you relocate two racks, verify power, cooling and access at their new locations. Verify rear clearance and airflow for the fanwall option. Count any power cabinets separately. Rack count alone cannot tell you how much computing performance changes.</p>
+<a href="source_figures.html#figure5">Compare Appendix Figures 5 and 6</a></section>
+<section id="case-scope" hidden><h1>Which statements govern today’s review?</h1>
+<p class="intro">Read each statement in context. Choose its role in Revision 1.0 and check the explanation. This practice is ungraded.</p>
+<div id="statements"></div><div class="call" id="scopeResult" aria-live="polite">Start with the evidence you would use to accept a design today.</div>
+<div class="choices"><button id="again">Try again</button><a href="requirements_ledger.html">Open the requirements ledger</a></div></section>
+<footer><span>Fictional case · Optional practice · No answers saved</span><a id="spec" href="%%SPEC_URL%%" target="_blank" rel="noopener">Open the specification</a></footer></main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const show = (id, value) => { $(id).textContent = value; };
+const fmt = n => n.toLocaleString('en-US',{maximumFractionDigits:2});
+const value = id => Number($(id).value);
+const links = Array.from(document.querySelectorAll('nav a'));
+const pages = {brief:5, lift:8, row:9, peak:9, flow:10, space:14, scope:11};
+const pdf = $('spec').href;
+function openTopic() {
+  const topic = links.find(a=>a.hash===location.hash) || links[0];
+  for (const a of links) {
+    $('case-'+a.hash.slice(1)).hidden = a!==topic;
+    if(a===topic) a.setAttribute('aria-current','page');
+    else a.removeAttribute('aria-current');
+  }
+  $('spec').href=pdf+'#page='+pages[topic.hash.slice(1)];
+  document.title = topic.textContent+' · Row B practice';
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange', openTopic);
+function meter(id, used, limit, total, unit) {
+  const scale = x => (100*x/total).toFixed(3)+'%';
+  const delta = limit - used;
+  $(id).innerHTML='<div class="stat">'+fmt(used)+' '+unit+'</div>'+
+    '<div class="track" aria-hidden="true"><span style="width:'+scale(Math.min(used,limit))+'"></span>'+
+    (delta<0?'<i style="left:'+scale(limit)+';width:'+scale(-delta)+'"></i>':'')+
+    '<b style="left:'+scale(limit)+'"></b></div>Limit '+fmt(limit)+' '+unit+
+    '<strong class="'+(delta<0?'warn':'good')+'">'+(delta===0?'At limit, no margin':fmt(Math.abs(delta))+' '+unit+(delta<0?' over limit':' to spare'))+'</strong>';
+}
+function lift() {
+  const w = value('cart');
+  show('cartVal',fmt(w)+' lb');
+  meter('rackTrip',8000+w,9000,10600,'lb');
+  meter('sideTrip',7000+w,9000,10600,'lb');
+}
+function choice(key, first, draw) {
+  const buttons = Array.from(document.querySelectorAll('[data-'+key+']'));
+  function update(selected){
+    for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset[key]===selected));
+    draw(selected);
+  }
+  buttons.forEach(button=>button.addEventListener('click',()=>update(button.dataset[key])));
+  update(first);
+}
+let plan;
+function row() {
+  const feet=value('length'), budget=feet*25, per=1000/feet, missing=1000-budget;
+  show('lenVal', feet+' ft');
+  meter('allowance',1000,budget,1250,'kW');
+  show('density',fmt(per)+' kW/ft');
+  show('densityDiff',feet===40?'Equal to the assumed average.':fmt(Math.abs((per/25-1)*100))+'% '+(per>25?'above':'below')+' the assumed 25 kW/ft.');
+  const alternatives = {
+    density:'Check whether power and cooling can support an average of '+fmt(per)+' kW/ft. Verify local peaks separately.',
+    split:'Move at least '+fmt(missing)+' kW to another row. Verify the new row and any shared capacity.',
+    demand:'Keep this row at or below '+fmt(budget)+' kW. Agree on a '+fmt(missing)+' kW reduction with the tenant.'
+  };
+  show('rowAdvice',missing>0?'Short by '+fmt(missing)+' kW. '+alternatives[plan]:'The 1 MW request fits the arithmetic. Check local peaks and connection limits before committing.');
+}
+function peak() {
+  const local=value('hot'), used=local*2, share=used/8;
+  show('hotVal',local+' kW/ft');
+  show('share',fmt(used)+' kW  ·  '+fmt(share)+'%');
+  $('shareBar').style.width=share+'%';
+  show('left',fmt(800-used)+' kW remains across 30 ft. That leaves '+fmt((800-used)/30)+' kW/ft on average for the rest of the row.');
+}
+let ratio;
+function flow() {
+  const heat=value('kw'), needed=heat*ratio;
+  show('kwVal',heat+' kW');
+  show('rise','≈ '+(60*heat/(4.184*needed)).toFixed(1)+'°C');
+  show('need',heat+' × '+ratio+' = '+fmt(needed)+' L/min');
+  meter('wide',needed,365,625,'L/min');
+  meter('pair',needed,182,625,'L/min');
+  show('conversion','Table 3 gives '+(ratio===1?'365':'243')+' kW for one 2-inch path. Divide its approximate flow limit of 365 L/min by '+ratio+' L/min/kW. A rack that requires more flow for each kilowatt reaches the same limit sooner.');
+}
+function positions(number) {
+  const side=Number(number);
+  $('slots').innerHTML=Array.from({length:7},(_,i)=>{
+    const cool=side>0 && (i===1||i===4);
+    return '<div class="slot'+(cool?' cool':'')+'">'+'<i></i>'.repeat(cool?2:6)+'<label>'+(cool?'Air':'IT')+'</label></div>';
+  }).join('');
+  show('count',side?'5 IT positions remain. Two of seven positions (about 29%) now serve cooling. Find space for two displaced racks.':'7 IT positions remain. Check the space and maintenance access behind the row.');
+}
+const roles=['Current requirement','Preferred target','Design recommendation','Future direction','Appendix example'];
+const items=[
+ ['Table 2 gives 24 MW as the preferred cluster size.',1,'The minimum is 12 MW. The preferred figure is 24 MW.'],
+ ['Each data hall needs at least four power blocks.',0,'Section 5.2 sets a minimum count. It leaves the capacity and independence of the paths to the design review.'],
+ ['Section 7.1 describes modular taps spanning 100–500 A.',3,'Read the opening of Section 7. The word “must” appears in an informative discussion of future interfaces.'],
+ ['The reference layout in the Appendix uses a rear fanwall.',4,'The illustration shows one cooling arrangement. Check the design against the core provisions.'],
+ ['How does the prose in §4.2 describe the 12 ft transport clearance?',2,'The prose calls it a recommendation. Table 1 also lists it among minimum dimensions. Flag that distinction for the site review.']
+];
+function classify() {
+  $('statements').replaceChildren();
+  show('scopeResult','Choose a role for each statement. You can change your answer at any time.');
+  const results = [];
+  items.forEach(([question,answer,why],i)=>{
+    const line=document.createElement('div');
+    line.innerHTML='<label for="role'+i+'">'+(i+1)+'. '+question+'</label><select id="role'+i+'" aria-describedby="why'+i+'"><option value="">Choose a role</option>'+roles.map((role,j)=>'<option value="'+j+'">'+role+'</option>').join('')+'</select><div hidden id="why'+i+'" class="answer" aria-live="polite"></div>';
+    $('statements').append(line);
+    const select=$('role'+i), explanation=$('why'+i);
+    select.addEventListener('change',()=>{
+      results[i]=select.value===String(answer);
+      explanation.hidden=select.value==='';
+      explanation.className='answer '+(results[i]?'good':'warn');
+      explanation.textContent=(results[i]?'Yes. ':'Look again. ')+why;
+      const found=results.filter(Boolean).length;
+      show('scopeResult',found===5?'All five classified. Record today’s decision separately from future plans.':found+' of 5 matched. Use the source context to revisit the others.');
+    });
+  });
+}
+$('again').addEventListener('click',()=>{classify();$('role0').focus();});
+choice('ratio','1',v=>{ratio=Number(v);flow();});
+choice('plan','density',v=>{plan=v;row();});
+choice('cool','0',positions);
+for (const [id,draw] of Object.entries({cart:lift,length:row,hot:peak,kw:flow})){
+  $(id).addEventListener('input',draw);
+  draw();
+}
+classify();openTopic();
+</script></body></html>
