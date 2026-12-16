@@ -2,7 +2,7 @@
 
 Plan the work, guide contributors and run effective public meetings.
 
-Follow a checklist from proposal through community review. Practice leadership decisions, plan a handover and manage public meetings in Groups.io.
+Follow a draft technical specification from community feedback to formal review. Practice leadership decisions, plan a handover and manage public meetings in Groups.io.
 
 Overall duration: 25 minutes
 
