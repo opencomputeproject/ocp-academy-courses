@@ -284,12 +284,12 @@
           "slug": "performance_envelope",
           "section_label": "Specification Targets",
           "title": "The v0.7.0 Performance Envelope",
-          "subtitle": "Three grades scale channel speed and stack height while preserving the sixteen-channel model.",
-          "columns": ["Grade", "UCIe speed", "Maximum user bandwidth", "Maximum stack height"],
+          "subtitle": "Eight channels at 48 GB/s each give Grade 1 its maximum of 384 GB/s.",
+          "columns": ["Grade", "UCIe speed", "Max. UCIe modules", "Maximum user bandwidth", "Maximum stack height"],
           "rows": [
-            ["1", "8 GT/s", "0.384 TB/s", "8-high"],
-            ["2", "16 GT/s", "1.536 TB/s", "16-high"],
-            ["3", "32 GT/s", "3.072 TB/s", "16-high"]
+            ["1", "8 GT/s", "8", "0.384 TB/s", "8-high"],
+            ["2", "16 GT/s", "16", "1.536 TB/s", "16-high"],
+            ["3", "32 GT/s", "16", "3.072 TB/s", "16-high"]
           ],
           "audio": {
             "script_file": "audio/module1/slide_06_performance_envelope.txt",
@@ -298,7 +298,10 @@
           },
           "source_refs": [
             {"source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf", "page": 15},
-            {"source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf", "page": 16}
+            {"source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf", "page": 16},
+            {"source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf", "page": 29},
+            {"source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf", "page": 32},
+            {"source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf", "page": 35}
           ]
         },
         {
@@ -311,7 +314,7 @@
             "HBF augments HBM and SSDs with a new NAND-based tier near the xPU.",
             "The OCP specification defines open integration boundaries rather than one complete vendor product.",
             "A 512 GiB density calculation and three bandwidth grades frame version 0.7.0.",
-            "Sixteen-channel parallelism is the foundation for aggregate performance."
+            "The channel limit rises from eight in Grade 1 to sixteen in Grades 2 and 3."
           ],
           "audio": {
             "script_file": "audio/module1/slide_07_module1_summary.txt",
@@ -347,13 +350,13 @@
               "multiple": true,
               "prompt": "Which characteristics belong to the OCP HBF architecture? Select all that apply.",
               "choices": [
-                {"id": "a", "text": "Sixteen independent host channels", "correct": true},
+                {"id": "a", "text": "Up to sixteen independent host channels, depending on the speed grade", "correct": true},
                 {"id": "b", "text": "Read-optimized NAND-based capacity", "correct": true},
                 {"id": "c", "text": "Non-coherent operation near the xPU", "correct": true},
                 {"id": "d", "text": "Unlimited write endurance", "correct": false},
                 {"id": "e", "text": "Permanent-storage replacement for SSDs", "correct": false}
               ],
-              "feedback_correct": "Correct. HBF combines a near-xPU, non-coherent NAND tier with sixteen parallel host channels.",
+              "feedback_correct": "Correct. This read-optimized NAND tier is non-coherent and sits near the xPU. Grade 1 supports up to eight host channels. Grades 2 and 3 support up to sixteen.",
               "feedback_incorrect": "HBF is read-optimized and endurance-limited. The specification still recommends persistent storage such as SSDs for permanent data."
             }
           ],
@@ -395,7 +398,7 @@
           "type": "title",
           "slug": "module_title",
           "title": "How HBF Connects Capacity to the xPU",
-          "subtitle": "Stack organization, UCIe channels, AXI, and data striping",
+          "subtitle": "Stack organization, UCIe, AXI, and data striping in a 16-channel configuration",
           "module_number": 2,
           "version_chip": "OCP HBF v0.7.0 · August 2026",
           "audio": {
@@ -644,7 +647,7 @@
           "type": "title",
           "slug": "module_title",
           "title": "Programming HBF for AI Serving",
-          "subtitle": "Memory mapping, lifecycle management, and workload-aware placement",
+          "subtitle": "Memory mapping, lifecycle management, and data placement on a 16-channel stack",
           "module_number": 3,
           "version_chip": "OCP HBF v0.7.0 · August 2026",
           "audio": {
