@@ -10,5 +10,5 @@ See how open designs travel from the Summit stage to an equipment purchase. Foll
 
 **Overall duration: 22 minutes**
 
-**Module 1: From the Summit to your first project call — 21.5 minutes.**\
+**Module 1: From the Summit to your first project call — 22 minutes.**\
 Explore the forecast, inspect rack and network designs, and choose an OCP project, Academy topic or newsletter to follow.

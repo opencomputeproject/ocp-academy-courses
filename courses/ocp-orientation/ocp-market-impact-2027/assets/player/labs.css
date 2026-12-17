@@ -1,0 +1,65 @@
+/* Each activity takes the place of its video until the learner returns. */
+.market-layout .lab-canvas {
+  width:100%; aspect-ratio:16/9; position:relative; isolation:isolate;
+  overflow:hidden; border-radius:12px; background:#f5f8f7;
+}
+.lab-canvas > svg { display:block; width:100%; height:100%; font-family:inherit; }
+.market-layout .lab-frame {
+  background:#fff; padding:16px; width:100%; box-sizing:border-box;
+  box-shadow:var(--card-shadow); border-radius:16px;
+}
+.lab-canvas text { fill:#183044; font-size:27px; font-weight:650; }
+.lab-canvas .lab-muted { font-size:23px; font-weight:600; fill:#45606b; }
+.lab-canvas .lab-light { fill:white; }
+.lab-canvas .lab-hero { font-size:33px; font-weight:750; }
+.market-layout .lab-back {
+  display:inline-flex; align-items:center; gap:.5rem; min-height:42px;
+  margin:8px auto 0 0; background:none; border:0; padding:0 4px;
+  font:inherit; font-weight:650; color:var(--text-primary); cursor:pointer;
+}
+.lab-back svg { width:20px; height:20px; }
+.lab-back:hover { text-decoration:underline; text-underline-offset:4px; }
+.market-layout .lab-instructions { margin:0 0 12px; font-size:.94rem; line-height:1.45; color:var(--text-secondary); }
+.market-layout .lab-feedback { font-size:.97rem; line-height:1.48; margin-top:14px; }
+.lab-feedback p { margin:0 0 8px; }
+.lab-feedback:empty { margin:0; }
+.lab-feedback strong { display:block; margin:0 0 4px; }
+.market-layout .lab-listing { display:inline-flex; align-items:center; gap:7px; min-height:42px; }
+.lab-listing svg { width:1.1em; height:1.1em; flex-shrink:0; }
+.lab-canvas .lab-part {
+  position:absolute; padding:0; border:none; cursor:pointer;
+  background:none; border-radius:8px; color:transparent; appearance:none;
+}
+.lab-canvas .lab-part:focus-visible,.lab-canvas .lab-part:hover {
+  outline:3px solid #343895; outline-offset:2px; background:rgba(52,56,149,.05);
+}
+.lab-frame .lab-selectable { cursor:pointer; }
+.lab-frame .lab-selectable:hover { filter:brightness(1.13); }
+.market-activity .lab-controls button:focus-visible,.lab-back:focus-visible,.lab-listing:focus-visible {
+  outline:3px solid var(--text-primary); outline-offset:3px;
+}
+.market-layout .lab-controls button { min-height:44px; }
+.market-layout .lab-controls button[aria-pressed=true] { box-shadow:inset 0 -3px #8dc63f; }
+.market-layout .lab-controls .lab-secondary { background:transparent; border:1px dashed currentColor; }
+.market-layout .lab-controls .lab-secondary:hover { color:white; background:#343895; }
+.lab-canvas .lab-shell { animation:market-shell .56s ease-out both; }
+.lab-canvas .lab-tray { animation:market-tray .76s cubic-bezier(.18,.73,.24,1) both; }
+.lab-canvas .lab-shelf { animation:market-shelf .7s ease-out both; }
+.lab-canvas .lab-flow { stroke-dasharray:12 45; animation:market-packet 1.15s linear 3 forwards; }
+.lab-canvas .lab-plug { animation:market-fit .85s ease-in-out both; }
+.lab-canvas .lab-in { animation:market-appear .36s ease-out both; }
+@keyframes market-shell { from {opacity:.3} to {opacity:1} }
+@keyframes market-tray { from { transform:translate(121px,-62px) } to { transform:translate(0,0) } }
+@keyframes market-shelf { from { opacity:.35 } to { opacity:1 } }
+@keyframes market-packet { from {stroke-dashoffset:114} to {stroke-dashoffset:0} }
+@keyframes market-fit { from {transform:translateX(-103px)} to {transform:translateX(0)} }
+@keyframes market-appear { from {opacity:0} to {opacity:1} }
+@media(max-width:790px) {
+  .market-layout .lab-frame {padding:9px}
+  .market-layout .lab-back {margin-top:2px}
+  .market-layout:has(.lab-frame:not([hidden])) { row-gap:6px; }
+  .market-layout .lab-feedback {margin-top:10px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .market-layout .lab-canvas * { animation:none!important; transition:none!important; }
+}
