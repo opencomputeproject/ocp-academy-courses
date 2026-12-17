@@ -4,17 +4,37 @@ Performance script for Leo · Eleven v4 · English
 
 Square brackets direct the voice. Paragraph breaks mark changes of thought. The learner transcript omits performance cues. Numbers and initialisms are written for the ear.
 
-## 01 · How many people does it take to build one cluster?
+## 00 · A seat at the table
 
 [curious] How many roofs does it take to cover one computer?
 
 At Meta, the team building an A I training cluster started with a reasonable assumption. All those machines could work together under one roof. Then came Prometheus. More than thirty structures, spread across different locations. Suddenly you need someone who understands fiber, someone who knows the buildings, and someone who can get all those people talking.
 
-[brightly] Now picture the crowd at the Open Compute Project Global Summit. Forty-four hundred people in twenty twenty-three. More than seven thousand the next year. Nearly eleven thousand in twenty twenty-five. In twenty twenty-six, fifteen thousand people came to San Jose.
+[conversationally] You hear those conversations in the halls of the Open Compute Project Global Summit. And the people you meet there are just a small part of the growing O C P community.
+
+In twenty twenty-three, the Summit drew forty-four hundred people. More than seven thousand the next year. Nearly eleven thousand in twenty twenty-five. In twenty twenty-six, fifteen thousand people came to San Jose.
 
 Some design chips. Some run facilities. Some ask who’s going to pay for it all. As you meet a few of them, keep one seat at the table in mind. Who would you bring?
 
-## 02 · What does OCP count?
+[warmly] I’d bring the technician who gets the call at two in the morning.
+
+One look at that rack drawing, and they might ask, [curious] “Could we move this connector to the front, where I can reach it?”
+
+Imagine the team tests the change and shares the new drawing through O C P. [pleased] Now that simple question has become a contribution other teams can build on.
+
+In twenty twenty-six, the O C P Community made a record one hundred and forty-two contributions.
+
+[inviting] Want to see what companies build with open designs? Take a look at the O C P Marketplace. That same year, it added one hundred and forty-seven new product listings.
+
+[warmly] To everyone who shared a design, tested it, or brought a product to life, thank you.
+
+## 01 · OCP Market Impact
+
+[warmly] That seat at the table? It’s yours.
+
+[inviting] In this short course, you’ll follow an open design from a drawing to a purchase order, see why I D C raised its forecast, and find an O C P project you’d like to join in twenty twenty-seven.
+
+## 02 · What does IDC count?
 
 Picture a purchase order on a desk. A data center operator needs servers for a new hall. The operator pays an equipment supplier. A shared design helped shape those servers. Where, exactly, does that purchase show up?
 
@@ -80,8 +100,6 @@ I D C describes a practical advantage for buyers when parts are scarce. With a s
 
 [playfully] You’re on the editor’s desk. Three headlines have arrived, and only one gets the forecast right. Look for the buyer, the target year and the word that tells you this is still a prediction.
 
-Then take a call from a second supplier. They have a part for your rack. Pick the two requests that would help you decide whether it fits and works. Submit both questions to continue. You can try again after the feedback, and any completed attempt takes you forward.
-
 ## 09 · Where should the answer come from?
 
 Picture a camera above a moving production line. A bottle passes underneath. The camera spots a crooked cap. A machine downstream has a moment to divert the bottle. Where should the image go for an answer?
@@ -96,26 +114,42 @@ At the Summit, O C P’s George Tchaparian asked for help on three fronts as the
 
 ## 10 · Find your first conversation
 
-Start with something you already know. If you buy or maintain equipment, the Rack and Power Project is a place to bring a detail you wish had been on a supplier’s drawing. If you connect buildings, the Networking Project is a place to compare notes on what changes when a cluster moves beyond one site.
+Start with something you already know. If you buy or maintain equipment, tell Rack and Power what you wish you’d seen on a supplier’s drawing. If you connect buildings, ask Networking what changes when a cluster grows beyond one site.
 
-If economics or policy is your field, take a look at Heat Reuse. A data center may have heat to offer. A neighbor may have a use for it. People still have to work out who pays for the connection and what happens when demand changes. There are workstreams for exactly those questions.
+If economics or policy is your field, start with Energy, part of O C P’s Data Center Facility Project, or D C F.
 
-And if you run a factory, an enterprise site or a telecom facility, the A I Computing Continuum Project wants to understand where equipment will actually have to work.
+[curious] When the voltage dips for a split second, what can the utility count on a data center to do? And who pays for the upgrades that make that possible?
 
-[warmly] Pick the conversation you’d like to try. You’ll find a question to start with and a link to the people already working on it.
+Take a look at O C P’s grid disturbance performance specification. Whether you work in government, at a utility, or in research, you have a voice here. O C P works with the Electric Power Research Institute, or E-Pree, on grid issues. For power delivery inside the facility, join D C F’s Power Distribution group, alongside our alliance partner Current O S.
 
-## 11 · While the Summit lights were coming down
+Both groups have grown fast, with more people from more companies at the table. [smiling] These are two of the hottest conversations at O C P. No liquid cooling required.
 
-When O C P looked back on the Academy’s first year at the October Summit, more than six thousand learners had registered. Together they’d logged more than thirty thousand hours.
+And if you run a factory, an enterprise site or a telecom facility, tell the A I Computing Continuum Project what your site needs.
 
-[pleased] By November twenty twenty-six, the Academy had grown to more than eight thousand users and almost forty thousand learner hours. Think of one of those hours. Someone is getting ready for a project call. They’d like to understand the drawing before they ask their first question.
+[warmly] Pick a conversation. You’ll find a question to bring to your first call.
 
-If the rack examples caught your interest, look for Open Rack in the Data Center Technologies catalog. If you followed the heat, try Introduction to Liquid Cooling. You can open the catalog from here and choose the subject that brings you a little closer to the conversation.
+## 11 · Who’s learning alongside you?
+
+[pleased] More than seven thousand people joined O C P Academy in twenty twenty-six alone. By December, more than eighty-three hundred people had registered.
+
+Twenty-three of our fifty-one course series are available in at least one additional language.
+
+[thoughtful] Picture someone getting ready for their first project call. They’d like to understand the drawing before they ask their first question.
+
+If the rack examples caught your interest, look for Open Rack in the Data Center Technologies catalog. If you’re curious about that split-second voltage dip, try Grid Disturbance Performance for Hyperscale Data Centers. You can open the course right here. And yes, there’s an Introduction to Liquid Cooling, too.
 
 ## 12 · What will you bring?
 
-What stayed with you? The forecast that changed by hundreds of billions of dollars? The network that let buildings miles apart work on one problem? Or that small connection at the back of a rack that two suppliers have to get right?
+[thoughtfully] Remember that empty seat?
 
-Each started with a question someone could ask. You probably have one of your own. Pick a project, look up the next call, and bring the question that keeps coming up at work. If you’d like to follow along first, subscribe to the O C P newsletter. And whenever you want to get comfortable with a new subject, the Data Center Technologies catalog is there for you.
+Someone sitting there a few years ago may have been looking at a drawing, wondering whether there was a better way to build a rack.
 
-[warmly] Thank you for spending this time with O C P Academy. I hope we hear your question in twenty twenty-seven.
+Today, another company can build from that drawing. Someone else can improve it. And somewhere in the world, a team is putting it to work.
+
+[warmly] That’s how this Community grows.
+
+Try a few of the project tiles below the chair. Each one brings up a question you could ask on your first call. When one catches your interest, choose Explore this project.
+
+And that question you keep coming back to? Bring it along.
+
+[smiling] There’s a seat for you at O C P. Let’s see what we can build together in twenty twenty-seven.
