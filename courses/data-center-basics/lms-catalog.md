@@ -6,7 +6,7 @@ Follow digital services through data-center power, cooling, racks and operations
 
 **Long Description**
 
-Discover how everyday digital services depend on computing equipment, networks, electrical power, cooling and physical facilities. Four narrated modules introduce facility types, AI factories and workload placement, availability concepts, power and heat paths, rack DC busbars, rack dimensions and equipment, ownership responsibilities, and resource-efficiency measures. Ten instructional videos are complemented by diagrams, eight narration-timed teaching videos, thirteen knowledge checks with informative feedback, and a glossary. Relevant 2026 OCP publications connect these foundations to shared interfaces and chip-to-grid coordination, with a clear next step into the existing Intro to OCP course series.
+What happens when you open a shared document? How can a camera spot a crooked cap before a juice bottle leaves the line? Follow these two examples from the computers that do the work to the power, cooling and networks that keep them running. Explore an AI factory, look inside a rack and find out why a lower efficiency ratio can still mean higher energy use. Ten original recordings and twelve narrated 3D films illustrate the four modules. Try four optional activities, change the conditions on the bottling line and check your understanding with eight choice questions and two matching exercises. The course concludes with a path into Introduction to OCP.
 
 **Overall duration: 95 minutes**
 

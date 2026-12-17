@@ -1,107 +1,108 @@
-# Module 2: Data Center Physical Infrastructure — approved narration
+# Module 2 · Data Center Physical Infrastructure
 
-## Slide 1: Data Center Physical Infrastructure
+## Slide 1 · Data Center Physical Infrastructure
 
 Module two: Data Center Physical Infrastructure. Computing equipment needs a continuous supply of power and a way to release heat. You'll follow those supporting systems through the facility and see why electrical, thermal and physical constraints have to be considered together.
 
-## Slide 2: Trace Power, Heat and Physical Constraints
+## Slide 2 · Trace Power, Heat and Physical Constraints
 
-By the end of this module, you'll be able to trace a conventional power path, explain the purpose of backup systems, and describe how cooling moves heat out of the equipment. You'll also compare hot and cold aisle containment and recognize why free floor space doesn't guarantee room for another workload.
+The computer checking bottle caps can keep working without the internet in our example. What if it loses power? What happens to the heat it gives off? In this module, you'll trace the path of electricity to the equipment and the path of heat away from it. You'll see how backup power works, how separating warm and cool air helps, and why an empty space might still be the wrong place for another computer.
 
-The goal is a system view: a deployment works only when the supporting systems can accommodate it together.
+## Slide 3 · A Tour of the Physical Systems
 
-## Slide 3: A Tour of the Physical Systems
+*Original recording with English captions.*
 
-Imported recording: uses its own audio; no separate slide narration.
+When you picture a data center, what comes to mind? Maybe a secure building with rows of servers glowing in green light. That's not wrong, but it's only the surface. Data centers are engineered ecosystems optimized for nonstop digital operations. In this video, we'll take a look at how they're physically structured from the ground up. The first thing to understand is that everything in a data center is built for maximum uptime. Whether you're streaming a video, sending an email, or just using cloud applications somewhere, a data center is powering that experience. To stay online twenty-four seven, a data center needs three core systems, and they all work together. They're power, cooling, and IT equipment. Let's start with cooling because heat is one of the biggest enemies of performance. Data centers generate a lot of heat. On the outside, you'll see industrial-grade chillers, condensers, and cooling towers. These systems work to remove heat from the building through a mix of air and liquid cold methods. Inside, air handling units, also known as CRACs, Computer Room Air Conditioners, keep temperatures in check by distributing cold air across the data hall. For liquid-cooled servers, cooling distribution units, or CDUs, ensure cold liquid keeps the servers cool. These systems often operate in tandem with raised floors and cold aisle containments. They also include smart sensors. Now let's talk about power. At the heart of any data center is an incredibly robust energy system. Power typically enters from utility lines from the grid or renewable sources and runs through medium and low voltage switchgear. From here, it's fed via backup systems, diesel generators, and UPSs, or uninterruptible power supplies for short. These are banks of batteries and help keep the data center running during outages or grid instability. Once stabilized, power is distributed through PDUs, or power distribution units, and sometimes even intelligent busbars that reduce complexity in cable routing. All of this ensures that each server receives consistent, safe electricity. The layout of a data center also plays a major role. Most are designed with hot and cold aisle containments to keep airflow controlled and cooling efficient. Sensors track temperature, humidity, and power usage in real time. Centralized control systems allow technicians to automate responses and optimize system performance remotely. Increasingly, data centers are becoming more sustainable. Some include microgrids, solar panels, or fuel cell systems to reduce reliance on public utilities and carbon output. Rack-level equipment has also evolved. Racks are designed not only for high-density performance but also for efficient airflow, liquid cooling, cable management, and environmental sensing. All these systems, cooling, power, and monitoring, are coordinated to keep the data center reliable and secure. Downtime isn't an option when you're supporting financial markets, hospitals, or global communication platforms. So to summarize, data centers are more than just rows of servers. They are intricately designed infrastructures combining engineering, IT, and environmental controls. Each component, chillers, batteries, busbars, and racks, has a role in keeping your digital world up and running. In the next lesson, we'll zoom in on how data centers handle power distribution and why energy systems are one of the most critical components in digital operations.
 
-## Slide 4: White, Grey and Black Space
+## Slide 4 · White, Grey and Black Space
 
-# Approved editorial revision · Leo / Eleven v4
 White space is the area used for information technology equipment: servers, storage and networks. It can include equipment close to the load, such as rack power connections and cooling distribution units. A raised floor is not required. Grey space usually describes the electrical and mechanical infrastructure that supports that equipment, such as switchgear, uninterruptible power systems, pumps and cooling plant. Black space is less consistently defined. In the three-zone example here, it means the site and utility interface, including substations and site energy infrastructure. Other organizations use the label differently, including for connectivity or broader support areas. Confirm the site's definitions. The important relationship is practical: power must reach the equipment, and heat must leave it through the cooling system. A system's function does not change simply because it sits across a color boundary.
 
-## Slide 5: How Power Reaches the Data Hall
+## Slide 5 · How Power Reaches the Data Hall
 
-Imported recording: uses its own audio; no separate slide narration.
+*Original recording with English captions.*
 
-## Slide 6: Follow the Power Path
+Imagine a hundred megawatt data center. Just to turn on the lights, run servers, and maintain a stable environment requires a massive and uninterrupted supply of electricity. In this video, we'll explore how power flows into a data center and what keeps it running even when the grid goes down. Power begins at the utility level. Electricity is generated, transmitted through the grid, and routed to a substation. From there, voltage is stepped down and delivered to the data center through dedicated high-capacity lines. Once it reaches the facility, the first stop is the input switchgear. This equipment acts as a control hub, distributing power to critical systems and protecting them from faults. Power then flows into uninterruptible power supplies or UPS units. These systems maintain power during brief outages or surges. If the grid cuts out, UPS batteries provide power instantaneously and offer a buffer of power to keep systems online just long enough for generators to activate. Next are the backup generators. They often run on diesel or HVO. HVO is a more sustainable fuel than diesel, and it's short for hydrotreated vegetable oil. Now, these generators are on continuously. They're always on standby, and they automatically supply full operational power within seconds of an outage. Many data centers also use redundant generator systems for added resilience. Once stabilized, power moves through redundant feeds across the data centers to the PDUs, the power distribution units. These act like circuit breaker panels for the data center. They allocate electricity to the various systems in the IT rack, servers, storage units, or networking switchgear. PDUs ensure that every device down to the server level receives consistent power. They also allow for monitoring and real-time adjustments. Power density has become a major topic. A few years ago, the average rack might draw four or five kilowatts of power. Today, it's common to see fifteen, thirty, or even a hundred kilowatts of power usage per rack. For the near future, some projections go as far as four hundred kilowatts or even one megawatt. Now, these power densities are mostly driven by the adoption of high-performance workloads such as AI. In daily operations, this entire architecture runs in harmony, but when something fails, it's the coordination between management tools, UPS systems, switchgear, and backup generators that prevents downtime. Power in a data center is not just about electricity. It's about providing that power continuously. It's about providing redundancy and proactive management. Every second of uptime is critical, whether it's for financial markets, healthcare, government, or your cloud applications.
 
-In a conventional example, the normal supply passes through distribution and an uninterruptible power supply, or U P S, before reaching equipment. If the incoming source fails, stored energy can bridge the transition while a backup generator starts.
+## Slide 6 · Follow the Power Path
+
+*Synchronized 3D film.*
+
+In a conventional example, the normal supply passes through distribution and an uninterruptible power supply, or UPS, before reaching equipment. If the incoming source fails, stored energy can bridge the transition while a backup generator starts.
 
 The animation illustrates that sequence. Actual designs differ, and backup operation depends on capacity, fuel, controls and maintenance. A generator alone doesn't mean there can be no interruption at the equipment.
 
-## Slide 7: Power Shelves Feed Rack DC Busbars
+## Slide 7 · Where Does AC Become DC?
 
-# Approved editorial revision · Leo / Eleven v4
-Alternating current and direct current describe electrical current, not where conversion must happen. In many hyperscale and Open Rack deployments, conversion is centralized in a rack power shelf. Modular rectifiers convert the incoming A C supply into D C. In the Open Rack version three example, a nominal forty-eight-volt D C busbar runs along the rear of the rack. A busbar is a substantial conductor that distributes power; it does not perform the conversion. Compatible servers connect through blind-mate contacts as they slide into position. Equipment then uses D C to D C regulation to produce the lower voltages its components require. This architecture removes individual server power cords, simplifies installation and front-access servicing, and pools rectifier capacity across equipment. That can reduce stranded capacity and improve utilization and conversion efficiency at suitable operating loads. Higher distribution voltage also reduces current and resistive loss compared with lower-voltage D C at the same power and conductor resistance. Conventional A C-fed racks still supply A C to each server's own power supply, which converts it there. Both architectures exist. Check the voltage, connector, capacity and redundancy design; a busbar alone does not guarantee efficiency or availability.
+*Synchronized 3D film.*
 
-## Slide 8: How Cooling Removes the Heat
+Alternating current and direct current describe electrical current, not where conversion must happen. In many hyperscale and Open Rack deployments, conversion is centralized in a rack power shelf. Modular rectifiers convert the incoming AC supply into DC. In the Open Rack version three example, a nominal 48-volt DC busbar runs along the rear of the rack. A busbar is a substantial conductor that distributes power; it does not perform the conversion. Compatible servers connect through blind-mate contacts as they slide into position. Equipment then uses DC to DC regulation to produce the lower voltages its components require. This architecture removes individual server power cords, simplifies installation and front-access servicing, and pools rectifier capacity across equipment. That can reduce stranded capacity and improve utilization and conversion efficiency at suitable operating loads. Higher distribution voltage also reduces current and resistive loss compared with lower-voltage DC at the same power and conductor resistance.
 
-Imported recording: uses its own audio; no separate slide narration.
+Now look at a conventional AC-fed rack. Follow the blue cord into one server. It carries alternating current to the server's own power supply. Here, inside the server, the power supply converts AC to DC. The green line shows the direct current going to the server's electronics.
 
-## Slide 9: CRAC and CRAH Move Room Heat Out
+Both architectures exist. Check the voltage, connector, capacity and redundancy design; a busbar alone does not guarantee efficiency or availability.
 
-# pronunciation: CRAC = crack; CRAH = craw; D X = direct expansion
+## Slide 8 · How Cooling Removes the Heat
+
+*Original recording with English captions.*
+
+In every data center, cooling is just as critical as power. Servers and networking equipment generate heat continuously, and if that heat isn't removed, equipment performance can suffer or, worse, fail completely. That's why modern data centers are engineered with robust cooling systems. These systems work to extract and dissipate heat efficiently, maintaining the optimal operating temperature and ensuring reliable uptime. So how do these systems work? First, let's take a look at the heat cycle. Heat is produced inside the servers and transferred via the air through components like fans or heat exchangers. The goal is to move the heat out of the data center as efficient as possible. One of the most common systems is air cooling. This uses fans or computer room air conditioning units, CRACs, to circulate air across hot equipment. The warm air is then moved away and cooled, either through chilled water systems or refrigerants. Another approach is liquid cooling, which has become more popular with the increase in high-performance computing. These systems use coolants, typically dielectric or water-like fluids, to absorb heat directly from the hardware. In liquid cooling systems, cold liquid flows close to the processor and other components. They absorb the heat and transport it away to be cooled again, often using external heat exchangers or chillers. Data centers may also use evaporative cooling, also known as adiabatic cooling as well. This method cools air by allowing water to evaporate into it. It's energy efficient and particularly useful in regions with dry climates. Another emerging cooling technology with liquid cooling is immersion cooling. This is where servers are fully submerged in a non-conductive liquid. This liquid fully absorbs the heat directly from the hardware, offering high efficient thermal transfers. Immersion cooling reduces the need for mechanical fans. It cuts energy use and is ideal for high-density computing, such as AI workloads. Now, let's consider where this cooling is happening. Cooling can be implemented at different levels: component level, rack level, room level, and building level. Each level adds a layer of redundancy and control. At the room level, hot and cold aisles are often used. This technique arranges servers in a way that hot air is exhausted into one aisle while cold air is directly into another, avoiding mixing the two. From a systems view, heat is collected and transported and rejected outside the data center building using chillers, condensers, and cooling towers. Now, let's consider a power outage. During such events, cooling systems, like IT systems, must remain operational. That's why they're often connected to backup power sources like UPS systems or diesel generators to ensure continuity. Without adequate cooling, even for a short time, equipment can reach critical temperatures quickly. This could lead to thermal throttling or sudden shutdowns, risking data loss or, worse, hardware damage. In today's high-density environments, cooling is about performance, efficiency, and reliability. Engineers must balance cooling capacity with energy use to optimize both operational cost and environmental impact. One emerging strategy for improving data center efficiency is to increase the thermal set point, the temperature at which cooling systems begin operation. According to ASHRAE guidelines, modern equipment can safely operate at higher inlet temperatures, often up to twenty-seven degrees or eighty degrees Fahrenheit. By designing around these higher temperatures or set points, data centers can reduce reliance on mechanical cooling. They can lower energy uses and lower their environmental impact. As data centers grow and computing needs intensifies, smarter and more sustainable cooling approaches like liquid cooling, evaporative methods, and higher set points will become essential. They not only protect the equipment, but also help organizations meet energy efficiency and climate goals.
+
+## Slide 9 · CRAC and CRAH Move Room Heat Out
+
 Cooling moves heat from equipment to the outdoor environment. Two common room-cooling units handle the air, but pass its heat into different systems.
 
-A computer room air conditioner, or crack unit, commonly uses direct expansion. Warm return air passes over a refrigerant coil. A compressor-driven refrigerant circuit carries that heat to its heat-rejection arrangement, such as an outdoor condenser.
+A computer room air conditioner, or CRAC unit, commonly uses direct expansion. Warm return air passes over a refrigerant coil. A compressor-driven refrigerant circuit carries that heat to its heat-rejection arrangement, such as an outdoor condenser.
 
-A computer room air handler, or craw unit, passes return air over a chilled-water coil. The water carries heat back to the facility cooling plant. There is no refrigeration compressor in the air handler itself. The plant must still reject the heat outdoors.
+A computer room air handler, or CRAH unit, passes return air over a chilled-water coil. The water carries heat back to the facility cooling plant. There is no refrigeration compressor in the air handler itself. The plant must still reject the heat outdoors.
 
 Both units use fans to deliver cooled supply air back toward equipment inlets. They recirculate room air; the air doesn't have to leave the building. Follow the actual heat path, because equipment names alone can be imprecise.
 
-## Slide 10: Keep Supply Air Apart from Exhaust
+## Slide 10 · Keep Supply Air Apart from Exhaust
 
-# pronunciation: CRAC = crack; CRAH = craw
-A crack or craw unit supplies cooled air and receives warm return air. Containment helps those two streams reach their intended destinations.
+Imagine standing in front of a row of servers. Cool air should reach their front openings. Warm air should leave through the back. When cool air goes straight back to the cooling unit without passing through a server, that's called bypass. When warm exhaust comes back around to the front of a server, that's recirculation. Both can make cooling less effective. One way to keep the streams apart is to enclose the cold aisle between the server fronts. Another is to enclose the hot aisle behind them. Both layouts need a way to take in warm return air and supply cooled air. A computer room air conditioner and a computer room air handler can both do that. The difference is how they carry the heat away from the air.
 
-Cold-aisle containment encloses the cool supply side between equipment fronts. Warm exhaust leaves the equipment into the surrounding return space. Hot-aisle containment encloses the warm exhaust side behind equipment, guiding it toward the cooling unit's return path. Cool supply reaches equipment fronts from outside that enclosure.
+## Slide 11 · Containment Reduces Air Mixing
 
-Either arrangement can work with a crack or craw system. Choose for the room's airflow paths, equipment orientation and operating access. Containment reduces mixing; the cooling coil, fans and connected heat-rejection system still have to do their jobs.
+*Synchronized 3D film.*
 
-## Slide 11: Containment Reduces Air Mixing
+Follow the room air circuit. A CRAC or CRAH unit sends cooled supply air to the equipment. The air absorbs heat as it passes through the equipment, then warm return air travels back to the unit.
 
-# pronunciation: CRAC = crack; CRAH = craw
-Follow the room air circuit. A crack or craw unit sends cooled supply air to the equipment. The air absorbs heat as it passes through the equipment, then warm return air travels back to the unit.
-
-At the coil, heat leaves the air. A crack unit transfers it into refrigerant; a craw unit transfers it into chilled water. The connected system carries the heat onward for rejection outdoors. The cooled air returns to the supply side.
+At the coil, heat leaves the air. A CRAC unit transfers it into refrigerant; a CRAH unit transfers it into chilled water. The connected system carries the heat onward for rejection outdoors. The cooled air returns to the supply side.
 
 Now compare a mixing path. Some warm exhaust can recirculate toward equipment inlets. Containment separates that exhaust from the supply stream and guides it toward the cooling unit instead.
 
 A barrier creates no cooling capacity. Verify equipment inlet conditions, adequate airflow and working cooling controls.
 
-## Slide 12: Effective Infrastructure Works as a System
+## Slide 12 · Effective Infrastructure Works as a System
 
-Imported recording: uses its own audio; no separate slide narration.
+*Original recording with English captions.*
 
-## Slide 13: An Empty Rack Is Not Spare Capacity
+Let's take a look inside a typical server. We'll focus on 2U, 2-socket servers. They're most common in data centers today. 2U refers to the server's height in rack units. It's roughly 3.5 inches tall, while 2-socket means it can hold two CPUs or processors. These processors work together to handle high-performance tasks. Inside the server, we'll find several key components: the CPU, the heat sink, memory modules, PCIe cards for expansion, a power supply unit, hard drives or SSDs, and multiple cooling fans. These components all work together to process, store, and transmit data across the network. The CPU, or processor, is the brain of the server. It performs the calculations and instructions that drive applications. It's paired with a heat sink and fans to manage the heat it generates. Memory, or RAM, stores active data so the CPU can quickly access it. Servers also include PCIe expansion slots, which connect to the PCIe bus. It's a high-speed pathway that allows the server to add extra capabilities. This might include GPUs for artificial intelligence processing, network interface cards, or high-performance sto- storage controllers. These components dramatically increase a server's flexibility and performance in specialized workloads. Servers also need fast, reliable storage. Hard drives and solid-state drives, or SSDs, are used depending on the performance needs. SSDs offer faster access times and better durability, making them ideal for high-transaction environments. Traditional spindle hard drives offer more capacity for a lower price but have lower performance and require more power. And because they have mechanical parts, they are more likely to fail faster than SSDs. Of course, none of this would work without power. Power supply is a critical component. It converts electrical current from the rack to usable power for the server's components. It's connected to a power distribution unit, and it has redundant feeds, and there's even a redundant power supply in a system to ensure reliability. Cooling is another critical part of the IT infrastructure. Air flows from the cold aisle, typically through perforated tiles in the floor in front of the server, and it passes over the hot components and exits as warm air out the back. This airflow ensures components stay within optimal temperature range. Beyond servers, data centers rely on other infrastructure. Networking equipment like routers and switches connect servers and devices across racks and even the internet. Storage appliances manage vast amounts of data, structured and unstructured. Increasingly, AI servers are also being developed. These are high-powered machines equipped with specialized GPUs to handle workloads like machine learning and advanced analytics. They typically require higher power and cooling capacity. All of these systems must be highly connected and redundant. Redundant power feeds, network paths, and component backups ensure continuous uptime in servers. These redundant architectures and connectivity are what make a modern data center both powerful and resilient.
 
-A rack may have open slots while its available electrical or thermal capacity is already committed. It may also lack suitable network connections, weight capacity or service access for the proposed equipment.
+## Slide 13 · An Empty Rack Is Not Spare Capacity
 
-Before adding a workload, check the budgets together. Space tells you where equipment might fit. Power, heat removal, connectivity and access tell you whether it can operate and be maintained there. The first exhausted constraint can limit the whole deployment.
+Suppose the juice company wants another computer to check a second production line. There's room in a rack. Is that enough? The new computer needs a power connection, somewhere for its heat to go, and a network connection that fits. The rack and floor must support its weight. Someone also needs room to reach it for maintenance. Any one of these limits could stop the installation, even in an almost empty rack.
 
-## Slide 14: Liquid Cooling Adds a Heat-Transfer Path
+## Slide 14 · Where Does the Heat Go After the Cold Plate?
 
-# Approved Astra content update · Leo / Eleven v4
+*Synchronized 3D film.*
+
 Follow the heat from a component. A cold plate transfers it into circulating equipment coolant. The warmed coolant carries that heat to a heat-transfer interface. In this liquid-to-liquid example, a heat exchanger transfers energy into a separate facility coolant loop. The two fluids remain separate. The cooled equipment coolant returns to the cold plate, while the facility system carries the heat onward for rejection to the environment. An alternative liquid-to-air arrangement transfers the equipment-loop heat into room air. That can support some retrofits, but the room cooling system must still remove the added heat. The alternatives are not simultaneous steps in one route. A coolant distribution unit may manage circulation and heat exchange; it is not a place where heat disappears. Confirm equipment compatibility, liquid and air capacity, and the complete heat-rejection path.
 
-## Slide 15: Open Interfaces Help Teams Coordinate
+## Slide 15 · Open Interfaces Help Teams Coordinate
 
-A rack's requirements cross organizational boundaries. Equipment designers, facility teams and suppliers need compatible electrical, mechanical and thermal interfaces.
+Imagine a new rack arriving at the loading dock. Will it fit through the door? Can the route to the room support the rack and the equipment used to move it? Once it arrives, will the power and cooling connections match? These places where systems meet are called interfaces. Equipment suppliers and facility teams compare drawings and limits before delivery. Shared specifications help them agree on what has to fit and what each side must provide.
 
-Current community work on eight hundred volts direct current is an example of aligning requirements for demanding deployments. It is a developing option, not a statement that every facility should replace its existing alternating-current infrastructure. The broader lesson is that common interfaces can make different parts of a system easier to coordinate.
+## Slide 16 · Reliable Operation Requires the Whole Chain
 
-## Slide 16: Reliable Operation Requires the Whole Chain
+Try tracing two journeys. Electricity reaches a computer through a series of connections. A backup system can keep it working while the source changes. Heat takes another route away from the computer. It may travel in air, in liquid, or in both. Even with a cold plate on a chip, ask where the heat goes next. Check both paths, along with the space, weight and access the equipment needs, before adding it to a rack.
 
-Power delivery and heat removal are connected parts of one system. Backup sources and energy storage have different roles. Airflow separation helps cooling do useful work, and liquid cooling adds another path for moving heat.
+## Slide 17 · Power Backup and Distribution
 
-Free space is only one part of deployment capacity. Before changing the equipment, consider electrical delivery, thermal conditions, connectivity and service access together. That system view is the foundation for understanding what happens inside a rack.
+Start with a power outage. What keeps the servers running while the generator starts? Choose one answer. Then follow the power through the Open Rack example. Which part converts the electricity, and which part carries it to the servers? Select all the statements that apply.
 
-## Slide 17: Check Power Conversion, Distribution and Continuity
-
-# Approved editorial revision · Leo / Eleven v4
-Use three questions to check the power path. First, identify the function of a conventional A C-input server power supply. Then distinguish conversion in a rack power shelf from distribution through a D C busbar. Finally, recall what supports equipment while a backup generator starts. Submit each answer and read the explanation. Match each component to its job and evaluate the complete design, rather than assuming one piece of hardware guarantees continuity.
-
-## Slide 18: Next: Inside the Rack
+## Slide 18 · Next: Inside the Rack
 
 Thank you for completing Data Center Physical Infrastructure. You can now follow the power and heat-removal paths and recognize why deployment constraints belong together.
 

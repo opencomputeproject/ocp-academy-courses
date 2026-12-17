@@ -1,0 +1,9 @@
+# M2S14 · How heat leaves a processor
+
+The two routes are alternatives. A section through a cold plate reveals the parallel channels. In the first example, a plate exchanger separates the two coolant circuits. Warm equipment coolant flows down one side. Cool facility liquid enters at the bottom on the other side, warms and exits at the top. The brief amber chevrons at the wall show heat transfer. White arrows follow the fluids. The second example releases the captured heat to the room. The room cooling system still has to move it outdoors.
+
+The images are teaching cutaways at different scales. They omit lids, full manifolds, most pumps, controls, filters and intermediate plant. The dry cooler represents an example of external rejection. Arrows, temperatures, paths and flow rates are qualitative. The two isolated devices at the end are alternatives for the captured heat. There can also be components that still need air cooling.
+
+The [OCP connection guidance, p. 4](https://www.opencompute.org/documents/ocp-acs-connection-guidance-acf-wp-05032022-pdf/#page=4) describes the isolated loops. [Cooling Environments](https://www.opencompute.org/projects/cooling-environments/) and [Project Brazos on Academy](https://academy.opencompute.org/learn/courses/78/ocp-project-brazos-liquid-cooling-in-air-cooled-data-centers) provide broader context.
+
+The local Open DC for AI First Snow second-cut rendering engine supplies the camera, post-processing and mechanical primitives. The board, processor, cutaway, counterflow exchanger, flow geometry and two routes are new. Edit sequence.h, labels.json and timeline.json. On the original Mac run `python3 render.py` with Pillow, Apple Clang, FFmpeg and Inter Variable. Set FF and INTER_FONT as needed. The script verifies the original narration and script hashes and renders silent 1080p H.264 at 30 fps. Recheck the motion and all text against the actual voice for every locale.

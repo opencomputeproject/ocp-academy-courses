@@ -1,16 +1,13 @@
-# LMS description and measured time
+# English course timing
 
-Data Centers: From Digital Services to Physical Infrastructure
+The [catalog description](lms-catalog.md) and [structured metadata](lms-catalog.json) come from the `lms_catalog` field in [course.json](course.json). The [timing file](lms-metadata.json) records the measured durations. Narration and the original recordings play sequentially. The 3D films play alongside narration and add no extra time.
 
-Follow digital services through data-center power, cooling, racks and operations, then connect the basics to OCP.
+| Module | Slides | Narration | Recordings | Combined | Estimated learner time |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1 · The Digital World | 20 | 8:55 | 6:02 | 14:57 | 20 min |
+| 2 · Data Center Physical Infrastructure | 18 | 8:00 | 16:08 | 24:08 | 30 min |
+| 3 · Inside the Rack | 16 | 6:40 | 4:22 | 11:02 | 15 min |
+| 4 · Management and Trends | 24 | 9:46 | 12:44 | 22:30 | 30 min |
+| **Total** | **78** | **33:21** | **39:16** | **72:37** | **95 min** |
 
-Discover how everyday digital services depend on computing equipment, networks, electrical power, cooling and physical facilities. Four narrated modules introduce facility types, AI factories and workload placement, availability concepts, power and heat paths, rack DC busbars, rack dimensions and equipment, ownership responsibilities, and resource-efficiency measures. Ten instructional videos are complemented by diagrams, eight narration-timed teaching videos, thirteen knowledge checks with informative feedback, and a glossary. Relevant 2026 OCP publications connect these foundations to shared interfaces and chip-to-grid coordination, with a clear next step into the existing Intro to OCP course series.
-
-Estimated learner time: **95 minutes**. Narration: **34:08**; original recordings: **39:16**; sequential media: **73:24**. Generated videos overlap narration and are counted once.
-
-| Module | Slides | Narration | Original recordings | Sequential media | Estimated learner time |
-|---|---:|---:|---:|---:|---:|
-| 1 · The Digital World | 20 | 9:34 | 6:02 | 15:36 | 20 min |
-| 2 · Data Center Physical Infrastructure | 18 | 7:28 | 16:08 | 23:37 | 30 min |
-| 3 · Inside the Rack | 16 | 6:47 | 4:22 | 11:10 | 15 min |
-| 4 · Management and Trends | 24 | 10:17 | 12:44 | 23:01 | 30 min |
+Durations are rounded independently to the nearest second. The learner estimate includes reading, practice and knowledge checks.

@@ -24,6 +24,7 @@ import json
 import os
 import sys
 from pathlib import Path
+from extras import with_supplements
 from slides_extensions import original_video_html, matching_question_html
 from motion_intro import (
     load_motion_intro_css,
@@ -743,6 +744,9 @@ def render_knowledge_check(slide: dict, course: dict, module: dict) -> str:
         "Submit each question once before advancing.",
     )
     questions_html = []
+    if any(q.get("type") != "matching" for q in slide.get("questions", [])):
+        gate_note = "Submit both answers to continue. You can retry either question."
+
     for qi, q in enumerate(slide.get("questions", []), start=1):
         if q.get("type") == "matching":
             questions_html.append(matching_question_html(q, module, slide))
@@ -750,6 +754,8 @@ def render_knowledge_check(slide: dict, course: dict, module: dict) -> str:
         qid = q.get("id") or f"m{module.get('id')}_s{slide.get('id')}_q{qi}"
         multi = bool(q.get("multiple"))
         input_type = "checkbox" if multi else "radio"
+        instruction = "Select all that apply" if multi else "Choose one answer"
+        selection_glyph = ('<svg class="quiz-choice__tick" viewBox="0 0 11 8" focusable="false"><path d="M9.6 0 11 1.3 3.9 8 0 4.3 1.4 3l2.6 2.4L9.6 0Z"/></svg>' if multi else '<svg class="quiz-choice__dot" viewBox="0 0 10 10" focusable="false"><circle cx="5" cy="5" r="5"/></svg>')
         choices_html = []
         for choice in _shuffled_choices(q, module, slide, qid):
             cid = choice.get("id", "")
@@ -757,19 +763,27 @@ def render_knowledge_check(slide: dict, course: dict, module: dict) -> str:
             choice_feedback = choice.get("feedback_incorrect") or choice.get("feedback") or ""
             choices_html.append(f'''
             <label class="quiz-choice" for="{esc(input_id)}">
-              <input id="{esc(input_id)}" type="{input_type}" name="{esc(qid)}" value="{esc(cid)}" data-correct="{'true' if choice.get('correct') else 'false'}" data-feedback="{esc(choice_feedback)}">
-              <span>{esc(choice.get("text"))}</span>
+              <input id="{esc(input_id)}" autocomplete="off" type="{input_type}" name="{esc(qid)}" value="{esc(cid)}" data-correct="{'true' if choice.get('correct') else 'false'}" data-feedback="{esc(choice_feedback)}">
+              <span class="quiz-choice__indicator" aria-hidden="true">{selection_glyph}</span>
+              <span class="quiz-choice__text">{esc(choice.get("text"))}</span>
+              <span class="quiz-choice__key" aria-hidden="true">
+                <svg class="quiz-choice__check" viewBox="0 0 11 8" focusable="false"><path d="M9.6 0 11 1.3 3.9 8 0 4.3 1.4 3l2.6 2.4L9.6 0Z"/></svg>
+                <svg class="quiz-choice__x" viewBox="0 0 10 10" focusable="false"><path d="M5 4.17 9.17 0 10 .83 5.83 5 10 9.17 9.17 10 5 5.83.83 10 0 9.17 4.17 5 0 .83.83 0Z"/></svg>
+              </span>
+              <span class="quiz-choice__result" data-quiz-choice-result></span>
             </label>''')
         questions_html.append(f'''
         <div class="quiz-card animate-in" data-question-id="{esc(qid)}" data-multiple="{'true' if multi else 'false'}"
+             data-correct-answer-label="{esc(ui(course, 'correct', 'Correct.'))}" data-incorrect-answer-label="{esc(ui(course, 'incorrect', 'Incorrect.'))}"
              data-correct-feedback="{esc(q.get("feedback_correct") or q.get("feedback") or ui(course, 'correct', 'Correct.'))}"
              data-incorrect-feedback="{esc(q.get("feedback_incorrect") or q.get("feedback") or ui(course, 'review_feedback', 'Review the feedback and try again.'))}">
-          <p class="quiz-question">{esc(q.get("prompt"))}</p>
-          <div class="quiz-choices">{"".join(choices_html)}
+          <p class="quiz-instruction" id="{esc(qid)}_instruction">{instruction}</p>
+          <p class="quiz-question" id="{esc(qid)}_prompt">{esc(q.get("prompt"))}</p>
+          <div class="quiz-choices" role="{'group' if multi else 'radiogroup'}" aria-labelledby="{esc(qid)}_prompt" aria-describedby="{esc(qid)}_instruction">{"".join(choices_html)}
           </div>
           <div class="quiz-actions">
             <button class="quiz-submit" type="button">{esc(submit_label)}</button>
-            <button class="quiz-retry" type="button">{esc(retry_label)}</button>
+            <button class="quiz-retry" type="button" hidden>{esc(retry_label)}</button>
           </div>
           <div class="quiz-feedback" aria-live="polite"></div>
         </div>''')
@@ -855,7 +869,7 @@ def render_course_complete(slide: dict, course: dict, module: dict) -> str:
     # not be changed by per-course course.json overrides. button_text
     # alone remains customizable via slide.survey.button_text (defaults
     # to "Share Feedback").
-    SURVEY_URL = "https://docs.google.com/forms/d/e/1FAIpQLSf-IDIuFSXbRk-nks90x7J_4-iiZ6vEvmmNQoVps3ySP6UFmg/viewform?usp=header"
+    SURVEY_URL = "https://opencomputeproject.github.io/ocp-academy-courses/feedback/"
     default_survey_body = (
         "Got a couple minutes to help us improve? Help us shape "
         "improvements and our future courses by sharing your feedback "
@@ -951,7 +965,7 @@ def render_module(course: dict, module_index: int) -> str:
         renderer = RENDERERS.get(slide["type"])
         if renderer is None:
             raise ValueError(f"Unknown slide type: {slide['type']}")
-        slides_html.append(renderer(slide, course, module))
+        slides_html.append(with_supplements(renderer(slide, course, module),slide))
         audio = slide.get("audio") or {}
         wav = audio.get("wav_file")
         if wav and slide.get("narration_enabled", True) and (slide.get("figure") or {}).get("role") != "original_video":
@@ -1168,7 +1182,7 @@ def render_module(course: dict, module_index: int) -> str:
   }}
 
   document.addEventListener('keydown', (e) => {{
-    if (e.defaultPrevented || e.target.closest('input,textarea,select,button,a,[role="button"],.transcript-panel,.lightbox-overlay,[data-video-player]')) return;
+    if (e.defaultPrevented || e.target.closest('input,textarea,select,button,summary,a,[role="button"],.transcript-panel,.lightbox-overlay,[data-video-player]')) return;
     switch(e.key) {{
       case 'ArrowRight': case ' ': e.preventDefault(); nextSlide(); break;
       case 'ArrowLeft': e.preventDefault(); prevSlide(); break;
@@ -1188,7 +1202,7 @@ def render_module(course: dict, module_index: int) -> str:
   document.addEventListener('touchstart', (e) => {{ touchStartX = e.changedTouches[0].screenX; }}, {{ passive: true }});
   document.addEventListener('touchend', (e) => {{
     touchEndX = e.changedTouches[0].screenX;
-    if (e.target.closest('[data-video-player],.lightbox-overlay')) return;
+    if (e.target.closest('[data-video-player],.lightbox-overlay,.lesson-case')) return;
     const diff = touchStartX - touchEndX;
     if (Math.abs(diff) > 60) {{ if (diff > 0) nextSlide(); else prevSlide(); }}
   }}, {{ passive: true }});
@@ -1390,8 +1404,8 @@ def render_module(course: dict, module_index: int) -> str:
     var obj = {{ modules: [] }};
     try {{ if (data) obj = JSON.parse(data); }} catch(e) {{}}
     if (!obj || typeof obj !== 'object') obj = {{ modules: [] }};
-    if (!obj.modules) obj.modules = [];
-    if (!obj.quizzes) obj.quizzes = {{}};
+    if (!Array.isArray(obj.modules)) obj.modules = [];
+    if (!obj.quizzes || typeof obj.quizzes !== 'object' || Array.isArray(obj.quizzes)) obj.quizzes = {{}};
     return obj;
   }}
 
@@ -1430,7 +1444,7 @@ def render_module(course: dict, module_index: int) -> str:
 
   function saveQuizState(questionId, selected, isCorrect) {{
     var obj = getSuspendObject();
-    if (!obj.quizzes) obj.quizzes = {{}};
+    if (!obj.quizzes || typeof obj.quizzes !== 'object' || Array.isArray(obj.quizzes)) obj.quizzes = {{}};
     obj.quizzes[questionId] = {{
       module: {module_num},
       selected: selected,
@@ -1472,71 +1486,131 @@ def render_module(course: dict, module_index: int) -> str:
     SCORM.setValue('cmi.interactions.' + idx + '.latency', is2004 ? 'PT0S' : '00:00:00');
   }}
 
+  // Selection and correctness are separate. A disabled control must still show
+  // what the learner picked. The trailing result icon describes the answer key.
+  const submittedChoices = new Map();
+
+  function renderQuizAnswerState(card) {{
+    const selected = submittedChoices.get(card);
+    const submitted = !!selected;
+    card.classList.toggle('is-submitted', submitted);
+    card.querySelectorAll('.quiz-choice').forEach(row => {{
+      const input = row.querySelector('input');
+      const picked = submitted && selected.includes(input.value);
+      const correct = input.dataset.correct === 'true';
+      input.defaultChecked = picked;
+      input.checked = picked;
+      input.disabled = submitted;
+      row.classList.toggle('is-selected', picked);
+      row.classList.toggle('is-correct', submitted && correct);
+      row.classList.toggle('is-incorrect', submitted && !correct);
+      const result = row.querySelector('[data-quiz-choice-result]');
+      result.textContent = submitted ? (correct ? card.dataset.correctAnswerLabel : card.dataset.incorrectAnswerLabel) : '';
+    }});
+    card.querySelector('.quiz-submit').hidden = submitted;
+    card.querySelector('.quiz-retry').hidden = !submitted;
+  }}
+
   function applyQuizFeedback(card, isCorrect) {{
     if (card.dataset.matching === 'true') {{ matchingFeedback(card, isCorrect); return; }}
     const box = card.querySelector('.quiz-feedback');
-    if (!box) return;
     box.classList.remove('correct', 'incorrect');
     box.classList.add(isCorrect ? 'correct' : 'incorrect');
-    box.textContent = isCorrect
-      ? card.dataset.correctFeedback
+    const message = isCorrect ? card.dataset.correctFeedback
       : (selectedChoiceFeedback(card) || card.dataset.incorrectFeedback);
+    const label = document.createElement('strong');
+    label.textContent = isCorrect ? card.dataset.correctAnswerLabel : card.dataset.incorrectAnswerLabel;
+    box.replaceChildren(label, ' ' + message);
+  }}
+
+  // Only complete, valid responses can satisfy a gate. Never display an old
+  // verdict next to an empty or retired choice, or use the displayed order as an ID.
+  function showSubmission(card, values) {{
+    if (!Array.isArray(values) || !values.length || values.some(v => typeof v !== 'string')) return false;
+    const selected = [...new Set(values)].sort();
+    if (selected.length !== values.length) return false;
+    if (card.dataset.matching === 'true') {{
+      const selects = Array.from(card.querySelectorAll('select[data-prompt-id]'));
+      if (selected.length !== selects.length) return false;
+      const pairs = new Map(selected.map(v => v.split('[.]')));
+      if (selects.some(s => !pairs.get(s.dataset.promptId) ||
+          !Array.from(s.options).some(o => o.value === pairs.get(s.dataset.promptId)))) return false;
+      selects.forEach(s => {{ s.value = pairs.get(s.dataset.promptId); s.disabled = true; }});
+    }} else {{
+      const valid = new Set(Array.from(card.querySelectorAll('input'), input => input.value));
+      if (selected.some(id => !valid.has(id)) || (card.dataset.multiple !== 'true' && selected.length !== 1)) return false;
+      submittedChoices.set(card, selected);
+      renderQuizAnswerState(card);
+    }}
+    card.dataset.attempted = 'true';
+    applyQuizFeedback(card, sameArray(selected, correctChoiceIds(card)));
+    return true;
   }}
 
   function restoreQuizState() {{
-    var obj = getSuspendObject();
-    var quizzes = obj.quizzes || {{}};
+    const quizzes = getSuspendObject().quizzes || {{}};
     document.querySelectorAll('.quiz-card').forEach(card => {{
-      const qid = card.dataset.questionId;
-      const state = quizzes[qid];
-      if (!state || !state.attempted) return;
-      card.dataset.attempted = 'true';
-      (state.selected || []).forEach(value => {{
-        if (card.dataset.matching === 'true') {{
-          const parts = value.split('[.]');
-          const select = card.querySelector('select[data-prompt-id="' + CSS.escape(parts[0]) + '"]');
-          if (select) select.value = parts[1];
-          return;
-        }}
-        const input = card.querySelector('input[value="' + CSS.escape(value) + '"]');
-        if (input) input.checked = true;
-      }});
-      applyQuizFeedback(card, !!state.correct);
-      card.querySelectorAll('input,select').forEach(input => input.disabled = true);
+      const state = quizzes[card.dataset.questionId];
+      if (state && state.attempted && (state.module == null || Number(state.module) === {module_num})) {{
+        showSubmission(card, state.selected);
+      }}
     }});
   }}
+
+  // Browser history can restore form fields after initial script execution.
+  // Reassert submitted choices only, leaving unsubmitted drafts alone.
+  function refreshSubmittedChoices() {{
+    submittedChoices.forEach((values, card) => renderQuizAnswerState(card));
+  }}
+  window.addEventListener('pageshow', () => requestAnimationFrame(refreshSubmittedChoices));
+  window.addEventListener('academy:slide', refreshSubmittedChoices);
 
   function setupKnowledgeChecks() {{
     document.querySelectorAll('.quiz-card').forEach(card => {{
       const submit = card.querySelector('.quiz-submit');
       const retry = card.querySelector('.quiz-retry');
-      if (submit) submit.addEventListener('click', () => {{
+      const box = card.querySelector('.quiz-feedback');
+      function showFeedback() {{
+        const slide = card.closest('.slide');
+        requestAnimationFrame(() => {{
+          if (!slide.classList.contains('active')) return;
+          const bottom = document.querySelector('.controls').getBoundingClientRect().top - 12;
+          const extra = box.getBoundingClientRect().bottom - bottom;
+          const room = card.querySelector('.quiz-actions').getBoundingClientRect().top - 12;
+          if (extra > 0 && room > 0) slide.scrollBy(0, Math.min(extra, room));
+        }});
+      }}
+      submit.addEventListener('click', () => {{
+        if (card.dataset.attempted === 'true') return;
         const selected = selectedChoiceIds(card);
-        const correct = correctChoiceIds(card);
-        if (selected.length === 0) {{
-          applyQuizFeedback(card, false);
-          const box = card.querySelector('.quiz-feedback');
-          if (box) box.textContent = card.dataset.matching === 'true' ? 'Match every item, then submit.' : {json.dumps(select_answer, ensure_ascii=False)};
+        if (!showSubmission(card, selected)) {{
+          box.classList.add('incorrect');
+          box.textContent = card.dataset.matching === 'true' ? 'Match every item, then submit.' : {json.dumps(select_answer, ensure_ascii=False)};
+          showFeedback();
           return;
         }}
+        const correct = correctChoiceIds(card);
         const isCorrect = sameArray(selected, correct);
-        card.dataset.attempted = 'true';
-        const slide = card.closest('.slide');
-        if (slide) slide.classList.remove('quiz-needs-attempt');
-        applyQuizFeedback(card, isCorrect);
+        card.closest('.slide').classList.remove('quiz-needs-attempt');
         saveQuizState(card.dataset.questionId, selected, isCorrect);
         recordQuizInteraction(card.dataset.questionId, selected, correct, isCorrect);
-        card.querySelectorAll('input,select').forEach(input => input.disabled = true);
+        if (submit.hidden) retry.focus({{preventScroll:true}});
+        showFeedback();
       }});
-      if (retry) retry.addEventListener('click', () => {{
-        card.querySelectorAll('input,select').forEach(input => {{ input.disabled = false; if(input.tagName === 'SELECT') input.selectedIndex = 0; else input.checked = false; }});
-        delete card.dataset.attempted;
+      retry.addEventListener('click', () => {{
         clearQuizState(card.dataset.questionId);
-        const box = card.querySelector('.quiz-feedback');
-        if (box) {{
-          box.textContent = '';
-          box.classList.remove('correct', 'incorrect');
+        delete card.dataset.attempted;
+        if (card.dataset.matching === 'true') {{
+          card.querySelectorAll('select').forEach(s => {{s.disabled = false; s.selectedIndex = 0;}});
+        }} else {{
+          submittedChoices.delete(card);
+          renderQuizAnswerState(card);
         }}
+        box.textContent = '';
+        box.classList.remove('correct', 'incorrect');
+        card.querySelector('input,select')?.focus({{preventScroll:true}});
+        const slide = card.closest('.slide');
+        if (card.getBoundingClientRect().top < 84) slide.scrollBy(0,card.getBoundingClientRect().top - 84);
       }});
     }});
   }}

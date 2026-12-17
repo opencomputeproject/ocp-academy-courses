@@ -1,0 +1,111 @@
+struct Track{
+ vector<V> pts;vector<float> stations;float length=0;
+ Track(V p){pts.push_back(p);stations.push_back(0);}
+ Track& go(V p){length+=len(p-pts.back());pts.push_back(p);stations.push_back(length);return *this;}
+ Track& curve(V b,V c,V d,int steps=18){V a=pts.back();for(int j=1;j<=steps;j++)go(bez(a,b,c,d,j/float(steps)));return *this;}
+ V loc(float u)const{
+  float q=sat(u)*length;int idx=min((int)pts.size()-1,max(1,int(lower_bound(stations.begin(),stations.end(),q)-stations.begin())));
+  return mix(pts[idx-1],pts[idx],sat((q-stations[idx-1])/(stations[idx]-stations[idx-1]+1e-8f)));
+ }
+ void flow(Renderer& R,float phase,float radius,V col,float count=14,float power=1,float prog=1,float speed=1,bool rim=true)const{
+  if(prog<0)return;
+  V norm=Y;
+  for(int i=1;i<=count;i++){
+   float u=frac(phase*speed+i*.618033989f+sin(i*323.f)*.075f);if(u>prog)continue;
+   V a=loc(u),d=unit(loc(u+.001f)-loc(u-.001f));V x=unit(cross(d,abs(d.y)<.90f?Y:X)),y=cross(d,x);
+   float ang=i*5.26f;V n=cosf(ang)*x+sinf(ang)*y;
+   V p=a+n*radius*(rim?1.028f:r(i)*.75f);
+   float rr=radius*(.09f+.16f*r(i*719));
+   float f=power*(.7f+2.f*r(i*73))*s(0,.025,u)*s(1,.97,u);
+   R.line(p,p-d*radius*(.34f+1.65f*r(i*112)),col*f,rr);
+   R.dotglow(p,col*(f*.09f),rr*4);
+  }
+ }
+};
+void bolt(Renderer& R,V p,V axis,float radius,Mat mat=Mat(metal,.47),int detail=1){
+ R.rod(p,axis,radius,radius*.31f,mat,detail?14:8);
+ R.rod(p+axis*radius*.18f,axis,radius*.51f,radius*.09f,Mat(rubber,.04),6);
+ if(detail)R.rod(p-axis*.14f*radius,axis,radius*1.23f,radius*.17f,Mat(graph,.44),14);
+}
+void coupling(Renderer& R,V p,V axis,float rad, V col=O,int amount=30){
+ int k=0;for(auto [pos,w,l]:{array<float,3>{-1.3,1.1,.24},{-1.f,1.22,.38},{-.69,1.12,.24},{-.35,1.35,.49},{.21,1.31,.62},{.62,1.12,.24},{.83,1.18,.17},{1.16,1.1,.45},{1.51,1.02,.16}}){
+  V base=k==2||k==5?rubber:(k==4||k==6?silver:metal);
+  R.rod(p+axis*(pos*rad),axis,rad*w,rad*l,Mat(base,k==2?.12:.65,(k==2||k==5)?col*.7f:O),k==3?8:amount);
+  k++;
+ }
+}
+void fan(Renderer& R,V p,float rad,float theta,int detail,float hot=0){
+ int n=detail?56:24;V axis=Z;
+ auto pos=[&](float x,float y,float z){return p+V{x,y,z}*rad;};
+ auto circle=[&](float a,float r,float z){return pos(r*cosf(a),r*sinf(a),z);};
+ auto ring=[&](float r0,float z0,float r1,float z1,Mat mat){
+  for(int k=0;k<n;k++){
+   float u=tau*k/n,v=tau*(k+1)/n;
+   R.face(circle(u,r0,z0),circle(v,r0,z0),circle(v,r1,z1),circle(u,r1,z1),mat);
+  }
+ };
+ Mat frame(black,.23),edge(metal,.49);
+ for(int k:{-1,1}){
+  R.box(pos(0,k*.99,0),V{2.14,.15,.372}*rad,frame,rad*.032f);
+  R.box(pos(k*.99,0,0),V{.15,1.88,.372}*rad,frame,rad*.021f);
+  for(int j:{-1,1}){
+   V at=pos(.861*k,.861*j,.013);
+   R.box(at,V{.36,.366,.376}*rad,frame,rad*.044f);
+   bolt(R,at+Z*(.224f*rad),Z,.075f*rad,edge,detail);
+  }
+ }
+ ring(1.05,-.17,1.05,.172,frame);
+ ring(1.05,.172,.988,.20,edge);
+ ring(.988,.20,.929,.155,frame);
+ ring(.929,.155,.92,-.196,Mat(graph,.19,fire*(hot*.025f)));
+ ring(.978,.193,.986,.197,lit(mix(aqua,fire,hot)*.59f));
+ // curved blade sections
+ for(int k=0;k<9;k++){
+  float ang=theta+k*tau/9;
+  auto blade=[&](float u,float v){
+   float a=ang-.44f*u*u+.11f*u+(.81f-.268f*u)*v;
+   float rr=.235f+.658f*u+.03f*sinf(v*pi)*u;
+   return circle(a,rr,.167f*(v-.5f)+.08f*u*u+.03f*sinf(pi*v));
+  };
+  int steps=detail?8:3,wd=detail?3:1;
+  for(int j=0;j<steps;j++){
+   for(int q=0;q<wd;q++){
+    float a=float(j)/steps,b=float(j+1)/steps,c=float(q)/wd,d=float(q+1)/wd;
+    R.face(blade(a,c),blade(b,c),blade(b,d),blade(a,d),Mat(V{.035,.054,.084}*(.9f+.17f*r(k)),.295f,fire*(.014f*hot)));
+   }
+   if(detail)R.line(blade(float(j)/steps,1),blade(float(j+1)/steps,1),mix(mist,gold,hot)*.21f,rad*.004f);
+  }
+ }
+ R.rod(pos(0,0,-.218),Z,.254f*rad,.057f*rad,Mat(metal,.43),n);
+ R.rod(pos(0,0,-.25),Z,.216f*rad,.026f*rad,Mat(black,.22),n);
+ R.rod(p,Z,.293f*rad,.38f*rad,Mat(black,.31),n);
+ R.rod(pos(0,0,.204),Z,.257f*rad,.04f*rad,edge,n);
+ R.rod(pos(0,0,.228),Z,.223f*rad,.031f*rad,Mat(graph,.31),n);
+ if(detail){
+  R.rod(pos(0,0,.24),Z,.079f*rad,.04f*rad,Mat(silver,.58),18);
+  for(int j=0;j<3;j++)bolt(R,circle(tau*j/3,.158,.249),Z,rad*.022f,Mat(metal,.32),0);
+ }
+}
+void studio(Renderer& R,V center,float strength){
+ // Studio cyclorama with contact falloff
+ V e=R.eye;int w=R.W,h=R.H;
+ for(int y=0;y<h;y++){
+  V d=R.fwd+R.up*((R.tilt-y)/R.focal);
+  for(int x=0;x<w;x++){
+   V ray=d+R.rt*((x-R.shift)/R.focal);
+   if(ray.y>=-.0001)continue;
+   float dist=-e.y/ray.y;
+   V p=e+ray*dist;
+   V rel=p-center;
+   float shade=1/(1+1.85f*(sq(rel.x)+sq(rel.z)));
+   float dim=s(.05,4,dist);
+   V lights=mist*.028f+aqua*(.026f*gauss((rel.z+1.f)*1.27f));
+   float contact=1.f-.91f/(1+34*(sq(max(0.f,abs(rel.x)-.62f))+sq(max(0.f,abs(rel.z)-.465f))));
+   float n=hash32((int)floorf(p.x*8000)+(int)floorf(p.z*9000)*937u)&255;
+   V col=(V{.003,.007,.013}+lights*(.28f+shade*2.98f+strength*.5f))*contact*(.89f+.22f*n/255.f);
+   int idx=y*w+x;
+   R.beauty[idx]=mix(R.beauty[idx],col,s(24,4,dist));
+   R.depth[idx]=1/dist;
+  }
+ }
+}

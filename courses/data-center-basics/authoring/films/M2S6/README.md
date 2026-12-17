@@ -1,0 +1,5 @@
+# M2S6 · What supplies the load during transfer?
+
+This functional model shows one conventional UPS arrangement. Source selection and upstream distribution share a cabinet in the illustration. All designs and times are illustrative. The signal bars show which path is supplying power. Energy storage becomes active at the example supply loss at 9.37 seconds. Generator startup, readiness and selection remain separate. The downstream equipment stays lit. An actual transfer depends on equipment, controls, capacity, fuel and maintenance. The scene omits intermediate equipment and electrical design details.
+
+The local First Snow second-cut engine provides the 3D camera and primitives. The tower, generator, switchgear, UPS, load, timing and paths are new. Edit sequence.h, labels.json and timeline.json. On the original Mac run `python3 render.py` with Apple Clang, Pillow, FFmpeg and Inter Variable. Set FF and INTER_FONT to override the defaults. The script verifies the English WAV and script hashes, then writes the silent H.264 master and JPEG poster. Render at 30 fps and hold the closing state for learner review.
