@@ -1,25 +1,30 @@
 # OCP NVMe SSD Qualification and Operations
 
-This 48-minute OCP Academy course follows a datacenter NVMe SSD from qualification through fleet operations. The three narrated modules include 30 slides, six teaching animations synchronized to narration, and six knowledge-check questions.
+**Academy beta.** The specification authors have not vetted this independent learning guide. The published specification governs requirements. Use your existing supplier process to validate a device. The certificate records course completion only.
 
-| Module | What learners practice | Estimated time |
+In this [18-minute course](https://academy.opencompute.org/learn/courses/104/ocp-nvme-ssd-qualification-and-operations/lessons), two drives arrive with different factory settings. Can both meet the same customer’s requirements? Start with the five-minute introduction. Two further cases explore a slow read and a proposed firmware update.
+
+| Tracked entry | What learners do | Estimate |
 | --- | --- | ---: |
-| 1. Qualifying a Drive Against v2.8 | Apply requirements and customer profiles, design a repeatable test, and revise a qualification plan using the cited v2.8 delta lesson. | 15 min |
-| 2. Health, Latency, and Recovery | Interpret health and tail-latency telemetry, trace a simulated Admin timeout using Admin Command History, and verify recovery. | 17 min |
-| 3. Firmware Change and Device Security | Review firmware activation, verify device trust and access controls, and use evidence to make a rollout decision. | 15 min |
+| Course Home | Find the modules and Academy feedback channel. | 1 min |
+| 1. Qualifying a Drive Against v2.8 | Read a customer profile row by row. Compare the Admin Command History and telemetry requirements with v2.7. | 5 min |
+| 2. Health, Latency, and Recovery | Separate host delay from device latency. Find a command in a simulated history log, preserve the evidence and interpret selected recovery checks. | 7 min |
+| 3. Firmware Change and Device Security | Follow an update through activation. Compare signed measurements, check rollback protection and distinguish two sanitization outcomes. | 5 min |
 
-The overall estimate includes Course Home orientation. The package has four tracked SCORM 1.2 entries in syllabus order, starting with Course Home. [Published course](https://academy.opencompute.org/learn/courses/104/ocp-nvme-ssd-qualification-and-operations/lessons)
+The 24 slides include six narrated 3D films and six questions. The estimate includes reading and practice. Optional Summit viewing adds time. The release retains the four SCORM 1.2 entry identifiers, titles, order and launch paths. Individual slide positions changed and the new questions use separate identifiers.
 
-## Sources
+## Review and feedback
 
-The course cites the final [Datacenter NVMe SSD Specification v2.8](https://www.opencompute.org/wp-content/uploads/2026/12/Datacenter-NVMe-SSD-Specification-v2.8-FINAL.pdf) for requirements and the [v2.7 specification](https://www.opencompute.org/documents/datacenter-nvme-ssd-specification-v2-7-final-pdf-1/) for comparisons. Timestamped excerpts from the [2026 OCP Global Summit Storage track](https://www.opencompute.org/events/ocp-summit/2026-ocp-global-summit/recorded-content/) illustrate qualification, fleet telemetry, and Admin Command History. The recordings open at the cited timestamps.
+- [Original course audit](review/original-audit.md) identifies risks in the earlier examples, films and explanations.
+- [Slide-by-slide worksheet](review/rebuilt-check.md) maps claims and answer keys to [v2.8](https://www.opencompute.org/wp-content/uploads/2026/12/Datacenter-NVMe-SSD-Specification-v2.8-FINAL.pdf) and [v2.7](https://www.opencompute.org/documents/datacenter-nvme-ssd-specification-v2-7-final-pdf-1/). The course excludes the data-loss procedure with a conflicting log identifier on page 43.
+- [Summit recording notes](review/summit.md) explain the three time links. The October sessions precede the final November text.
+- [Film contact sheet](animations/proof/films.jpg) and [timing checks](animations/proof/validation.json) show the six sequences and their alignment with the narration.
+
+Please send [course feedback to Academy](https://opencomputeproject.github.io/ocp-academy-courses/feedback/) or [open a course issue](https://github.com/opencomputeproject/ocp-academy-courses/issues/new). Include the module and slide, the wording in question and a page or requirement ID when available. Leave out private device logs and customer data.
 
 ## Editable source
 
-- [Course definition](course.json) contains the slides, references, troubleshooting exercise, glossary, and knowledge checks.
-- `audio/module*/` contains the narration scripts.
-- `animations/` contains the editable browser scenes and their narration cues. `figures/` contains the six rendered teaching videos and poster frames used by the course.
-- [Catalog metadata](lms-catalog.md), [poster source](poster.json), and [catalog poster](thumbnail.png) are separate from the tracked course content.
+[Course data](course.json) includes the slide text, cases, citations, glossary, transcripts and assessments. Narration scripts are in `audio/module*/`. [Film source and instructions](animations/README.md) accompany the finished films and poster frames in `figures/`. [Catalog copy](lms-catalog.md), [poster source](poster.json) and the [800 × 400 catalog image](thumbnail.png) are separate from the SCORM runtime.
 
 ## Build
 

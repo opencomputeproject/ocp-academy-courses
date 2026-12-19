@@ -2,19 +2,19 @@
 OCP NVMe SSD Qualification and Operations
 
 **Short Description**\
-Qualify OCP NVMe SSDs against v2.8, interpret fleet logs, and verify recovery, firmware, and security.
+Learn to read OCP v2.8 through a drive profile, a simulated timeout and a firmware change.
 
 **Long Description**
 
-Build a testable qualification plan from the OCP Datacenter NVMe SSD Specification v2.8. Read fleet health and latency signals, trace an Admin timeout, and build the evidence required to verify recovery and a controlled firmware change.
+Academy beta. The specification authors have not vetted this course. New to storage? Start with a five-minute guide to one drive and its factory settings. Two further cases explore a slow read and a firmware change. Use the published specification for requirements and your existing supplier process for validation. Course completion records learning only. Please send course questions and corrections to OCP Academy through Share Feedback.
 
-**Overall duration: 48 minutes**
+**Overall duration: 18 minutes**
 
-**Module 1: Qualifying a Drive Against v2.8 — 15 minutes.**\
-Turn specification requirements, customer settings, and v2.8 changes into a drive qualification plan.
+**Module 1: Qualifying a Drive Against v2.8 — 5 minutes.**\
+Find the right requirement for a new drive and spot two changes from v2.7.
 
-**Module 2: Health, Latency, and Recovery — 17 minutes.**\
-Use health and latency telemetry to investigate a stall, trace an Admin timeout, and verify recovery.
+**Module 2: Health, Latency, and Recovery — 7 minutes.**\
+Read health and latency logs, work through an Admin timeout and check the limits of recovery evidence.
 
-**Module 3: Firmware Change and Device Security — 15 minutes.**\
-Verify a firmware change and the controls that protect device trust, access, and retirement.
+**Module 3: Firmware Change and Device Security — 5 minutes.**\
+Follow a firmware image from download to activation and compare device measurements with a trusted reference.
