@@ -13,6 +13,7 @@ runtime assets. Module selection does not mutate course.json or other modules.
 
 from __future__ import annotations
 import argparse
+import hashlib
 import json
 import os
 import shlex
@@ -266,6 +267,79 @@ def iter_module_slides(
             yield mod, slide
 
 
+def check_retained_narration(course, root, work_dir, args):
+    """Block mixed-model partial updates before resolving credentials or charging."""
+    if args.allow_mixed_narration:
+        return
+    retained = []
+    updating = 0
+    for mod, slide in iter_module_slides(course, None, None):
+        audio = slide.get("audio") or {}
+        if (slide.get("type") != "knowledge_check" and
+                (not slide.get("narration_enabled", True) or
+                 (slide.get("figure") or {}).get("role") == "original_video")):
+            continue
+        wav = root / audio["wav_file"] if audio.get("wav_file") else None
+        delivery = root / audio["delivery_file"] if audio.get("delivery_file") else None
+        selected = ((not args.module or args.module == mod.get("id")) and
+                    (not args.slide or args.slide == slide.get("id")))
+        if (selected and not audio.get("generation_hook") and wav and
+                audio.get("script_file") and (args.force or not wav.exists())):
+            updating += 1
+        elif wav and wav.is_file():
+            retained.append(wav)
+        elif delivery and delivery.is_file():
+            retained.append(delivery)
+    if not updating or not retained:
+        return
+    hashes = {}
+    # The repository build wrapper runs caption-timed generation before
+    # this script. Count its retained WAVs, but never regenerate them here.
+    receipts = list(work_dir.glob("*/receipt.json"))
+    slug = course.get("course_slug")
+    if isinstance(slug, str) and slug not in ("", ".", "..") and Path(slug).name == slug:
+        timed = Path(__file__).resolve().parents[3] / "build" / "_caption-narration" / slug
+        receipts.extend(timed.glob("*/timed-receipt.json"))
+    for path in receipts:
+        try:
+            receipt = json.loads(path.read_text())
+            if isinstance(receipt, dict) and isinstance(receipt.get("output_sha256"), str):
+                hashes[receipt["output_sha256"]] = receipt.get("model_id")
+        except (OSError, ValueError):
+            continue
+    # An MP3 alone is not provenance. Validate its bytes against the encode
+    # receipt, then trace that receipt's master hash to a synthesis receipt.
+    report_path = getattr(args, "delivery_report", None) or work_dir / "delivery.json"
+    if report_path.is_file():
+        try:
+            report = json.loads(report_path.read_text())
+        except (OSError, ValueError):
+            report = {}
+        clips = report.get("clips") if isinstance(report, dict) else None
+        for clip in clips if isinstance(clips, list) else []:
+            if not isinstance(clip, dict):
+                continue
+            master, encoded = clip.get("master_sha256"), clip.get("delivery_sha256")
+            if isinstance(master, str) and isinstance(encoded, str) and master in hashes:
+                hashes[encoded] = hashes[master]
+    counts = {}
+    for recording in retained:
+        model = hashes.get(hashlib.sha256(recording.read_bytes()).hexdigest())
+        if model != "eleven_v4":
+            label = model if isinstance(model, str) and model else "unverified"
+            counts[label] = counts.get(label, 0) + 1
+    if counts:
+        detail = ", ".join(f"{n} {name}" for name, n in sorted(counts.items()))
+        raise SystemExit(
+            f"Narration consistency check: {updating} new eleven_v4 clip(s); "
+            f"retained recordings: {detail}. Check --audio-work-dir for matching receipts. "
+            "Ask the user: Rerecord the entire language edition with Eleven v4 for consistent "
+            "sound (additional credits), or update just the selected clips and keep the others? "
+            "After approval use a full-course --force or, for partial consent only, "
+            "--allow-mixed-narration. No audio generated."
+        )
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("course_json", type=Path)
@@ -287,6 +361,8 @@ def main():
         ),
     )
     p.add_argument("--force", action="store_true", help="re-synth even if .wav exists")
+    p.add_argument("--allow-mixed-narration", action="store_true",
+                   help="User explicitly accepted older or unverified recordings for this update")
     p.add_argument(
         "--allow-local-fallback-for-partial",
         action="store_true",
@@ -297,6 +373,8 @@ def main():
     )
     p.add_argument("--audio-work-dir", type=Path,
                    help="native v4 masters and pacing receipts (default: <course>/_narration_work)")
+    p.add_argument("--delivery-report", type=Path,
+                   help="encode_delivery_audio.py receipt for retained MP3s (default: <audio-work-dir>/delivery.json)")
     args = p.parse_args()
 
     course = json.loads(args.course_json.read_text())
@@ -311,10 +389,15 @@ def main():
         p.exit(2, str(error)+'\nResolve the decision with audio_delivery_defaults.py before synthesis.\n')
     out_dir = args.course_json.resolve().parent
     work_dir = (args.audio_work_dir or out_dir / "_narration_work").resolve()
+    check_retained_narration(course, out_dir, work_dir, args)
     plans = {}
     jobs = []
     errors: list[str] = []
     for mod, slide in iter_module_slides(course, args.module, args.slide):
+        if (slide.get("type") != "knowledge_check" and
+                (not slide.get("narration_enabled", True) or
+                 (slide.get("figure") or {}).get("role") == "original_video")):
+            continue
         key = id(mod)
         if key not in plans:
             effective = {**course, "narration": {
