@@ -9,6 +9,20 @@
   "index_footer_line": "Open Compute Project 고대역폭 플래시 아키텍처 사양 v0.7.0을 기반으로 합니다.",
   "target_duration_minutes": 37,
   "audience_level": "intermediate",
+  "scorm": {
+    "version": "1.2",
+    "organization": "multi-sco",
+    "include_home_sco": true,
+    "expected_sco_count": 4
+  },
+  "index_module_links": false,
+  "index_show_module_status": false,
+  "index_start": {
+    "enabled": true,
+    "label": "모듈 1 시작",
+    "navigation": "direct"
+  },
+  "index_navigation_instruction": "왼쪽 사이드바의 강의 계획서에서 원하는 모듈을 선택하세요.",
   "brand": {
     "primary_color": "#8DC63F",
     "primary_color_dark": "#6FA030",
@@ -33,29 +47,29 @@
   "sources": [
     {
       "kind": "ocp_specification_pdf",
-      "title": "OCP HBF 아키텍처 사양 v0.7.0",
+      "title": "OCP HBF Architecture Specification v0.7.0",
       "url": "https://www.opencompute.org/documents/ocp-hbf-architecture-specification-v0-7-0-final-pdf"
     },
     {
       "kind": "ocp_project_site",
-      "title": "OCP Storage 프로젝트",
+      "title": "OCP Storage Project",
       "url": "https://www.opencompute.org/community/storage"
     },
     {
       "kind": "industry_announcement",
-      "title": "SK hynix: FMS 2026의 HBF",
+      "title": "SK hynix: HBF at FMS 2026",
       "url": "https://news.skhynix.com/en/hbf-at-fms-2026/"
     },
     {
       "kind": "industry_context",
-      "title": "Sandisk: 메모리 장벽을 넘어, AI용 고대역폭 플래시의 내부",
+      "title": "Sandisk: Scaling Beyond the Wall: Inside High Bandwidth Flash for AI",
       "url": "https://www.sandisk.com/company/newsroom/blogs/2025/scaling-beyond-the-wall-inside-sandisks-high-bandwidth-flash-for-ai"
     },
     {
       "kind": "industry_fact_sheet",
-      "title": "Sandisk HBF 팩트 시트",
+      "title": "Sandisk HBF Fact Sheet",
       "url": "https://documents.sandisk.com/content/dam/asset-library/en_us/assets/public/sandisk/collateral/company/Sandisk-HBF-Fact-Sheet.pdf",
-      "usage_note": "배경 설명에만 사용되며, 이 과정은 해당 팩트 시트를 직접 인용하지 않습니다."
+      "usage_note": "Background context only; the course does not directly quote this fact sheet."
     }
   ],
   "term_glossary": [
@@ -77,7 +91,7 @@
     {
       "id": "kv_cache",
       "term": "KV 캐시",
-      "tooltip": "자동 회귀 디코딩을 가속하기 위해 이전 토큰과 계층에서 유지하는 키-값 텐서입니다."
+      "tooltip": "키와 값의 캐시입니다. 다음 토큰을 생성할 때 이전 토큰의 계산 결과를 다시 쓸 수 있도록 저장합니다."
     },
     {
       "id": "base_die",
@@ -87,12 +101,16 @@
     {
       "id": "core_die",
       "term": "코어 다이",
-      "tooltip": "HBF 베이스 다이 위에 쌓이는 NAND 다이 스택입니다."
+      "tooltip": "베이스 다이 위에 쌓인 NAND 다이 전체입니다. 이 등급 3 예시에서는 다이 16개를 사용합니다."
     },
     {
       "id": "tsv",
       "term": "TSV",
-      "tooltip": "실리콘 관통 전극: 적층된 다이를 수직으로 연결하는 전기적 접속입니다."
+      "tooltip": "실리콘 관통 전극: 적층된 다이를 수직으로 연결하는 전기적 접속입니다.",
+      "aliases": [
+        "TSVs",
+        "T S Vs"
+      ]
     },
     {
       "id": "ucie",
@@ -102,7 +120,10 @@
     {
       "id": "axi",
       "term": "AXI",
-      "tooltip": "Advanced eXtensible Interface: HBF UCIe 스트리밍 링크에서 전달되는 AMBA 트랜잭션 프로토콜입니다."
+      "tooltip": "Advanced eXtensible Interface: HBF UCIe 스트리밍 링크에서 전달되는 AMBA 트랜잭션 프로토콜입니다.",
+      "aliases": [
+        "A X I"
+      ]
     },
     {
       "id": "scratchpad",
@@ -112,7 +133,11 @@
     {
       "id": "moe",
       "term": "MoE",
-      "tooltip": "전문가 혼합: 각 입력 또는 토큰마다 선택된 전문가 서브네트워크를 활성화하는 모델 아키텍처입니다."
+      "tooltip": "전문가 혼합: 각 입력 또는 토큰마다 선택된 전문가 서브네트워크를 활성화하는 모델 아키텍처입니다.",
+      "aliases": [
+        "전문가 혼합",
+        "Mixture of Experts"
+      ]
     }
   ],
   "modules": [
@@ -120,7 +145,7 @@
       "id": 1,
       "slug": "why-ai-needs-hbf",
       "title": "AI에 새로운 메모리 계층이 필요한 이유",
-      "subtitle": "메모리 장벽, SSD-HBF-HBM 계층, 그리고 개방형 OCP 성능 범위",
+      "subtitle": "고속 메모리와 SSD가 있는데 왜 AI 프로세서 옆에 플래시를 더 둘까요?",
       "module_badge_text": "모듈 1",
       "next_module_title": "HBF가 용량을 xPU에 연결하는 방식",
       "slides": [
@@ -129,27 +154,37 @@
           "type": "title",
           "slug": "course_title",
           "title": "고대역폭 플래시",
-          "subtitle": "SSD 용량과 HBM 성능의 간극 연결",
+          "subtitle": "SSD 용량과 HBM 성능의 연결",
           "module_number": 1,
           "version_chip": "OCP HBF v0.7.0 · 2026년 8월",
           "audio": {
             "script_file": "audio/module1/slide_01_course_title.txt",
             "wav_file": "audio/module1/slide_01_course_title.wav",
-            "approved": true
+            "approved": true,
+            "delivery_file": "audio/module1/slide_01_course_title.mp3"
           },
           "source_refs": [
             {
               "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
               "page": 1
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 13
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 128
             }
-          ]
+          ],
+          "transcript": "‘고대역폭 플래시: SSD 용량과 HBM 성능의 연결’ 과정에 오신 것을 환영합니다.\n\n언어 모델로 대화 서비스를 운영한다고 가정해 보세요. 가속기 메모리에 모델 가중치가 다 들어가고, 처음 몇 건의 대화도 순조롭습니다. 그런데 접속자가 늘고 대화가 길어지자 메모리가 부족해집니다. 모델은 그대로인데 무엇이 달라진 걸까요?\n\n이 질문에서 출발해 고대역폭 플래시, 즉 HBF와 오픈 컴퓨트 프로젝트가 정의한 개방형 아키텍처를 살펴보겠습니다."
         },
         {
           "id": 2,
           "type": "course_overview",
           "slug": "course_overview",
-          "title": "AI의 압박에서 HBF 배포까지",
-          "subtitle": "세 개 모듈을 통해 시스템 요구사항을 하드웨어-소프트웨어 계약과 연결합니다.",
+          "title": "모델 데이터는 어디에 둘까요?",
+          "subtitle": "메모리 계층별로 데이터를 배치하고, 플래시까지 요청을 추적한 뒤 모델 서빙 방안을 시험합니다.",
           "modules_listed": [
             "AI에 새로운 메모리 계층이 필요한 이유",
             "HBF가 용량을 xPU에 연결하는 방식",
@@ -166,253 +201,21 @@
             },
             {
               "icon": "📄",
-              "text": "OCP HBF 사양 v0.7.0",
-              "url": "https://www.opencompute.org/documents/ocp-hbf-architecture-specification-v0-7-0-final-pdf"
+              "text": "OCP HBF 사양 · pp. 13–16",
+              "url": "https://www.opencompute.org/documents/ocp-hbf-architecture-specification-v0-7-0-final-pdf#page=13"
             }
           ],
           "audio": {
             "script_file": "audio/module1/slide_02_course_overview.txt",
             "wav_file": "audio/module1/slide_02_course_overview.wav",
-            "approved": true
+            "approved": true,
+            "delivery_file": "audio/module1/slide_02_course_overview.mp3"
           },
           "source_refs": [
             {
               "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
               "page": 13
             },
-            {
-              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
-              "page": 125
-            }
-          ]
-        },
-        {
-          "id": 3,
-          "type": "content_two_column",
-          "slug": "ai_memory_wall",
-          "section_label": "AI 인프라",
-          "title": "AI의 성장으로 데이터 이동이 병목이 되다",
-          "subtitle": "컴퓨팅 수요와 함께 모델 가중치와 KV 캐시도 증가합니다.",
-          "bullets": [
-            {
-              "bold_lead": "컴퓨팅이 데이터 공급을 앞지름",
-              "text": "메모리가 필요한 속도로 데이터를 공급하지 못하면 가속기가 대기하게 됩니다."
-            },
-            {
-              "bold_lead": "추론이 작업 세트를 확장",
-              "text": "더 큰 모델, 더 긴 컨텍스트, 더 많은 사용자는 가중치와 KV 캐시 트래픽을 증가시킵니다."
-            },
-            {
-              "bold_lead": "용량이 시스템 규모를 결정",
-              "text": "연결된 HBM을 늘리기 위해 GPU를 추가하면 컴퓨팅 자원과 전력이 낭비될 수 있습니다."
-            },
-            {
-              "bold_lead": "새로운 xPU 인접 경로",
-              "text": "HBF는 넓은 병렬 읽기 접근을 통해 고용량 NAND를 가속기 가까이에 배치합니다."
-            }
-          ],
-          "figure": {
-            "path": "figures/m1_memory_wall.mp4",
-            "media_type": "video",
-            "poster": "figures/m1_memory_wall_poster.png",
-            "alt": "컴퓨팅 수요, 모델 가중치, KV 캐시가 HBM과 SSD의 2계층 경로를 넘어서는 과정과 HBF가 xPU 가까이에 고용량 경로를 여는 모습을 보여 주는 애니메이션입니다.",
-            "caption": "모델 상태가 로컬 메모리 계층보다 빠르게 증가하면서 메모리 장벽은 데이터 이동 문제로 바뀝니다.",
-            "source": "custom",
-            "autoplay": true,
-            "loop": true,
-            "muted": true
-          },
-          "term_refs": [
-            "hbf",
-            "hbm",
-            "xpu",
-            "kv_cache"
-          ],
-          "reference_links": [
-            {
-              "label": "Sandisk HBF 기술 배경",
-              "url": "https://www.sandisk.com/company/newsroom/blogs/2025/scaling-beyond-the-wall-inside-sandisks-high-bandwidth-flash-for-ai"
-            }
-          ],
-          "audio": {
-            "script_file": "audio/module1/slide_03_ai_memory_wall.txt",
-            "wav_file": "audio/module1/slide_03_ai_memory_wall.wav",
-            "approved": true
-          },
-          "source_refs": [
-            {
-              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
-              "page": 12
-            },
-            {
-              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
-              "page": 13
-            },
-            {
-              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
-              "page": 128
-            }
-          ]
-        },
-        {
-          "id": 4,
-          "type": "content_two_column",
-          "slug": "hbf_between_hbm_ssd",
-          "section_label": "계층형 메모리",
-          "title": "HBF는 HBM과 SSD 사이의 간극을 채웁니다",
-          "subtitle": "각 계층은 협력하며, HBF가 어느 한쪽을 완전히 대체하지는 않습니다.",
-          "bullets": [
-            {
-              "bold_lead": "HBM",
-              "text": "지연 시간에 가장 민감한 가속기 작업 세트를 위한 초고속 적층형 DRAM입니다."
-            },
-            {
-              "bold_lead": "HBF",
-              "text": "xPU 가까이에 위치한 NAND 기반의 비일관성 읽기 최적화 용량입니다."
-            },
-            {
-              "bold_lead": "SSD",
-              "text": "영구 데이터의 기준 사본을 유지하는 내구성 높은 고용량 스토리지입니다."
-            },
-            {
-              "bold_lead": "시스템 배치 패턴",
-              "text": "자주 사용하는 작업 데이터는 HBM에, 대규모 읽기 중심 AI 데이터는 HBF에, 영구 사본은 SSD에 배치합니다."
-            }
-          ],
-          "figure": {
-            "path": "figures/hbf_tier_map.svg",
-            "alt": "컴퓨팅에 가장 가까운 HBM, 고용량 온패키지 계층인 HBF, 영구 스토리지인 SSD로 구성된 3계층 AI 메모리 구조입니다.",
-            "caption": "HBF는 작업 메모리와 영구 스토리지 사이에 관리형 계층을 추가합니다.",
-            "source": "custom"
-          },
-          "audio": {
-            "script_file": "audio/module1/slide_04_hbf_between_hbm_ssd.txt",
-            "wav_file": "audio/module1/slide_04_hbf_between_hbm_ssd.wav",
-            "approved": true
-          },
-          "source_refs": [
-            {
-              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
-              "page": 13
-            },
-            {
-              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
-              "page": 106
-            },
-            {
-              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
-              "page": 113
-            }
-          ]
-        },
-        {
-          "id": 5,
-          "type": "content_two_column",
-          "slug": "open_ocp_architecture",
-          "section_label": "개방형 생태계",
-          "title": "업계 제안에서 개방형 OCP 아키텍처로",
-          "subtitle": "공통 경계를 통해 프로세서, 메모리, 패키지, 소프트웨어 생태계가 함께 발전할 수 있습니다.",
-          "bullets": [
-            {
-              "bold_lead": "2025년 협업",
-              "text": "Sandisk와 SK hynix가 HBF 표준화 작업을 시작했습니다."
-            },
-            {
-              "bold_lead": "OCP 작업 흐름",
-              "text": "2026년 초 OCP Storage 프로젝트 아래에 전담 작업 그룹이 구성되었습니다."
-            },
-            {
-              "bold_lead": "개방형 사양",
-              "text": "버전 0.7.0은 인터페이스, 프로토콜, 전기, 패키징, 신뢰성, 소프트웨어, 보안 및 애플리케이션 경계를 정의합니다."
-            },
-            {
-              "bold_lead": "FMS 2026 이정표",
-              "text": "첫 번째 개방형 아키텍처 사양이 업계 행사와 함께 발표되었습니다."
-            }
-          ],
-          "figure": {
-            "path": "figures/ocp_hbf_timeline.svg",
-            "alt": "2025년 HBF 협업부터 OCP 작업 흐름, 2026년 8월 FMS에서의 버전 0.7.0 발표까지를 보여 주는 타임라인입니다.",
-            "caption": "개방형 작업 흐름은 장치 개념을 공통 통합 경계로 전환합니다.",
-            "source": "custom"
-          },
-          "reference_links": [
-            {
-              "label": "OCP HBF v0.7.0",
-              "url": "https://www.opencompute.org/documents/ocp-hbf-architecture-specification-v0-7-0-final-pdf"
-            },
-            {
-              "label": "OCP Storage 프로젝트",
-              "url": "https://www.opencompute.org/community/storage"
-            },
-            {
-              "label": "FMS 2026 SK Hynix 발표",
-              "url": "https://news.skhynix.com/en/hbf-at-fms-2026/"
-            }
-          ],
-          "audio": {
-            "script_file": "audio/module1/slide_05_open_ocp_architecture.txt",
-            "wav_file": "audio/module1/slide_05_open_ocp_architecture.wav",
-            "approved": true
-          },
-          "source_refs": [
-            {
-              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
-              "page": 2
-            },
-            {
-              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
-              "page": 12
-            },
-            {
-              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
-              "page": 13
-            }
-          ]
-        },
-        {
-          "id": 6,
-          "type": "content_table",
-          "slug": "performance_envelope",
-          "section_label": "사양 목표",
-          "title": "v0.7.0 성능 범위",
-          "subtitle": "등급 1은 채널당 48 GB/s인 호스트 채널 8개로 최대 384 GB/s를 제공합니다.",
-          "columns": [
-            "등급",
-            "UCIe 속도",
-            "최대 UCIe 모듈 수",
-            "최대 사용자 대역폭",
-            "최대 스택 높이"
-          ],
-          "rows": [
-            [
-              "1",
-              "8 GT/s",
-              "8",
-              "0.384 TB/s",
-              "8단"
-            ],
-            [
-              "2",
-              "16 GT/s",
-              "16",
-              "1.536 TB/s",
-              "16단"
-            ],
-            [
-              "3",
-              "32 GT/s",
-              "16",
-              "3.072 TB/s",
-              "16단"
-            ]
-          ],
-          "audio": {
-            "script_file": "audio/module1/slide_06_performance_envelope.txt",
-            "wav_file": "audio/module1/slide_06_performance_envelope.wav",
-            "approved": true
-          },
-          "source_refs": [
             {
               "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
               "page": 15
@@ -432,25 +235,244 @@
             {
               "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
               "page": 35
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 106
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 125
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 128
             }
-          ]
+          ],
+          "transcript": "AI 서비스의 메모리가 부족해지면 사용자는 어떤 변화를 느낄까요? 대화를 이어 갈 수 있는 길이가 짧아지기도 하고, 답변 도중에 다음 단어가 한참 뒤에 나오기도 합니다. 그 이유를 알아보기 위해 답변 하나를 만드는 데 필요한 데이터가 어디로 이동하는지 따라가 보겠습니다.\n\n모듈 1에서는 세 장치의 역할을 비교합니다. 고대역폭 메모리인 HBM에는 프로세서가 바로 써야 하는 데이터를 둡니다. 솔리드 스테이트 드라이브인 SSD에는 모델 사본을 안전하게 보관합니다. 고대역폭 플래시인 HBF를 쓰면 프로세서 가까이에 대용량 데이터를 둘 공간이 더 생깁니다.\n\n여기서는 이 프로세서를 xPU라고 부르겠습니다. 그래픽 프로세서일 수도 있고, 다른 종류의 가속기일 수도 있습니다.\n\n모듈 2에서는 프로세서가 보낸 요청이 플래시 메모리 스택에 도달하는 과정을 따라갑니다. 모듈 3에서는 여러 가지 모델 서빙 방식을 시험하고, 실제 서비스에 적용하기 전에 무엇을 측정할지 정합니다.\n\n이 과정은 오픈 컴퓨트 프로젝트의 HBF 아키텍처 사양 버전 0.7.0을 기준으로 합니다."
         },
         {
-          "id": 7,
-          "type": "takeaways",
-          "slug": "module1_summary",
-          "title": "HBF가 채우도록 설계된 간극",
-          "items": [
-            "AI 추론에서는 데이터 이동이 핵심 시스템 제약이 됩니다.",
-            "HBF는 xPU 가까이에 새로운 NAND 기반 계층을 추가하여 HBM과 SSD를 보완합니다.",
-            "OCP 사양은 특정 공급업체의 완성품이 아니라 개방형 통합 경계를 정의합니다.",
-            "512 GiB 용량 계산과 세 가지 대역폭 등급이 버전 0.7.0의 범위를 제시합니다.",
-            "여러 호스트 채널을 병렬로 사용해야 최대 대역폭을 낼 수 있습니다."
+          "id": 3,
+          "type": "content_diagram",
+          "slug": "ai_memory_wall",
+          "section_label": "AI 인프라",
+          "title": "대화가 길어지면 왜 메모리가 부족해질까요?",
+          "subtitle": "예시: 가중치와 KV 캐시에 쓸 수 있는 HBM은 80 GiB입니다.",
+          "figure": {
+            "path": "figures/m1_memory_wall.mp4",
+            "media_type": "video",
+            "poster": "figures/m1_memory_wall_poster.png",
+            "alt": "두 대화가 같은 모델 가중치를 공유합니다. KV 캐시가 커져 8 GiB 블록 하나가 HBM에 들어가지 않습니다. 프로세서 옆 HBF에서 가중치를 읽으면 HBM에 사용 중인 캐시를 둘 수 있습니다.",
+            "caption": "가중치는 64 GiB로 고정돼 있지만 캐시가 8 GiB에서 24 GiB로 커지면 필요한 용량은 72 GiB에서 88 GiB로 늘어납니다. HBM 용량은 80 GiB입니다.",
+            "source": "custom",
+            "autoplay": false,
+            "loop": false,
+            "muted": true,
+            "text_inventory": {
+              "sha256": "c7dd1cbbf7469762c63201af481e06efe91f1ecdee05c6029a38f30e7ca89c9b",
+              "entries": [
+                {
+                  "text": "모델 가중치",
+                  "at_seconds": 1.013
+                },
+                {
+                  "text": "학습으로 얻은 값",
+                  "at_seconds": 1.013
+                },
+                {
+                  "text": "하나의 모델, 여러 대화",
+                  "at_seconds": 4.32
+                },
+                {
+                  "text": "대화마다 다른 기록",
+                  "at_seconds": 7.309
+                },
+                {
+                  "text": "토큰",
+                  "at_seconds": 11.781
+                },
+                {
+                  "text": "길",
+                  "at_seconds": 11.781
+                },
+                {
+                  "text": "을",
+                  "at_seconds": 11.781
+                },
+                {
+                  "text": "알려",
+                  "at_seconds": 11.781
+                },
+                {
+                  "text": "줘",
+                  "at_seconds": 11.781
+                },
+                {
+                  "text": "키",
+                  "at_seconds": 17.339
+                },
+                {
+                  "text": "값",
+                  "at_seconds": 17.339
+                },
+                {
+                  "text": "이전 계산 결과 재사용",
+                  "at_seconds": 17.339
+                },
+                {
+                  "text": "KV 캐시",
+                  "at_seconds": 20.888
+                },
+                {
+                  "text": "더 긴 대화",
+                  "at_seconds": 25.426
+                },
+                {
+                  "text": "더 많은 사용자",
+                  "at_seconds": 27.469
+                },
+                {
+                  "text": "HBM",
+                  "at_seconds": 29.244
+                },
+                {
+                  "text": "사용 가능: 80 GiB",
+                  "at_seconds": 32.66
+                },
+                {
+                  "text": "블록 1개 = 8 GiB",
+                  "at_seconds": 34.431
+                },
+                {
+                  "text": "가중치",
+                  "at_seconds": 37.532
+                },
+                {
+                  "text": "64 GiB",
+                  "at_seconds": 37.532
+                },
+                {
+                  "text": "8 GiB",
+                  "at_seconds": 40.852
+                },
+                {
+                  "text": "8 GiB 여유",
+                  "at_seconds": 44.059
+                },
+                {
+                  "text": "72 GiB 사용",
+                  "at_seconds": 42.89
+                },
+                {
+                  "text": "24 GiB",
+                  "at_seconds": 46.857
+                },
+                {
+                  "text": "88 GiB 필요",
+                  "at_seconds": 53.064
+                },
+                {
+                  "text": "8 GiB 부족",
+                  "at_seconds": 53.19
+                },
+                {
+                  "text": "가속기를 더 추가할까?",
+                  "at_seconds": 59.539
+                },
+                {
+                  "text": "메모리 증가",
+                  "at_seconds": 61.643
+                },
+                {
+                  "text": "유휴 연산 자원",
+                  "at_seconds": 61.643
+                },
+                {
+                  "text": "SSD",
+                  "at_seconds": 67.779
+                },
+                {
+                  "text": "xPU",
+                  "at_seconds": 71.58
+                },
+                {
+                  "text": "저장 장치에서 가중치 읽기",
+                  "at_seconds": 66.284
+                },
+                {
+                  "text": "가중치 대기 중",
+                  "at_seconds": 71.58
+                },
+                {
+                  "text": "연산 준비 완료",
+                  "at_seconds": 76.599
+                },
+                {
+                  "text": "토큰 간격 증가",
+                  "at_seconds": 74.724
+                },
+                {
+                  "text": "메모리 장벽",
+                  "at_seconds": 80.46
+                },
+                {
+                  "text": "적층형 NAND 플래시",
+                  "at_seconds": 82.512
+                },
+                {
+                  "text": "HBF",
+                  "at_seconds": 82.563
+                },
+                {
+                  "text": "가중치 병렬 읽기",
+                  "at_seconds": 88.066
+                },
+                {
+                  "text": "사용 중인 캐시는 HBM에",
+                  "at_seconds": 91.194
+                },
+                {
+                  "text": "읽기를 제때 마칠 수 있을까?",
+                  "at_seconds": 96.239
+                },
+                {
+                  "text": "활성 캐시",
+                  "at_seconds": 96.239
+                },
+                {
+                  "text": "가중치는 그대로",
+                  "at_seconds": 47.403
+                },
+                {
+                  "text": "키와 값",
+                  "at_seconds": 15.505
+                }
+              ]
+            },
+            "sync_to_narration": true,
+            "duration_seconds": 97.43333333333334
+          },
+          "term_refs": [
+            "hbf",
+            "hbm",
+            "xpu",
+            "kv_cache"
+          ],
+          "reference_links": [
+            {
+              "label": "OCP HBF v0.7.0 · pp. 12–13, 15, 128",
+              "url": "https://www.opencompute.org/documents/ocp-hbf-architecture-specification-v0-7-0-final-pdf#page=12"
+            },
+            {
+              "label": "Sandisk HBF 기술 배경",
+              "url": "https://www.sandisk.com/company/newsroom/blogs/2025/scaling-beyond-the-wall-inside-sandisks-high-bandwidth-flash-for-ai"
+            }
           ],
           "audio": {
-            "script_file": "audio/module1/slide_07_module1_summary.txt",
-            "wav_file": "audio/module1/slide_07_module1_summary.wav",
-            "approved": true
+            "script_file": "audio/module1/slide_03_ai_memory_wall.txt",
+            "wav_file": "audio/module1/slide_03_ai_memory_wall.wav",
+            "approved": true,
+            "delivery_file": "audio/module1/slide_03_ai_memory_wall.mp3"
           },
           "source_refs": [
             {
@@ -459,87 +481,489 @@
             },
             {
               "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
-              "page": 16
+              "page": 13
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 15
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 128,
+              "note": "The 80 GiB HBM budget and workload are illustrative. Each block in the budget view represents 8 GiB. The hardware drawings do not specify device dimensions, layer counts or relative speeds."
+            },
+            {
+              "source": "Sandisk: Scaling Beyond the Wall: Inside High Bandwidth Flash for AI",
+              "url": "https://www.sandisk.com/company/newsroom/blogs/2025/scaling-beyond-the-wall-inside-sandisks-high-bandwidth-flash-for-ai"
             }
-          ]
+          ],
+          "transcript": "가중치는 모델이 학습을 통해 얻은 숫자입니다. 여러 대화가 같은 가중치를 공유하죠. 하지만 이미 처리한 토큰의 기록은 대화마다 따로 필요합니다. 토큰은 텍스트를 나눈 작은 단위로, 단어의 일부일 수도 있습니다.\n\n이 기록에는 키와 값이 들어 있습니다. 모델은 다음 토큰을 만들 때 이를 다시 쓸 수 있습니다. 이걸 키와 값을 저장하는 캐시, 줄여서 KV 캐시라고 합니다. 이 예에서는 대화가 길어지고 사용자가 늘수록 캐시가 커집니다.\n\n숫자로 살펴보죠. 다른 용도로 쓸 공간을 빼고 나면 가중치와 캐시에 쓸 수 있는 HBM이 80 GiB라고 가정해 봅시다. 가중치는 64 GiB를 차지합니다. 처음에 캐시는 8 GiB입니다. 총 72 GiB를 쓰고 8 GiB가 남습니다.\n\n이제 캐시가 24 GiB로 커집니다. 가중치는 그대로인데 필요한 공간은 총 88 GiB입니다. 8 GiB가 부족하죠. 모델 자체는 여전히 메모리에 다 들어가는데도 말입니다.\n\n이게 용량 문제입니다. 메모리를 늘리려고 가속기를 한 대 더 붙이면 연산 자원이 상당 부분 놀 수 있습니다. 이번에는 시간을 생각해 보죠. 가중치 일부를 솔리드 스테이트 드라이브, 즉 SSD로 옮겼다고 합시다. xPU가 토큰을 생성할 때마다 가중치를 기다려야 한다면 토큰 사이의 간격이 길어집니다. 연산할 준비는 끝났는데 데이터가 아직 오지 않은 겁니다. 이게 바로 메모리 장벽입니다.\n\nHBF는 적층형 NAND 플래시를 xPU 가까이에 둡니다. 독립된 채널을 통해 가중치의 서로 다른 부분을 병렬로 읽을 수 있습니다. 이렇게 하면 커지는 캐시를 위해 HBM에 여유 공간을 확보할 수 있죠. 다만 필요한 시점까지 읽기를 마칠 수 있는지는 확인해야 합니다.",
+          "media_focus": true,
+          "caption": "가중치 8 GiB를 옮기면 지금 필요한 공간만 확보됩니다. 다음 토큰이 들어오면 어떻게 될까요?"
+        },
+        {
+          "id": 4,
+          "type": "content_two_column",
+          "slug": "hbf_between_hbm_ssd",
+          "section_label": "계층형 메모리",
+          "title": "어떤 데이터 8 GiB를 옮길까요?",
+          "subtitle": "가중치와 캐시 중 어느 쪽을 옮겨도 확보하는 공간은 같지만, 읽고 쓰는 방식은 다릅니다.",
+          "bullets": [
+            {
+              "bold_lead": "HBM",
+              "text": "사용 중인 캐시를 빠른 작업 메모리에 둡니다. 모델은 답변을 생성하면서 캐시를 읽고 새 항목을 추가합니다."
+            },
+            {
+              "bold_lead": "HBF",
+              "text": "자주 읽고 거의 바꾸지 않는 가중치를 프로세서 옆의 적층형 NAND 플래시에 둡니다."
+            },
+            {
+              "bold_lead": "SSD",
+              "text": "정전 후에도 서비스를 복구할 수 있도록 모델 사본을 보관합니다."
+            }
+          ],
+          "figure": {
+            "path": "figures/hbf_tier_map.svg",
+            "alt": "xPU는 HBM의 활성 캐시를 사용하고, 자주 쓰는 가중치는 HBF에서 읽습니다. SSD에는 모델 사본을 보관합니다.",
+            "caption": "커지는 캐시는 HBM에 두고, 가중치 일부는 HBF에서 읽습니다. 복구용 모델 사본은 SSD에 남겨 둡니다.",
+            "source": "custom",
+            "text_inventory": {
+              "sha256": "67cc94c3b8e10796c91ac7eb6085efa247e5214a235b31e301a3676a744ca175",
+              "entries": [
+                {
+                  "text": "모델 서빙을 위한 데이터 배치 예시"
+                },
+                {
+                  "text": "xPU"
+                },
+                {
+                  "text": "연산"
+                },
+                {
+                  "text": "HBM"
+                },
+                {
+                  "text": "HBF"
+                },
+                {
+                  "text": "SSD"
+                },
+                {
+                  "text": "적층형 DRAM"
+                },
+                {
+                  "text": "짧은 지연 시간"
+                },
+                {
+                  "text": "상대적으로 작은 용량"
+                },
+                {
+                  "text": "휘발성"
+                },
+                {
+                  "text": "적층형 NAND"
+                },
+                {
+                  "text": "병렬 읽기"
+                },
+                {
+                  "text": "대용량"
+                },
+                {
+                  "text": "리프레시 관리"
+                },
+                {
+                  "text": "비휘발성 플래시"
+                },
+                {
+                  "text": "스토리지 인터페이스"
+                },
+                {
+                  "text": "장기 데이터 보존"
+                },
+                {
+                  "text": "복구 원본"
+                },
+                {
+                  "text": "활성 캐시"
+                },
+                {
+                  "text": "읽기 중심 가중치"
+                },
+                {
+                  "text": "모델 사본"
+                },
+                {
+                  "text": "높은 로컬 대역폭"
+                },
+                {
+                  "text": "큰 용량과 안정적인 보존"
+                },
+                {
+                  "text": "가중치가 HBF에 모두 들어가더라도 복구용 사본은 SSD에 보관합니다."
+                }
+              ]
+            }
+          },
+          "audio": {
+            "script_file": "audio/module1/slide_04_hbf_between_hbm_ssd.txt",
+            "wav_file": "audio/module1/slide_04_hbf_between_hbm_ssd.wav",
+            "approved": true,
+            "delivery_file": "audio/module1/slide_04_hbf_between_hbm_ssd.mp3"
+          },
+          "source_refs": [
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 15
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 106
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 113
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 128
+            }
+          ],
+          "reference_links": [
+            {
+              "label": "OCP HBF v0.7.0 · pp. 15, 106, 113, 128",
+              "url": "https://www.opencompute.org/documents/ocp-hbf-architecture-specification-v0-7-0-final-pdf#page=15"
+            }
+          ],
+          "transcript": "어떤 데이터 8 GiB를 옮기시겠습니까? 모델의 일부를 옮겨도, 캐시의 일부를 옮겨도 확보하는 공간은 같습니다. 차이는 그다음에 이 데이터를 어떻게 쓰느냐에 있습니다.\n\n지금 진행 중인 대화를 예로 들어 보죠. 모델은 토큰을 하나 만들 때마다 KV 캐시에 정보를 추가합니다. 그리고 바로 다음 단계에서 그 정보를 다시 사용합니다. 고대역폭 메모리인 HBM은 동적 메모리를 여러 층으로 쌓아 만든 장치입니다. 읽기와 쓰기 요청에 모두 빠르게 응답하므로 가장 자주 쓰는 캐시 항목을 두기에 적합합니다.\n\n이번에는 모델 가중치 한 묶음을 살펴보죠. 추론할 때 가중치는 한 번 불러와서 계속 읽습니다. 이런 접근 방식에는 고대역폭 플래시가 잘 맞습니다. HBF는 고밀도 NAND 플래시를 여러 층으로 쌓아 프로세서와 같은 패키지에 넣습니다. 한 번 읽는 데 걸리는 시간은 HBM보다 길지만, 많은 데이터를 병렬로 보낼 수 있습니다.\n\n그렇다면 SSD는 왜 필요할까요? 전원이 끊긴 상황을 생각해 보세요. 서비스를 복구하려면 모델을 다시 불러올 수 있는 안정적인 저장소가 필요합니다. HBF도 플래시를 쓰지만, 사양에서 저장 장치와 같은 수준의 데이터 보존을 보장하지는 않습니다.\n\n따라서 모델 원본은 SSD에, 사용 중인 캐시는 HBM에 두고 가중치 일부를 HBF로 옮겨 봅시다. 8 GiB를 옮기면 지금 모자란 만큼만 채울 수 있습니다. 대화가 더 길어질 것 같다면 공간을 조금 더 확보해야 합니다."
+        },
+        {
+          "id": 5,
+          "type": "content_two_column",
+          "slug": "open_ocp_architecture",
+          "section_label": "개방형 생태계",
+          "title": "개방형 HBF 사양은 무엇을 정할까요?",
+          "subtitle": "프로세서와 플래시 스택이 요청을 처리하려면 공통 규칙이 필요합니다.",
+          "bullets": [
+            {
+              "bold_lead": "2025년 협력 시작",
+              "text": "Sandisk와 SK하이닉스가 HBF 표준화에 착수했습니다."
+            },
+            {
+              "bold_lead": "2026년 2월",
+              "text": "OCP 스토리지 프로젝트에 HBF 전담 작업 그룹이 생겼습니다."
+            },
+            {
+              "bold_lead": "FMS 2026",
+              "text": "8월 행사에서 첫 개방형 HBF 사양을 발표했습니다."
+            },
+            {
+              "bold_lead": "버전 0.7.0",
+              "text": "호스트와 베이스 다이의 연결 방식, 요청 형식, 각자의 역할을 정의합니다."
+            }
+          ],
+          "figure": {
+            "path": "figures/ocp_hbf_timeline.svg",
+            "alt": "2025년 업계 협력, 2026년 2월 OCP 전담 작업 그룹 구성, 2026년 8월 FMS에서의 버전 0.7.0 발표를 시간순으로 보여 줍니다.",
+            "caption": "아키텍처는 부품 간 동작 방식을 정의합니다. 쓰기 내구성은 제품에 따라, 응답 시간은 워크로드에 따라 달라집니다.",
+            "source": "custom",
+            "text_inventory": {
+              "sha256": "700c29ad18ff7ce7b7daaa3f681dea25ccdb2e1d0d14055329f64de3a4a3f91d",
+              "entries": [
+                {
+                  "text": "아이디어에서 개방형 아키텍처까지"
+                },
+                {
+                  "text": "개방성"
+                },
+                {
+                  "text": "확장성과 효율성"
+                },
+                {
+                  "text": "생태계에 미치는 영향"
+                },
+                {
+                  "text": "2025년"
+                },
+                {
+                  "text": "2026년 2월"
+                },
+                {
+                  "text": "2026년 8월"
+                },
+                {
+                  "text": "업계 협력"
+                },
+                {
+                  "text": "공동 표준화"
+                },
+                {
+                  "text": "목표 수립"
+                },
+                {
+                  "text": "OCP 작업 그룹"
+                },
+                {
+                  "text": "스토리지 프로젝트에"
+                },
+                {
+                  "text": "HBF 전담 그룹 구성"
+                },
+                {
+                  "text": "FMS 2026"
+                },
+                {
+                  "text": "첫 개방형 아키텍처"
+                },
+                {
+                  "text": "사양 v0.7.0 발표"
+                },
+                {
+                  "text": "인터페이스 · 프로토콜 · 패키징 · 신뢰성 · 소프트웨어 · 응용 분야"
+                }
+              ]
+            }
+          },
+          "reference_links": [
+            {
+              "label": "OCP HBF v0.7.0 · pp. 12–13, 15, 18, 106",
+              "url": "https://www.opencompute.org/documents/ocp-hbf-architecture-specification-v0-7-0-final-pdf#page=12"
+            },
+            {
+              "label": "OCP 스토리지 프로젝트",
+              "url": "https://www.opencompute.org/community/storage"
+            },
+            {
+              "label": "FMS 2026 SK하이닉스 발표",
+              "url": "https://news.skhynix.com/en/hbf-at-fms-2026/"
+            }
+          ],
+          "audio": {
+            "script_file": "audio/module1/slide_05_open_ocp_architecture.txt",
+            "wav_file": "audio/module1/slide_05_open_ocp_architecture.wav",
+            "approved": true,
+            "delivery_file": "audio/module1/slide_05_open_ocp_architecture.mp3"
+          },
+          "source_refs": [
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 1
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 2
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 12
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 13
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 15
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 18
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 106
+            },
+            {
+              "source": "OCP Storage Project",
+              "url": "https://www.opencompute.org/community/storage"
+            },
+            {
+              "source": "SK hynix: HBF at FMS 2026",
+              "url": "https://news.skhynix.com/en/hbf-at-fms-2026/"
+            }
+          ],
+          "term_refs": [
+            "base_die"
+          ],
+          "transcript": "두 엔지니어링 팀이 있습니다. 한 팀은 가속기를 설계하고 다른 팀은 그 옆에 놓을 플래시 메모리 스택을 만듭니다. 데이터를 요청하고, 응답을 보내고, 오류를 알리는 방법을 두 팀이 어떻게 맞출 수 있을까요?\n\n바로 그 기준을 제시하는 것이 개방형 HBF 사양입니다. 업계의 협력은 2025년에 시작됐습니다. 2026년 2월에는 오픈 컴퓨트 프로젝트의 스토리지 프로젝트에 HBF 전담 작업 그룹이 생겼습니다. 같은 해 8월, 메모리와 스토리지의 미래를 다루는 FMS 행사에서 첫 개방형 아키텍처 사양이 발표됐습니다.\n\n버전 0.7.0은 프로세서와 NAND 플래시 스택 사이에서 요청을 처리하는 칩인 베이스 다이를 설명합니다. 각 부품을 어떻게 연결하고 요청을 어떻게 주고받는지, 호스트 소프트웨어가 무엇을 관리해야 하는지도 다룹니다.\n\n사양만으로 답할 수 없는 질문도 있습니다. 두 제품 중 하나를 골라야 한다고 해 보죠. 아키텍처 사양은 장치의 한계를 조회하는 방법을 알려 줍니다. 특정 제품이 어느 정도의 쓰기를 견딜 수 있는지는 제조사가 알려 줍니다.\n\n그런데 우리 서비스에서 단어 사이의 지연을 사용자가 느낄지는 어느 문서로도 알 수 없습니다. 실제 워크로드로 시험해 봐야 합니다."
+        },
+        {
+          "id": 6,
+          "type": "content_table",
+          "slug": "performance_envelope",
+          "section_label": "메모리의 기본 개념",
+          "title": "모델이 다 들어가면 속도도 충분할까요?",
+          "subtitle": "용량, 대역폭, 지연 시간은 서로 다른 질문에 답합니다.",
+          "columns": [
+            "특성",
+            "질문",
+            "모델 서비스에서 확인할 사항"
+          ],
+          "rows": [
+            [
+              "용량",
+              "얼마나 담을 수 있나요?",
+              "가중치와 예상 최대 KV 캐시를 담고도 여유가 있는지 확인합니다."
+            ],
+            [
+              "대역폭",
+              "1초에 얼마나 읽을 수 있나요?",
+              "모델이 가중치를 쓰는 속도에 맞춰 데이터를 공급할 수 있는지 확인합니다."
+            ],
+            [
+              "지연 시간",
+              "요청 하나를 처리하는 데 얼마나 걸리나요?",
+              "프로세서가 특정 데이터를 기다려야 하는지 확인합니다."
+            ]
+          ],
+          "audio": {
+            "script_file": "audio/module1/slide_06_performance_envelope.txt",
+            "wav_file": "audio/module1/slide_06_performance_envelope.wav",
+            "approved": true,
+            "delivery_file": "audio/module1/slide_06_performance_envelope.mp3"
+          },
+          "source_refs": [
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 15
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 16,
+              "note": "Tables 2 and 4: 32 GT/s × 8 B × 16 × 0.75 = 3,072 GB/s = 3.072 TB/s (decimal). Use Table 4 for all three maxima. Section 5.1.2.2 (p. 32) lists 94 GB/s per module and §5.1.2.3 (p. 35) lists 188 GB/s. Neither rate reproduces Table 4 by multiplication. Page 15 uses TiB/s, inconsistent with Table 2's decimal calculation."
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 12
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 128
+            }
+          ],
+          "reference_links": [
+            {
+              "label": "OCP HBF v0.7.0 · pp. 12, 15, 16, 128",
+              "url": "https://www.opencompute.org/documents/ocp-hbf-architecture-specification-v0-7-0-final-pdf#page=12"
+            }
+          ],
+          "transcript": "동료가 이 플래시 장치에 우리 모델을 통째로 담을 수 있다고 합니다. 그렇다면 대화 속도도 따라갈 수 있을까요?\n\n이 말을 세 가지 질문으로 나눠 보죠. 첫째는 용량입니다. 장치에 데이터를 얼마나 담을 수 있을까요? 앞의 예에서는 가중치와 캐시를 합쳐 88 GiB가 필요했습니다. 이 계산으로 공간이 얼마나 부족한지 알 수 있었죠.\n\n둘째는 대역폭입니다. 1초에 얼마나 많은 데이터를 프로세서로 보낼 수 있을까요? 모델은 토큰을 하나 생성할 때마다 가중치를 대량으로 읽어야 할 수 있습니다. 이렇게 많은 가중치를 빠르게 보내려는 게 고대역폭 플래시를 검토하는 주된 이유입니다.\n\n셋째는 지연 시간입니다. 특정 데이터를 요청한 뒤 얼마나 기다려야 할까요? 대출 창구가 여러 곳인 도서관을 떠올려 보세요. 모든 창구를 합치면 1분에 많은 책을 대출할 수 있습니다. 하지만 직원이 아직 찾고 있는 책 한 권을 내가 얼마나 기다려야 할지는 알 수 없죠.\n\n모델을 실행할 때도 이 차이가 중요합니다. 소프트웨어가 다음에 쓸 가중치를 미리 안다면 프로세서가 연산하는 동안 요청을 보낼 수 있습니다. 반면 아직 도착하지 않은 결과가 있어야 다음 계산을 할 수 있다면 프로세서는 기다려야 합니다.\n\n어느 쪽인지 알려면 실제로 대화를 해 보세요. 답변이 시작되기까지 얼마나 걸리는지, 일단 시작되면 끊김 없이 이어지는지 확인해 보세요."
+        },
+        {
+          "id": 7,
+          "type": "takeaways",
+          "slug": "module1_summary",
+          "title": "가중치를 옮기기 전에 확인할 두 가지",
+          "items": [
+            "가중치와 예상 최대 캐시의 크기를 합산하고 다음 토큰을 위한 공간도 남겨 둡니다.",
+            "반복해서 읽는 가중치는 HBF에, 가장 자주 갱신하는 캐시 항목은 HBM에, 복구용 사본은 SSD에 두고 시험합니다.",
+            "첫 토큰이 나오기까지 걸리는 시간과 사용자가 다음 토큰을 기다리는 시간을 측정합니다."
+          ],
+          "audio": {
+            "script_file": "audio/module1/slide_07_module1_summary.txt",
+            "wav_file": "audio/module1/slide_07_module1_summary.wav",
+            "approved": true,
+            "delivery_file": "audio/module1/slide_07_module1_summary.mp3"
+          },
+          "source_refs": [
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 15
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 106
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 128
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 12
+            }
+          ],
+          "reference_links": [
+            {
+              "label": "OCP HBF v0.7.0 · pp. 12, 15, 106, 128",
+              "url": "https://www.opencompute.org/documents/ocp-hbf-architecture-specification-v0-7-0-final-pdf#page=12"
+            }
+          ],
+          "transcript": "첫 사용자가 접속했을 때 메모리에 여유 있게 들어갔던 모델을 다시 떠올려 보세요. 가중치는 그대로입니다. 달라진 건 진행 중인 대화를 위해 서비스가 기억해야 하는 정보의 양이었죠.\n\n고대역폭 플래시를 쓰면 프로세서 가까이에 모델의 상당 부분을 둘 공간이 생깁니다. 가중치처럼 자주 읽고 거의 바꾸지 않는 데이터부터 옮겨 보세요. 캐시에서 가장 자주 쓰는 부분은 고대역폭 메모리에 두고, 모델 사본은 SSD에 안전하게 보관합니다.\n\n그런 다음 두 가지를 확인하세요. 대화가 더 길어져도 공간이 충분할까요? 다음 계산에 필요한 가중치가 제때 도착할까요? 첫 번째는 바이트 수로 계산할 수 있습니다. 두 번째는 시간을 재 봐야 합니다."
         },
         {
           "id": 8,
           "type": "knowledge_check",
           "slug": "knowledge_check",
-          "title": "HBF 계층 배치 이해도 확인",
-          "subtitle": "계속하려면 두 질문에 한 번씩 답하십시오. 정답 여부와 관계없이 진행할 수 있으며 다시 시도할 수 있습니다.",
+          "title": "모델 서빙 방안 검토",
+          "subtitle": "첫 문항에서는 답을 하나만 고르고, 두 번째 문항에서는 해당하는 답을 모두 고르세요.",
           "questions": [
             {
               "id": "m1_q1",
-              "prompt": "HBF의 의도된 시스템 역할을 가장 잘 설명한 것은 무엇입니까?",
+              "prompt": "HBM에서 8 GiB를 확보해야 합니다. 사용 중인 KV 캐시는 토큰마다 바뀌고 가중치는 고정돼 있습니다. 이 특성에 가장 잘 맞는 방법은 무엇인가요?",
               "choices": [
                 {
                   "id": "a",
-                  "text": "HBM과 SSD 스토리지를 보완하는 xPU 인접 NAND 기반 고용량 계층",
+                  "text": "가중치 8 GiB를 HBF로 옮기고, 사용 중인 캐시는 HBM에, 모델 사본은 SSD에 둔다.",
                   "correct": true
                 },
                 {
                   "id": "b",
-                  "text": "모든 워크로드에서 모든 HBM을 직접 대체하는 계층",
+                  "text": "가장 자주 쓰는 KV 캐시 항목 8 GiB를 HBF로 옮기고 가중치는 모두 HBM에 둔다.",
                   "correct": false,
-                  "feedback_incorrect": "HBF는 더 큰 용량으로 HBM급 총 읽기 대역폭을 목표로 하지만, HBM은 여전히 초고속 작업 메모리 계층입니다."
+                  "feedback_incorrect": "같은 공간을 확보하지만 플래시에 쓰기를 자주 해야 합니다. 고정된 가중치를 HBF에서 반복해서 읽으면 사용 중인 캐시는 지연 시간이 짧은 HBM에 둘 수 있습니다."
                 },
                 {
                   "id": "c",
-                  "text": "프로세서 패키지로 이동한 영구 SSD 인터페이스",
+                  "text": "가중치 8 GiB를 HBF로 옮기고 모델을 불러온 뒤에는 SSD의 사본을 지운다.",
                   "correct": false,
-                  "feedback_incorrect": "HBF는 NAND 기반이지만 SSD 블록 인터페이스가 아니라 별도의 비일관성 메모리 중심 UCIe/AXI 아키텍처를 사용합니다."
+                  "feedback_incorrect": "가중치는 HBF에 적합하지만 정전 후에도 남아 있는 사본이 필요합니다. 모델을 SSD나 다른 영구 저장 장치에 보관하세요."
                 },
                 {
                   "id": "d",
-                  "text": "모든 AI 데이터 구조를 자동으로 관리하는 일관성 캐시",
+                  "text": "HBF를 8 GiB 추가하고 두 계층 간 사본 동기화를 하드웨어에 맡긴다.",
                   "correct": false,
-                  "feedback_incorrect": "사양은 HBF를 비일관성 메모리로 정의하고 중요한 배치 및 수명 주기 책임을 호스트 소프트웨어에 부여합니다."
+                  "feedback_incorrect": "어떤 사본을 쓸지는 호스트가 결정해야 합니다. 메모리를 추가한다고 가중치가 자동으로 이동하거나 동기화되지는 않습니다."
                 }
               ],
-              "feedback_correct": "정답입니다. HBF는 HBM과 영구 SSD 스토리지 사이에 고용량 고대역폭 계층을 추가합니다.",
-              "feedback_incorrect": "3계층 모델을 다시 확인하십시오. HBM은 가장 자주 쓰는 작업 세트를 처리하고, HBF는 xPU 인접 대용량을 추가하며, SSD는 영구 데이터를 보존합니다."
+              "feedback_correct": "정답입니다. 가중치는 반복해서 읽지만 거의 바뀌지 않습니다. 가중치 8 GiB를 옮기면 HBM에 사용 중인 캐시가 딱 들어가고, SSD에는 모델이 보존됩니다.",
+              "feedback_incorrect": "주로 읽는 가중치는 HBF로 옮기고 자주 갱신하는 캐시는 HBM에 남겨 둡니다. SSD에는 복구용 사본을 유지하세요."
             },
             {
               "id": "m1_q2",
               "multiple": true,
-              "prompt": "OCP HBF 아키텍처의 특성을 모두 선택하십시오.",
+              "prompt": "장치에 가중치가 모두 들어갑니다. 답변을 평가할 때 여전히 시간을 측정해야 답할 수 있는 질문을 모두 고르세요.",
               "choices": [
                 {
                   "id": "a",
-                  "text": "속도 등급에 따라 최대 16개의 독립 호스트 채널 지원",
+                  "text": "모델을 전환하면 사용자가 첫 토큰을 더 오래 기다리나요?",
                   "correct": true
                 },
                 {
                   "id": "b",
-                  "text": "읽기 최적화 NAND 기반 용량",
+                  "text": "여러 사람이 동시에 대화할 때 토큰 사이의 간격은 얼마나 되나요?",
                   "correct": true
                 },
                 {
                   "id": "c",
-                  "text": "xPU 인접 비일관성 동작",
-                  "correct": true
+                  "text": "수치 표현 형식이 같을 때 가중치가 차지하는 공간은 얼마인가요?",
+                  "correct": false
                 },
                 {
                   "id": "d",
-                  "text": "무제한 쓰기 내구성",
-                  "correct": false
-                },
-                {
-                  "id": "e",
-                  "text": "SSD를 대체하는 영구 스토리지",
+                  "text": "남은 공간에 캐시를 몇 바이트 더 넣을 수 있나요?",
                   "correct": false
                 }
               ],
-              "feedback_correct": "정답입니다. HBF는 xPU 가까이에 배치되는 비일관성 NAND 계층입니다. 독립 호스트 채널 수는 등급 1에서 최대 8개, 등급 2와 3에서 최대 16개입니다.",
-              "feedback_incorrect": "HBF는 읽기에 최적화되어 있고 내구성에 한계가 있습니다. 사양은 영구 데이터를 위해 SSD와 같은 영구 스토리지를 계속 권장합니다."
+              "feedback_correct": "정답입니다. 용량을 알면 무엇이 들어가는지 알 수 있습니다. 사용자가 느끼는 응답 속도를 알려면 첫 토큰까지 걸리는 시간과 그 이후 토큰 사이의 간격을 재야 합니다.",
+              "feedback_incorrect": "가중치 크기와 남은 공간은 바이트 수로 알 수 있습니다. 시간을 재야 하는 두 질문을 찾아보세요."
             }
           ],
           "audio": {
             "script_file": "audio/module1/slide_08_knowledge_check.txt",
             "wav_file": "audio/module1/slide_08_knowledge_check.wav",
-            "approved": true
+            "approved": true,
+            "delivery_file": "audio/module1/slide_08_knowledge_check.mp3"
           },
           "source_refs": [
             {
@@ -549,8 +973,41 @@
             {
               "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
               "page": 15
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 16
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 29
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 32
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 35
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 106
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 113
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 125
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 128
             }
-          ]
+          ],
+          "transcript": "작업 메모리가 부족한 서비스의 설계를 검토하고 있습니다. 먼저 어떤 데이터를 옮기고 어디에 복구용 사본을 둘지 선택하세요.\n\n다음은 모델 전체가 들어가는 장치입니다. 용량만으로는 알 수 없는 사용자 경험에 관한 질문을 모두 고르세요.\n\n두 문항에 한 번씩 답을 제출하면 정답 여부와 상관없이 계속할 수 있습니다. 해설을 읽고 다시 풀어 봐도 좋습니다."
         },
         {
           "id": 9,
@@ -558,12 +1015,20 @@
           "slug": "up_next",
           "next_module_number": 2,
           "next_module_title": "HBF가 용량을 xPU에 연결하는 방식",
-          "thank_you_message": "잘했습니다. 모듈 1, AI에 새로운 메모리 계층이 필요한 이유를 마쳤습니다.",
+          "thank_you_message": "모듈 1을 마쳤습니다. 다음은 프로세서가 플래시 스택에 요청을 보내고 데이터를 돌려받는 과정을 살펴봅니다.",
           "audio": {
             "script_file": "audio/module1/slide_09_up_next.txt",
             "wav_file": "audio/module1/slide_09_up_next.wav",
-            "approved": true
-          }
+            "approved": true,
+            "delivery_file": "audio/module1/slide_09_up_next.mp3"
+          },
+          "source_refs": [
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 15
+            }
+          ],
+          "transcript": "모듈 1, AI에 새로운 메모리 계층이 필요한 이유를 끝까지 학습해 주셔서 감사합니다.\n\nHBF로 옮길 가중치 묶음을 골랐습니다. 이제 프로세서가 답변의 다음 단어를 만들려면 그 가중치가 필요합니다. 어떻게 가져올까요?\n\n모듈 2에서는 요청이 플래시 스택에 도달하는 과정을 따라가며 프로세서가 데이터를 얼마나 빨리 쓸 수 있는지, 그 속도를 결정하는 요인이 무엇인지 살펴보겠습니다."
         }
       ]
     },
@@ -571,7 +1036,7 @@
       "id": 2,
       "slug": "hbf-host-architecture",
       "title": "HBF가 용량을 xPU에 연결하는 방식",
-      "subtitle": "스택 구성, UCIe 채널, AXI 트랜잭션 및 주소 인터리빙",
+      "subtitle": "플래시에서 데이터를 읽어 오는 경로를 따라가고, 같은 데이터를 쓸 때는 무엇이 달라지는지 살펴봅니다.",
       "module_badge_text": "모듈 2",
       "next_module_title": "AI 서빙을 위한 HBF 프로그래밍",
       "slides": [
@@ -580,37 +1045,60 @@
           "type": "title",
           "slug": "module_title",
           "title": "HBF가 용량을 xPU에 연결하는 방식",
-          "subtitle": "16채널 구성의 스택 구조, UCIe, AXI 및 데이터 스트라이핑",
+          "subtitle": "프로세서는 다음 단어를 생성하는 데 필요한 가중치를 어떻게 읽어 올까요?",
           "module_number": 2,
           "version_chip": "OCP HBF v0.7.0 · 2026년 8월",
           "audio": {
             "script_file": "audio/module2/slide_01_module_title.txt",
             "wav_file": "audio/module2/slide_01_module_title.wav",
-            "approved": true
+            "approved": true,
+            "delivery_file": "audio/module2/slide_01_module_title.mp3"
           },
           "source_refs": [
             {
               "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
               "page": 15
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 16
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 18
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 35
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 125
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 128
             }
-          ]
+          ],
+          "transcript": "모듈 2, HBF가 용량을 xPU에 연결하는 방식입니다.\n\n모델이 한창 답변을 생성하고 있습니다. 다음 계산을 하려면 프로세서가 가중치를 몇 개 더 읽어 와야 합니다. 가중치를 요청하고 나서 실제로 값을 받기까지 어떤 일이 일어날까요?\n\n요청이 플래시까지 갔다가 데이터가 돌아오는 과정을 따라가 보겠습니다. 작은 데이터 하나를 읽기는 쉬워도, 같은 데이터를 바꾸려면 왜 더 많은 준비가 필요한지도 알아보겠습니다."
         },
         {
           "id": 2,
           "type": "objectives",
           "slug": "objectives",
-          "title": "추적할 아키텍처 결정 사항",
-          "subtitle": "이 모듈을 마치면 다음을 수행할 수 있습니다.",
+          "title": "모델 가중치 읽기 요청 추적",
+          "subtitle": "프로세서가 플래시에 요청을 보내고 데이터를 돌려받는 경로를 따라갑니다.",
           "objectives": [
-            "HBF 스택의 베이스 다이, 코어 다이 및 TSV 경로를 식별합니다.",
-            "하나의 호스트 트랜잭션이 UCIe와 AXI를 통과하는 경로를 추적합니다.",
-            "읽기 및 쓰기 규칙을 4 KiB NAND 페이지 구조와 연결합니다.",
-            "주소 인터리빙이 총 대역폭을 활성화하는 방식을 설명합니다."
+            "xPU가 베이스 다이를 거쳐 NAND에서 데이터를 읽어 오는 과정을 설명합니다.",
+            "UCIe의 원시 대역폭을 계산하고 사용자 대역폭 목표치와 비교합니다.",
+            "플래시 읽기 요청의 주소 정렬, 길이, 페이지 경계를 확인합니다.",
+            "여러 호스트 채널에 가중치 버퍼를 분산하고 링크가 유휴 상태인 원인을 찾습니다."
           ],
           "audio": {
             "script_file": "audio/module2/slide_02_objectives.txt",
             "wav_file": "audio/module2/slide_02_objectives.wav",
-            "approved": true
+            "approved": true,
+            "delivery_file": "audio/module2/slide_02_objectives.mp3"
           },
           "source_refs": [
             {
@@ -619,53 +1107,8 @@
             },
             {
               "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
-              "page": 112
-            }
-          ]
-        },
-        {
-          "id": 3,
-          "type": "content_two_column",
-          "slug": "base_die_stack",
-          "section_label": "스택 구성",
-          "title": "베이스 다이가 16개 다이 NAND 스택을 조정합니다",
-          "subtitle": "제어 로직과 고밀도 미디어를 각각 최적화한 뒤 수직으로 결합합니다.",
-          "bullets": [
-            {
-              "bold_lead": "베이스 다이",
-              "text": "호스트 트래픽, UCIe, NAND 통신, 테스트 및 디버그 경로를 관리합니다."
+              "page": 16
             },
-            {
-              "bold_lead": "코어 다이",
-              "text": "16개의 NAND 다이가 스택 용량을 제공합니다."
-            },
-            {
-              "bold_lead": "TSV 채널",
-              "text": "수직 연결이 베이스 다이와 NAND 스택 사이의 신호를 전달합니다."
-            },
-            {
-              "bold_lead": "xPU 인접 패키지",
-              "text": "전체 스택은 짧은 전기 경로를 통해 호스트 컴퓨팅 다이 가까이에 배치됩니다."
-            }
-          ],
-          "figure": {
-            "path": "figures/hbf_stack_architecture.svg",
-            "alt": "베이스 다이, 16개의 NAND 코어 다이, TSV 연결 및 인접 xPU를 보여 주는 HBF 스택 분해도입니다.",
-            "caption": "베이스 다이는 호스트 트랜잭션을 NAND 코어 다이 스택 전체의 관리형 동작으로 변환합니다.",
-            "source": "custom"
-          },
-          "term_refs": [
-            "hbf",
-            "base_die",
-            "core_die",
-            "tsv"
-          ],
-          "audio": {
-            "script_file": "audio/module2/slide_03_base_die_stack.txt",
-            "wav_file": "audio/module2/slide_03_base_die_stack.wav",
-            "approved": true
-          },
-          "source_refs": [
             {
               "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
               "page": 17
@@ -673,49 +1116,239 @@
             {
               "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
               "page": 18
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 22
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 35
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 114
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 125
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 128
             }
-          ]
+          ],
+          "transcript": "이 모듈을 마치면 읽기 요청이 HBF 스택 안에서 어떤 경로를 거치는지 설명할 수 있습니다.\n\n먼저 스택을 분해해 보겠습니다. 어떤 칩이 호스트와 통신할까요? 가중치는 어디에 저장되고, 칩 사이의 신호는 무엇을 통해 전달될까요?\n\n다음으로 사양에 나온 속도 등급을 이용해 인터페이스의 대역폭을 계산합니다. 전체 대역폭 중 실제로 가중치를 전송하는 데 쓸 수 있는 부분이 얼마인지 알아보겠습니다.\n\n이어서 읽기 요청을 살펴봅니다. 시작 주소와 길이를 알면 한 번에 읽을 수 있는지 판단할 수 있을까요?\n\n마지막으로 가중치 버퍼를 나눈 조각들이 스택의 어느 곳에 배치되는지 추적해 봅니다. 프로세서가 데이터를 기다리느라 자꾸 멈춘다면 모델을 불러올 때 무엇을 바꾸면 좋을지 생각해 보세요."
+        },
+        {
+          "id": 3,
+          "type": "content_two_column",
+          "slug": "base_die_stack",
+          "section_label": "스택 구성",
+          "title": "등급 3 HBF 스택의 내부 구조",
+          "subtitle": "베이스 다이가 요청을 처리하고 그 위에 쌓인 플래시가 가중치를 저장합니다.",
+          "bullets": [
+            {
+              "bold_lead": "호스트 링크",
+              "text": "패키지 안에서 UCIe 링크가 xPU와 HBF 베이스 다이를 연결합니다."
+            },
+            {
+              "bold_lead": "베이스 다이",
+              "text": "호스트 요청을 처리하고 플래시 작업 순서를 정합니다."
+            },
+            {
+              "bold_lead": "코어 다이",
+              "text": "사양에서 NAND 다이를 쌓은 스택 전체를 가리키는 용어입니다."
+            },
+            {
+              "bold_lead": "실리콘 관통 전극",
+              "text": "TSV는 베이스 다이와 NAND 스택 사이에서 신호를 수직으로 전달합니다."
+            }
+          ],
+          "figure": {
+            "path": "figures/hbf_stack_architecture.svg",
+            "alt": "UCIe 채널 16개가 xPU와 베이스 다이를 연결합니다. 채널 0의 읽기 요청은 TSV를 통해 NAND 다이 16개로 구성된 스택으로 전달됩니다.",
+            "caption": "TSV는 신호를 수직으로 전달합니다. 스택 높이와 호스트 연결 수는 설계의 서로 다른 특성을 나타냅니다.",
+            "source": "custom",
+            "text_inventory": {
+              "sha256": "c5086bb93ab025fc0ae017efecd7ad8248e786b6859475102ac0a0990e7496f0",
+              "entries": [
+                {
+                  "text": "xPU"
+                },
+                {
+                  "text": "호스트"
+                },
+                {
+                  "text": "코어 다이: NAND 다이 16개"
+                },
+                {
+                  "text": "베이스 다이"
+                },
+                {
+                  "text": "호스트 요청 처리 및"
+                },
+                {
+                  "text": "NAND 전송 순서 결정"
+                },
+                {
+                  "text": "TSV"
+                },
+                {
+                  "text": "스택을 관통해 신호를"
+                },
+                {
+                  "text": "수직으로 전달합니다."
+                },
+                {
+                  "text": "UCIe 채널 16개"
+                },
+                {
+                  "text": "이 예시에서는 채널 0으로"
+                },
+                {
+                  "text": "읽기를 요청합니다."
+                }
+              ]
+            }
+          },
+          "term_refs": [
+            "hbf",
+            "xpu",
+            "base_die",
+            "core_die",
+            "tsv",
+            "ucie"
+          ],
+          "audio": {
+            "script_file": "audio/module2/slide_03_base_die_stack.txt",
+            "wav_file": "audio/module2/slide_03_base_die_stack.wav",
+            "approved": true,
+            "delivery_file": "audio/module2/slide_03_base_die_stack.mp3"
+          },
+          "source_refs": [
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 15
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 16
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 17
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 18
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 19
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 35
+            }
+          ],
+          "reference_links": [
+            {
+              "label": "OCP HBF 사양 v0.7.0 · pp. 15–19, 35",
+              "url": "https://www.opencompute.org/documents/ocp-hbf-architecture-specification-v0-7-0-final-pdf#page=15"
+            }
+          ],
+          "transcript": "패키지에서 HBF 스택을 들어 올려 밑면을 본다고 상상해 보세요. 맨 아래에는 베이스 다이라는 로직 칩이 있습니다. 프로세서와 플래시 사이에 자리 잡고 있죠.\n\n호스트 프로세서인 xPU는 패키지 안의 짧은 연결 경로로 요청을 보냅니다. 이때 쓰는 연결 표준이 Universal Chiplet Interconnect Express, 줄여서 UCIe입니다. 베이스 다이는 요청을 받아 플래시의 어느 부분에 접근할지 판단하고 작업 순서를 정합니다.\n\n베이스 다이 위에는 사양에서 코어 다이라고 부르는 부분이 있습니다. 이름만 들으면 다이가 하나인 것 같지만, 실제로는 NAND 다이를 쌓은 스택 전체를 가리킵니다. 각 다이의 플래시 셀에 모델 가중치가 저장됩니다.\n\n그렇다면 여러 겹의 실리콘을 뚫고 신호를 어떻게 전달할까요? 다이를 수직으로 관통하는 미세한 연결부가 있습니다. 바로 실리콘 관통 전극, 즉 TSV입니다. 베이스 다이는 이 경로로 데이터를 읽어 프로세서에 돌려줍니다.\n\n호스트 쪽을 보면 연결마다 접근할 수 있는 플래시 영역이 다릅니다. 채널 0에 저장한 가중치는 채널 1이 비어 있어도 대신 읽어 올 수 없습니다.\n\n이 예시의 등급 3 장치에는 호스트 연결이 16개, NAND 다이도 16개 있습니다. 두 수가 우연히 같을 뿐입니다. 연결 수만 보고 특정 데이터가 어느 다이에 있는지 알 수는 없습니다."
         },
         {
           "id": 4,
           "type": "content_two_column",
           "slug": "ucie_channels",
           "section_label": "호스트 인터페이스",
-          "title": "16개의 독립 UCIe 채널이 대역폭을 구성합니다",
-          "subtitle": "각 채널은 독립적으로 완결된 x64 첨단 패키지 링크입니다.",
+          "title": "링크 속도로 유효 대역폭 계산하기",
+          "subtitle": "속도 등급별 최댓값은 인터페이스의 목표치입니다. 실제로 측정한 토큰 생성 속도가 아닙니다.",
           "bullets": [
             {
-              "bold_lead": "채널당 256 GB/s",
-              "text": "x64 채널은 32 GT/s에서 이 원시 대역폭에 도달합니다."
+              "bold_lead": "등급 3 예시",
+              "text": "x64 링크 하나는 한 번에 8바이트를 돌려줍니다. 32 GT/s에서 단방향 대역폭은 256 GB/s입니다."
             },
             {
-              "bold_lead": "메인밴드와 사이드밴드",
-              "text": "주요 데이터는 초기화, 트레이닝, 구성 및 관리 트래픽과 분리됩니다."
+              "bold_lead": "프로토콜 오버헤드",
+              "text": "플릿에는 AXI 트래픽 외에 헤더와 오류 검사 정보도 들어갑니다."
             },
             {
-              "bold_lead": "스트리밍 프로토콜",
-              "text": "포맷 6은 선택적 바이트를 포함할 수 있는 지연 시간 최적화 256바이트 플릿을 사용합니다."
-            },
-            {
-              "bold_lead": "독립 동작",
-              "text": "각 채널은 독립적으로 클록되며 서로 동기화될 필요가 없습니다."
+              "bold_lead": "유효 대역폭",
+              "text": "16 × 256 GB/s × 75% = 3,072 GB/s, 즉 3.072 TB/s입니다."
             }
           ],
           "figure": {
             "path": "figures/ucie_channel_architecture.svg",
-            "alt": "하나의 UCIe x64 HBF 채널을 메인밴드, 사이드밴드, 프로토콜, 어댑터 및 물리 계층으로 확대한 구조가 16개 채널에 반복됩니다.",
-            "caption": "반복되는 단거리 링크가 하나의 거대한 버스 없이 총 대역폭을 만듭니다.",
-            "source": "custom"
+            "alt": "채널 16개가 호스트와 베이스 다이를 연결합니다. 각 채널은 프로토콜 계층, 다이 간 어댑터, 방향별 x64 메인밴드 레인과 사이드밴드를 갖춘 물리 계층으로 구성됩니다.",
+            "caption": "NAND 다이는 등급 1에서 최대 8개, 등급 2와 3에서 최대 16개까지 쌓을 수 있습니다. 사양 5.1.2절의 시스템 전송률은 표 2와 표 4의 일부 한도와 다릅니다.",
+            "source": "custom",
+            "text_inventory": {
+              "sha256": "d7a58b82934090d1f78709f4a255c594d06587e029f3f97dc805abe99923d238",
+              "entries": [
+                {
+                  "text": "등급 3 예시: 독립 UCIe 채널 16개"
+                },
+                {
+                  "text": "xPU"
+                },
+                {
+                  "text": "호스트"
+                },
+                {
+                  "text": "HBF"
+                },
+                {
+                  "text": "베이스 다이"
+                },
+                {
+                  "text": "프로토콜 계층"
+                },
+                {
+                  "text": "스트리밍 프로토콜 기반 AXI · 포맷 6 · 256 B 플릿"
+                },
+                {
+                  "text": "다이 간 어댑터"
+                },
+                {
+                  "text": "프레이밍 · CRC · 링크 상태 · 협상 · 흐름 제어"
+                },
+                {
+                  "text": "물리 계층"
+                },
+                {
+                  "text": "메인밴드 · 방향별 x64"
+                },
+                {
+                  "text": "사이드밴드"
+                },
+                {
+                  "text": "링크 16개"
+                },
+                {
+                  "text": "독립 클록 · 개별 초기화 · 채널별 NAND 리소스"
+                }
+              ]
+            }
           },
-          "term_refs": [
-            "ucie"
-          ],
           "audio": {
             "script_file": "audio/module2/slide_04_ucie_channels.txt",
             "wav_file": "audio/module2/slide_04_ucie_channels.wav",
-            "approved": true
+            "approved": true,
+            "delivery_file": "audio/module2/slide_04_ucie_channels.mp3"
           },
           "source_refs": [
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 16
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 17
+            },
             {
               "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
               "page": 25
@@ -727,52 +1360,10 @@
             {
               "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
               "page": 27
-            }
-          ]
-        },
-        {
-          "id": 5,
-          "type": "content_two_column",
-          "slug": "axi_flash_geometry",
-          "section_label": "프로토콜 동작",
-          "title": "AXI 트랜잭션은 플래시 구조에 맞춰집니다",
-          "subtitle": "익숙한 트랜잭션 모델에 명시적 정렬 및 페이지 규칙이 적용됩니다.",
-          "bullets": [
-            {
-              "bold_lead": "읽기",
-              "text": "64 B부터 4 KiB까지 64 B 배수로 정렬하며 하나의 4 KiB 페이지 안에 포함해야 합니다."
             },
-            {
-              "bold_lead": "쓰기",
-              "text": "완전한 4 KiB 버스트는 4 KiB 정렬 주소에서 시작합니다."
-            },
-            {
-              "bold_lead": "가상 AXI 경로",
-              "text": "UCIe 채널당 1개, 2개 또는 4개의 인터페이스가 워크로드 선택형 인터리빙을 지원합니다."
-            },
-            {
-              "bold_lead": "흐름 제어",
-              "text": "Ready/valid 및 크레딧으로 요청과 응답을 이동하면서 비순차 읽기를 허용합니다."
-            }
-          ],
-          "figure": {
-            "path": "figures/axi_flash_geometry.svg",
-            "alt": "64바이트 세그먼트와 4 KiB NAND 페이지에 정렬된 AXI 읽기 및 쓰기 예시와 금지된 페이지 경계 횡단 읽기를 보여 줍니다.",
-            "caption": "AXI는 NAND 페이지 제약을 숨기지 않으면서 프로토콜 오버헤드를 줄입니다.",
-            "source": "custom"
-          },
-          "term_refs": [
-            "axi"
-          ],
-          "audio": {
-            "script_file": "audio/module2/slide_05_axi_flash_geometry.txt",
-            "wav_file": "audio/module2/slide_05_axi_flash_geometry.wav",
-            "approved": true
-          },
-          "source_refs": [
             {
               "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
-              "page": 15
+              "page": 35
             },
             {
               "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
@@ -781,152 +1372,123 @@
             {
               "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
               "page": 39
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 29
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 32
             }
-          ]
+          ],
+          "term_refs": [
+            "axi"
+          ],
+          "reference_links": [
+            {
+              "label": "OCP HBF 사양 · pp. 16–17, 25–27, 29, 32, 35, 38–39",
+              "url": "https://www.opencompute.org/documents/ocp-hbf-architecture-specification-v0-7-0-final-pdf#page=16"
+            }
+          ],
+          "transcript": "프로세서가 1초에 받을 수 있는 데이터는 얼마나 될까요? 먼저 속도 등급을 확인합니다. 호스트 채널은 등급 1에서 최대 8개, 등급 2와 3에서 최대 16개입니다. 등급이 한 단계 올라갈 때마다 링크 하나의 전송률은 2배가 됩니다.\n\n등급 3을 예로 계산해 보죠. 각 UCIe 링크에는 사이드밴드와 메인밴드가 있습니다. 사이드밴드는 설정과 관리에 쓰고 메인밴드는 요청과 데이터를 전달합니다. 메인밴드에는 방향별로 데이터 레인이 64개씩 있습니다.\n\n읽기에서는 데이터를 돌려받는 방향만 셉니다. 한 번에 64비트, 즉 8바이트를 받습니다. 초당 320억 번 전송하면 한 방향으로 256 GB/s가 됩니다. 반대쪽 레인은 데이터를 보내는 데 쓰이므로 이 값을 두 배로 늘리면 안 됩니다.\n\n링크 16개의 원시 대역폭을 합하면 4,096 GB/s입니다. 왜 이 대역폭을 전부 가중치 전송에 쓸 수는 없을까요?\n\n읽기 같은 트랜잭션을 정의하는 규격이 Advanced eXtensible Interface, 즉 AXI입니다. 링크 계층은 트랜잭션을 플릿이라는 단위로 묶습니다. 플릿 안에는 헤더와 오류 검사 정보 등도 들어가므로 그만큼 공간이 줄어듭니다.\n\n사양의 표 2는 효율을 75%로 가정합니다. 원시 대역폭의 4분의 3을 계산하면 3,072 GB/s입니다. 표 4에 등급 3의 최대 사용자 대역폭으로 나온 3.072 TB/s가 바로 이 값입니다.\n\n사양에는 모듈당 시스템 전송률도 따로 나옵니다. 그 수치와 표의 최댓값이 항상 일치하지는 않습니다. 설계를 비교할 때는 어떤 수치를 기준으로 삼았는지 밝히고, 실제 모델을 실행해 유효 대역폭을 측정하세요.",
+          "compact_table": {
+            "title": "등급별 UCIe 전송률과 인터페이스 한도",
+            "columns": [
+              "등급",
+              "최대 호스트 채널 수",
+              "최대 사용자 대역폭"
+            ],
+            "rows": [
+              [
+                "1 (8 GT/s)",
+                "8",
+                "0.384 TB/s"
+              ],
+              [
+                "2 (16 GT/s)",
+                "16",
+                "1.536 TB/s"
+              ],
+              [
+                "3 (32 GT/s)",
+                "16",
+                "3.072 TB/s"
+              ]
+            ]
+          }
         },
         {
-          "id": 6,
-          "type": "content_diagram",
-          "slug": "address_interleaving",
-          "section_label": "데이터 배치",
-          "title": "주소 인터리빙이 채널을 처리량으로 전환합니다",
+          "id": 5,
+          "type": "content_two_column",
+          "slug": "axi_flash_geometry",
+          "section_label": "프로토콜 동작",
+          "title": "한 페이지 안에서 다 읽을 수 있을까요?",
+          "subtitle": "로컬 NAND 페이지 끝에서 64 B 앞선 지점부터 가중치 128 B를 읽어야 합니다.",
+          "bullets": [
+            {
+              "bold_lead": "시작 주소와 길이",
+              "text": "64 B 경계에서 시작해 64 B부터 4 KiB까지 64 B의 배수로 읽습니다."
+            },
+            {
+              "bold_lead": "페이지 경계",
+              "text": "한 번의 읽기는 4 KiB 페이지 하나를 벗어날 수 없습니다. 여기서는 첫 페이지에 64 B만 남았습니다."
+            },
+            {
+              "bold_lead": "읽기 응답",
+              "text": "AXI ID가 다르면 응답 순서가 바뀔 수 있습니다. ID로 응답을 요청과 연결합니다."
+            },
+            {
+              "bold_lead": "플래시 쓰기",
+              "text": "정렬된 로컬 주소에 4 KiB 전체를 제한 시간 안에 전달합니다."
+            }
+          ],
           "figure": {
-            "path": "figures/m2_address_interleaving.mp4",
-            "media_type": "video",
-            "poster": "figures/m2_address_interleaving_poster.png",
-            "alt": "4 KiB 전역 영역을 64바이트 세그먼트로 나누고 채널 로컬 공간에 매핑한 뒤 16개 UCIe 채널로 패턴을 확장하는 애니메이션입니다.",
-            "caption": "배치 정책이 선형 전역 영역을 채널 로컬 공간 전체에 분산하고, 베이스 다이는 로컬 주소를 NAND 리소스로 변환합니다.",
+            "path": "figures/axi_flash_geometry.svg",
+            "alt": "두 페이지에 걸친 128 B 읽기를 64 B 읽기 두 건으로 나눕니다. 쓰기는 정렬된 로컬 주소에서 4 KiB 단위로 처리합니다.",
+            "caption": "128 B 읽기 요청을 두 건으로 나눠 페이지 경계 앞뒤에서 각각 64 B씩 읽습니다.",
             "source": "custom",
-            "autoplay": true,
-            "loop": true,
-            "muted": true
-          },
-          "caption": "전체 대역폭을 얻으려면 가상 AXI 경로와 호스트 채널을 함께 활성 상태로 유지할 만큼 작업을 올바르게 배치해야 합니다.",
-          "audio": {
-            "script_file": "audio/module2/slide_06_address_interleaving.txt",
-            "wav_file": "audio/module2/slide_06_address_interleaving.wav",
-            "approved": true
-          },
-          "source_refs": [
-            {
-              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
-              "page": 22
-            },
-            {
-              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
-              "page": 23
-            },
-            {
-              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
-              "page": 114
-            }
-          ]
-        },
-        {
-          "id": 7,
-          "type": "takeaways",
-          "slug": "module2_summary",
-          "title": "모든 계층에 병렬성이 설계되어 있습니다",
-          "items": [
-            "베이스 다이는 호스트 트래픽과 16개의 NAND 코어 다이 스택을 조정합니다.",
-            "16개의 독립 UCIe 채널이 통합 호스트 경로를 구성합니다.",
-            "UCIe 상의 AXI는 플래시 구조를 유지하면서 프로토콜 오버헤드를 낮춥니다.",
-            "읽기는 4 KiB 페이지 경계 안에 머물고, 쓰기는 정렬된 4 KiB 단위로 구성됩니다.",
-            "전역-로컬 주소 인터리빙이 소프트웨어가 사용할 수 있는 병렬 대역폭을 결정합니다."
-          ],
-          "audio": {
-            "script_file": "audio/module2/slide_07_module2_summary.txt",
-            "wav_file": "audio/module2/slide_07_module2_summary.wav",
-            "approved": true
-          },
-          "source_refs": [
-            {
-              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
-              "page": 17
-            },
-            {
-              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
-              "page": 112
-            }
-          ]
-        },
-        {
-          "id": 8,
-          "type": "knowledge_check",
-          "slug": "knowledge_check",
-          "title": "병렬 대역폭 이해도 확인",
-          "subtitle": "계속하려면 두 질문에 한 번씩 답하십시오. 정답 여부와 관계없이 진행할 수 있으며 다시 시도할 수 있습니다.",
-          "questions": [
-            {
-              "id": "m2_q1",
-              "prompt": "32 GT/s에서 하나의 x64 HBF UCIe 호스트 채널이 지원하는 원시 대역폭은 얼마입니까?",
-              "choices": [
+            "text_inventory": {
+              "sha256": "a72f7ea092aae4f5c5759eaf8b0e9a5299e5033fd1d92934e568d00a2a9dbd37",
+              "entries": [
                 {
-                  "id": "a",
-                  "text": "256 GB/s",
-                  "correct": true
+                  "text": "4 KiB 페이지"
                 },
                 {
-                  "id": "b",
-                  "text": "32 GB/s",
-                  "correct": false,
-                  "feedback_incorrect": "32 GT/s는 라인 속도입니다. x64 데이터 폭을 적용하면 한 채널에서 256 GB/s가 됩니다."
+                  "text": "페이지 1: 마지막 64 B"
                 },
                 {
-                  "id": "c",
-                  "text": "3.072 TB/s",
-                  "correct": false,
-                  "feedback_incorrect": "3.072 TB/s는 한 채널이 아니라 전체 16채널 장치의 최대 사용자 대역폭 등급입니다."
+                  "text": "페이지 2: 첫 64 B"
                 },
                 {
-                  "id": "d",
-                  "text": "4,096 GB/s",
-                  "correct": false,
-                  "feedback_incorrect": "4,096 GB/s는 최고 등급에서 16개 채널 전체의 원시 합계입니다."
+                  "text": "읽기 불가"
+                },
+                {
+                  "text": "128 B를 한 번에 읽으면 페이지 경계를 넘음"
+                },
+                {
+                  "text": "읽기 가능"
+                },
+                {
+                  "text": "64 B 읽기"
+                },
+                {
+                  "text": "4 KiB 경계에 맞춘 로컬 주소에 쓰기"
+                },
+                {
+                  "text": "베이스 다이가 4 KiB 전체를 모음"
+                },
+                {
+                  "text": "NAND"
                 }
-              ],
-              "feedback_correct": "정답입니다. 전송당 8바이트에 32 GT/s를 곱하면 채널당 256 GB/s입니다.",
-              "feedback_incorrect": "채널당 계산과 16채널 합계를 구분하십시오."
-            },
-            {
-              "id": "m2_q2",
-              "multiple": true,
-              "prompt": "정확하고 처리량이 높은 HBF 접근을 지원하는 호스트 동작을 모두 선택하십시오.",
-              "choices": [
-                {
-                  "id": "a",
-                  "text": "읽기를 4 KiB NAND 페이지 경계 안에 유지",
-                  "correct": true
-                },
-                {
-                  "id": "b",
-                  "text": "정렬된 4 KiB 쓰기 사용",
-                  "correct": true
-                },
-                {
-                  "id": "c",
-                  "text": "적합한 데이터를 AXI 경로와 호스트 채널 전체에 인터리빙",
-                  "correct": true
-                },
-                {
-                  "id": "d",
-                  "text": "한 채널이 다른 채널의 NAND 리소스에 접근할 수 있다고 가정",
-                  "correct": false
-                },
-                {
-                  "id": "e",
-                  "text": "모든 핫 영역을 하나의 채널에 집중",
-                  "correct": false
-                }
-              ],
-              "feedback_correct": "정답입니다. 정렬, 완전한 논리 단위, 폭넓은 채널 사용이 아키텍처를 안전하게 활성화합니다.",
-              "feedback_incorrect": "요청은 채널 로컬에 머뭅니다. 하나의 채널에 집중된 핫 영역은 전체 장치 대역폭을 사용할 수 없습니다."
+              ]
             }
-          ],
+          },
           "audio": {
-            "script_file": "audio/module2/slide_08_knowledge_check.txt",
-            "wav_file": "audio/module2/slide_08_knowledge_check.wav",
-            "approved": true
+            "script_file": "audio/module2/slide_05_axi_flash_geometry.txt",
+            "wav_file": "audio/module2/slide_05_axi_flash_geometry.wav",
+            "approved": true,
+            "delivery_file": "audio/module2/slide_05_axi_flash_geometry.mp3"
           },
           "source_refs": [
             {
@@ -939,9 +1501,723 @@
             },
             {
               "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
-              "page": 23
+              "page": 38
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 39
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 41
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 42
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 56
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 57
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 58
             }
-          ]
+          ],
+          "reference_links": [
+            {
+              "label": "OCP HBF 사양 v0.7.0 · pp. 15–16, 38–39, 41–42, 56–58",
+              "url": "https://www.opencompute.org/documents/ocp-hbf-architecture-specification-v0-7-0-final-pdf#page=15"
+            }
+          ],
+          "transcript": "AXI는 호스트가 요청하는 작업을 정의합니다. 읽을 때는 주소와 제어 정보를 보내고, 데이터와 응답을 함께 받습니다. 쓸 때는 주소, 데이터, 응답이 각각 다른 경로를 이용합니다.\n\n이 경로들은 논리적으로 나뉘어 있지만 같은 물리 링크를 공유합니다. READY와 VALID 신호로 매번 전송 시점을 정하고, 링크 계층은 수신 측에 공간이 얼마나 남았는지 추적합니다.\n\n읽기 요청을 하나 살펴보죠. NAND 페이지 끝에서 64바이트 앞선 지점부터 가중치 128바이트가 필요합니다. 한 번에 읽을 수 있을까요?\n\n시작 주소는 64바이트 경계에 맞고 길이도 64바이트의 배수입니다. 하지만 요청의 뒤쪽 절반은 다음 페이지에 있습니다. 따라서 페이지 경계를 기준으로 나눠서 양쪽에서 64바이트씩 두 번 읽어야 합니다.\n\n플래시에서는 한 페이지 안에서 64바이트부터 4 KiB까지 읽을 수 있습니다. 페이지 전체를 읽으려면 서로 다른 ID로 읽기 요청을 64개 보낼 수 있습니다. 두 번째 요청이 먼저 끝나더라도 ID로 응답의 짝을 찾을 수 있죠. 버스트 읽기를 지원하는 제품은 한 번의 버스트로 페이지 전체를 전송할 수도 있습니다.\n\n쓰기 규칙은 다릅니다. 베이스 다이는 4 KiB 경계에 맞춘 로컬 주소에 4 KiB를 모두 모은 다음 NAND로 보냅니다. 작은 단위로 나눠 보내도 되지만, 설정한 시간이 지날 때까지 일부라도 빠져 있으면 호스트가 오류를 받습니다. 쓰기 성공 응답은 데이터가 코어 다이에 도달한 뒤에만 돌아옵니다."
+        },
+        {
+          "id": 6,
+          "type": "content_diagram",
+          "slug": "address_interleaving",
+          "section_label": "데이터 배치",
+          "title": "각 가중치 조각은 어느 채널에 있을까요?",
+          "figure": {
+            "path": "figures/m2_address_interleaving.mp4",
+            "media_type": "video",
+            "poster": "figures/m2_address_interleaving_poster.png",
+            "alt": "전역 주소 범위 4 KiB를 64 B씩 64개 조각으로 나눠 채널 16개에 차례로 배치합니다. 채널 0에서는 0번, 16번, 32번, 48번 조각이 로컬 위치 0부터 3까지를 차지합니다.",
+            "caption": "64 B 단위로 인터리빙하면 채널 0의 로컬 위치 0, 1, 2, 3에는 각각 0번, 16번, 32번, 48번 조각이 들어갑니다.",
+            "source": "custom",
+            "autoplay": false,
+            "loop": false,
+            "muted": true,
+            "text_inventory": {
+              "sha256": "66e8fd9da463f2103276078d71caa37fd6343b6564892fb4c49aa89eaf3806fe",
+              "entries": [
+                {
+                  "text": "모델 가중치 4 KiB",
+                  "at_seconds": 0.938
+                },
+                {
+                  "text": "UCIe 채널 16개",
+                  "at_seconds": 7.874
+                },
+                {
+                  "text": "조각 64개 × 64 B = 4 KiB",
+                  "at_seconds": 7.874
+                },
+                {
+                  "text": "0",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "1",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "2",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "3",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "4",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "5",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "6",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "7",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "8",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "9",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "10",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "11",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "12",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "13",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "14",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "15",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "16",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "17",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "18",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "19",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "20",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "21",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "22",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "23",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "24",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "25",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "26",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "27",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "28",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "29",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "30",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "31",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "32",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "33",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "34",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "35",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "36",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "37",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "38",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "39",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "40",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "41",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "42",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "43",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "44",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "45",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "46",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "47",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "48",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "49",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "50",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "51",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "52",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "53",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "54",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "55",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "56",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "57",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "58",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "59",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "60",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "61",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "62",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "63",
+                  "at_seconds": 11.877
+                },
+                {
+                  "text": "0번 조각은 채널 0에",
+                  "at_seconds": 13.297
+                },
+                {
+                  "text": "1번 조각은 채널 1에",
+                  "at_seconds": 14.81
+                },
+                {
+                  "text": "0번부터 15번까지",
+                  "at_seconds": 17.326
+                },
+                {
+                  "text": "16번은 어디로 갈까요?",
+                  "at_seconds": 18.814
+                },
+                {
+                  "text": "16번 조각은 채널 0에",
+                  "at_seconds": 20.55
+                },
+                {
+                  "text": "채널 0",
+                  "at_seconds": 29.146
+                },
+                {
+                  "text": "조각 번호",
+                  "at_seconds": 29.146
+                },
+                {
+                  "text": "로컬 위치",
+                  "at_seconds": 29.146
+                },
+                {
+                  "text": "베이스 다이",
+                  "at_seconds": 33.257
+                },
+                {
+                  "text": "로컬 주소",
+                  "at_seconds": 33.257
+                },
+                {
+                  "text": "NAND 플래시",
+                  "at_seconds": 33.257
+                },
+                {
+                  "text": "뱅크, 다이, 블록, 페이지",
+                  "at_seconds": 33.257
+                },
+                {
+                  "text": "병렬 읽기",
+                  "at_seconds": 37.133
+                },
+                {
+                  "text": "응답 순서는 다를 수 있습니다",
+                  "at_seconds": 38.493
+                },
+                {
+                  "text": "조각 번호순으로 재조립",
+                  "at_seconds": 40.652
+                },
+                {
+                  "text": "64개 모두 중복 없이 한 번씩",
+                  "at_seconds": 42.656
+                },
+                {
+                  "text": "가중치 쓰기",
+                  "at_seconds": 44.216
+                },
+                {
+                  "text": "채널 0에 4 KiB가 다 찼을까요?",
+                  "at_seconds": 46.526
+                },
+                {
+                  "text": "4 × 64 B",
+                  "at_seconds": 48.521
+                },
+                {
+                  "text": "채널 0: 4 × 64 B = 256 B",
+                  "at_seconds": 50.536
+                },
+                {
+                  "text": "전체 4 KiB",
+                  "at_seconds": 50.536
+                },
+                {
+                  "text": "64 KiB까지 확장",
+                  "at_seconds": 53.474
+                },
+                {
+                  "text": "막대 한 칸마다 채널당 256 B 추가",
+                  "at_seconds": 53.474
+                },
+                {
+                  "text": "채널 16개 × 4 KiB = 64 KiB",
+                  "at_seconds": 55.956
+                },
+                {
+                  "text": "가상 AXI 인터페이스 1개",
+                  "at_seconds": 59.058
+                },
+                {
+                  "text": "가상 AXI 인터페이스 2개",
+                  "at_seconds": 60.162
+                },
+                {
+                  "text": "가상 AXI 인터페이스 4개",
+                  "at_seconds": 61.207
+                },
+                {
+                  "text": "64 B의 배수 단위로 인터리빙",
+                  "at_seconds": 64.44
+                },
+                {
+                  "text": "64 B",
+                  "at_seconds": 64.44
+                },
+                {
+                  "text": "채널 용량을 균등하게 분할",
+                  "at_seconds": 66.436
+                },
+                {
+                  "text": "¼",
+                  "at_seconds": 66.783
+                },
+                {
+                  "text": "UCIe 링크 하나를 공유",
+                  "at_seconds": 68.363
+                },
+                {
+                  "text": "동시 요청",
+                  "at_seconds": 70.613
+                },
+                {
+                  "text": "동일한 가중치 배치",
+                  "at_seconds": 72.258
+                },
+                {
+                  "text": "한 번에 하나씩 요청",
+                  "at_seconds": 75.782
+                },
+                {
+                  "text": "링크 16개 중 15개가 유휴 상태",
+                  "at_seconds": 78.202
+                },
+                {
+                  "text": "가중치는 어디에 있을까요?",
+                  "at_seconds": 82.278
+                },
+                {
+                  "text": "동시에 읽는 채널은 몇 개일까요?",
+                  "at_seconds": 83.455
+                },
+                {
+                  "text": "가중치를 고르게 배치",
+                  "at_seconds": 84.506
+                },
+                {
+                  "text": "16개 채널에서 병렬로 읽기",
+                  "at_seconds": 84.506
+                }
+              ]
+            },
+            "sync_to_narration": true,
+            "duration_seconds": 84.9
+          },
+          "caption": "4 KiB를 나누면 채널당 256 B가 배치됩니다. 같은 방식으로 64 KiB를 나누면 16개 채널마다 로컬 쓰기 단위인 4 KiB가 채워집니다.",
+          "audio": {
+            "script_file": "audio/module2/slide_06_address_interleaving.txt",
+            "wav_file": "audio/module2/slide_06_address_interleaving.wav",
+            "approved": true,
+            "delivery_file": "audio/module2/slide_06_address_interleaving.mp3"
+          },
+          "source_refs": [
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 16
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 22
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 23
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 24
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 58
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 112
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 113
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 114
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 115
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 125
+            }
+          ],
+          "reference_links": [
+            {
+              "label": "OCP HBF 사양 v0.7.0 · pp. 16, 22–24, 58, 112–115, 125",
+              "url": "https://www.opencompute.org/documents/ocp-hbf-architecture-specification-v0-7-0-final-pdf#page=16"
+            }
+          ],
+          "transcript": "가중치 버퍼의 첫 4 KiB를 배치해 보겠습니다. 호스트 소프트웨어가 UCIe 채널 16개에 데이터를 64바이트씩 나눠 넣습니다. 각 조각에 0번부터 63번까지 번호를 붙이죠.\n\n0번 조각은 채널 0에, 1번은 채널 1에 넣고 채널 15까지 차례로 채웁니다. 16번은 어디로 갈까요?\n\n다시 채널 0입니다. 이 채널에 0번, 16번, 32번, 48번이 들어갑니다. 로컬 위치는 차례로 0, 1, 2, 3입니다. 베이스 다이는 이 로컬 주소를 NAND의 뱅크, 다이, 블록, 페이지에 매핑합니다.\n\n읽을 때는 여러 채널에 동시에 요청할 수 있습니다. 응답 순서는 달라질 수 있죠. 조각을 다시 합칠 때는 64개가 하나씩만 있어야 합니다.\n\n가중치를 쓸 때는 어떨까요? 채널 0에 4 KiB가 다 찼을까요? 64바이트짜리 조각 4개이니 256바이트뿐입니다. 같은 방식으로 64 KiB를 배치해야 채널마다 4 KiB가 꽉 찹니다.\n\n각 채널에는 가상 AXI 인터페이스를 1개, 2개 또는 4개 둘 수 있습니다. 64바이트의 배수 단위로 주소를 인터리빙할 수 있죠. 이들은 채널 용량을 균등하게 나눠 쓰고 물리 링크 하나를 공유합니다.\n\n이번엔 요청 시점만 바꿔 보죠. 가중치를 고르게 배치해도 한 채널의 읽기가 끝날 때까지 기다렸다가 다음 채널에 요청하면, 대부분의 링크가 유휴 상태로 남습니다.\n\n추론이 멈칫하면 두 가지를 확인하세요. 가중치는 어디에 있고, 몇 개의 채널에서 동시에 읽고 있나요?",
+          "media_focus": true
+        },
+        {
+          "id": 7,
+          "type": "takeaways",
+          "slug": "module2_summary",
+          "title": "플래시 요청을 점검하는 세 가지 기준",
+          "items": [
+            "데이터 경로: 베이스 다이가 플래시를 관리하고 링크가 데이터와 프로토콜 정보를 함께 전달합니다.",
+            "요청 규칙: 64 B 경계에 맞춰 한 페이지 안에서 읽습니다. 쓸 때는 4 KiB 경계에 맞춰 제한 시간 안에 4 KiB를 모두 보냅니다.",
+            "요청 시점: 모델을 불러올 때 가중치를 분산하고, 읽을 때는 서로 독립적인 요청을 동시에 보냅니다."
+          ],
+          "audio": {
+            "script_file": "audio/module2/slide_07_module2_summary.txt",
+            "wav_file": "audio/module2/slide_07_module2_summary.wav",
+            "approved": true,
+            "delivery_file": "audio/module2/slide_07_module2_summary.mp3"
+          },
+          "source_refs": [
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 15
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 16
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 17
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 18
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 35
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 38
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 56
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 58
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 115
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 125
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 128
+            }
+          ],
+          "reference_links": [
+            {
+              "label": "OCP HBF 사양 v0.7.0 · pp. 15–18, 35, 38, 56, 58, 115, 125, 128",
+              "url": "https://www.opencompute.org/documents/ocp-hbf-architecture-specification-v0-7-0-final-pdf#page=15"
+            }
+          ],
+          "transcript": "요청이 스택을 지나는 과정을 다시 짚어 보죠. 프로세서가 주소를 보내면 베이스 다이가 작업 순서를 정하고 플래시에서 데이터를 읽어 돌려줍니다. 링크로는 프로토콜 정보도 보내므로 원시 대역폭 중 일부만 가중치 전송에 쓸 수 있습니다.\n\n다음은 요청 자체입니다. 적은 양을 읽을 때도 시작 주소를 정렬하고 한 페이지 안에서 읽어야 합니다. 플래시에 쓸 때는 정렬된 주소에 4 KiB를 다 채워야 하죠. 제한 시간 안에 베이스 다이에 데이터가 모두 도착해야 합니다.\n\n마지막으로 모델을 어떻게 불러왔는지 확인하세요. 큰 버퍼를 독립된 경로로 나눠도 프로세서가 여러 조각을 동시에 요청해야 효과가 있습니다. 실제 요청 기록을 보면 그렇게 동작하는지 알 수 있습니다."
+        },
+        {
+          "id": 8,
+          "type": "knowledge_check",
+          "slug": "knowledge_check",
+          "title": "조각의 위치와 전송 규칙 확인하기",
+          "subtitle": "첫 번째 문제는 정답을 하나만, 두 번째 문제는 해당하는 답을 모두 선택하세요.",
+          "questions": [
+            {
+              "id": "m2_q1",
+              "prompt": "호스트가 64 B 조각을 채널 0부터 15까지 차례로 반복해 배치합니다. 0번 조각은 채널 0의 로컬 위치 0에 있습니다. 33번 조각은 어디에 있을까요?",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "채널 1, 로컬 위치 2",
+                  "correct": true
+                },
+                {
+                  "id": "b",
+                  "text": "채널 1, 로컬 위치 33",
+                  "correct": false,
+                  "feedback_incorrect": "33은 전역 위치입니다. 채널 1에서는 이 채널에 배치된 조각만 셉니다. 1번, 17번, 33번의 로컬 위치는 각각 0, 1, 2입니다."
+                },
+                {
+                  "id": "c",
+                  "text": "채널 2, 로컬 위치 1",
+                  "correct": false,
+                  "feedback_incorrect": "두 바퀴를 돌았으므로 로컬 위치는 2입니다. 채널 0에서 한 칸 더 가면 채널 1입니다. 따라서 채널 1의 로컬 위치 2입니다."
+                },
+                {
+                  "id": "d",
+                  "text": "채널 0, 로컬 위치 2",
+                  "correct": false,
+                  "feedback_incorrect": "채널 0의 로컬 위치 2에는 32번 조각이 있습니다. 33번은 다음 채널인 채널 1의 같은 위치에 있습니다."
+                }
+              ],
+              "feedback_correct": "맞습니다. 채널 1의 로컬 위치 0, 1, 2에는 각각 1번, 17번, 33번 조각이 들어갑니다. 채널 16개를 한 바퀴 돌 때마다 각 채널에 조각이 하나씩 추가됩니다.",
+              "feedback_incorrect": "조각 번호를 16으로 나눈 몫이 로컬 위치이고 나머지가 채널 번호입니다. 33번 조각은 채널 1의 로컬 위치 2에 있습니다."
+            },
+            {
+              "id": "m2_q2",
+              "multiple": true,
+              "prompt": "로컬 페이지 크기가 4 KiB일 때 플래시 전송 규칙에 맞는 동작을 모두 선택하세요.",
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "페이지의 마지막 64 B를 한 번에 읽습니다.",
+                  "correct": true
+                },
+                {
+                  "id": "b",
+                  "text": "페이지 끝에서 64 B 앞선 지점부터 128 B를 한 번에 읽습니다.",
+                  "correct": false
+                },
+                {
+                  "id": "c",
+                  "text": "다음 페이지의 첫 64 B를 별도 요청으로 읽습니다.",
+                  "correct": true
+                },
+                {
+                  "id": "d",
+                  "text": "채널 16개에 각각 256 B씩 보내면 로컬 플래시 쓰기 한 건이 완성된 것으로 봅니다.",
+                  "correct": false
+                },
+                {
+                  "id": "e",
+                  "text": "해당 채널에서 정렬된 로컬 주소에 쓸 4 KiB 전체를 제한 시간 안에 전달합니다.",
+                  "correct": true
+                }
+              ],
+              "feedback_correct": "맞습니다. 두 읽기 요청 모두 각자의 페이지를 벗어나지 않습니다. 쓰기는 한 채널에 제한 시간 안에 4 KiB가 모두 도착해야 합니다.",
+              "feedback_incorrect": "페이지에 64 B만 남았을 때 128 B를 읽으면 경계를 넘습니다. 정렬된 64 B 읽기 두 건으로 나누세요. 각 채널에 256 B씩만 쓰면 어느 채널에서도 로컬 쓰기 단위가 채워지지 않습니다."
+            }
+          ],
+          "audio": {
+            "script_file": "audio/module2/slide_08_knowledge_check.txt",
+            "wav_file": "audio/module2/slide_08_knowledge_check.wav",
+            "approved": true,
+            "delivery_file": "audio/module2/slide_08_knowledge_check.mp3"
+          },
+          "source_refs": [
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 15
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 22
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 56
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 58
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 114
+            }
+          ],
+          "transcript": "가중치 버퍼를 예로 두 문제를 풀어 보세요. 먼저 주소 배치 규칙을 이용해 특정 조각이 어느 채널의 어떤 위치에 있는지 찾습니다.\n\n다음은 가중치를 저장하고 읽을 때 어떤 전송이 허용되는지 묻는 문제입니다. 해당하는 답을 모두 고르세요.\n\n두 문제에 한 번씩 답을 제출하면 정답 여부와 관계없이 계속 진행할 수 있습니다. 피드백을 읽고 다시 풀어 보셔도 좋습니다."
         },
         {
           "id": 9,
@@ -949,12 +2225,44 @@
           "slug": "up_next",
           "next_module_number": 3,
           "next_module_title": "AI 서빙을 위한 HBF 프로그래밍",
-          "thank_you_message": "잘했습니다. 모듈 2, HBF가 용량을 xPU에 연결하는 방식을 마쳤습니다.",
+          "thank_you_message": "모듈 2 ‘HBF가 용량을 xPU에 연결하는 방식’을 마쳐 주셔서 감사합니다.",
           "audio": {
             "script_file": "audio/module2/slide_09_up_next.txt",
             "wav_file": "audio/module2/slide_09_up_next.wav",
-            "approved": true
-          }
+            "approved": true,
+            "delivery_file": "audio/module2/slide_09_up_next.mp3"
+          },
+          "source_refs": [
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 17
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 58
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 113
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 117
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 125
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 128
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 129
+            }
+          ],
+          "transcript": "모듈 2를 마쳐 주셔서 감사합니다. 프로세서에서 플래시로 요청이 가고 가중치가 돌아오는 과정을 살펴봤습니다. 링크가 비어 있어도 다른 채널에 저장된 데이터를 대신 읽을 수 없는 이유도 알게 됐죠.\n\n모듈 3에서는 고대역폭 메모리에 둘 데이터와 고대역폭 플래시에 둘 데이터를 구분해 봅니다. 병렬 읽기 일정을 짜고 쓰기와 마모를 관리하면서, 계속 커지는 키·값 캐시를 위한 공간을 확보하는 방법을 살펴보겠습니다."
         }
       ]
     },
@@ -962,7 +2270,7 @@
       "id": 3,
       "slug": "programming-hbf",
       "title": "AI 서빙을 위한 HBF 프로그래밍",
-      "subtitle": "메모리 매핑, 신뢰성, 가중치, KV 캐시 및 모델 서빙 배치",
+      "subtitle": "가중치와 KV 캐시를 옮길 때 드는 비용을 비교하고, 응답 지연을 측정하며 복구를 계획합니다.",
       "module_badge_text": "모듈 3",
       "slides": [
         {
@@ -970,92 +2278,60 @@
           "type": "title",
           "slug": "module_title",
           "title": "AI 서빙을 위한 HBF 프로그래밍",
-          "subtitle": "16채널 스택의 메모리 매핑, 수명 주기 관리 및 데이터 배치",
+          "subtitle": "가중치를 옮겨도 캐시를 옮겨도 확보하는 공간은 같습니다. 사용자가 느끼는 차이는 무엇일까요?",
           "module_number": 3,
           "version_chip": "OCP HBF v0.7.0 · 2026년 8월",
           "audio": {
             "script_file": "audio/module3/slide_01_module_title.txt",
             "wav_file": "audio/module3/slide_01_module_title.wav",
-            "approved": true
+            "approved": true,
+            "delivery_file": "audio/module3/slide_01_module_title.mp3"
           },
           "source_refs": [
             {
               "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
-              "page": 112
+              "page": 13
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 113
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 128
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 129,
+              "note": "The 8 GiB shortfall is the illustrative workload from Module 1, not a device limit."
             }
-          ]
+          ],
+          "transcript": "모듈 3, AI 서빙을 위한 HBF 프로그래밍입니다.\n\n대화를 시작할 때는 모델이 고대역폭 메모리에 들어갑니다. 그런데 몇 번 대화를 주고받자 키와 값을 저장하는 캐시가 커져서 8 GiB가 부족해졌습니다.\n\n고대역폭 플래시로 가중치 8 GiB를 옮길 수도 있고, 그만큼의 캐시를 옮길 수도 있습니다. 어느 쪽이 대화를 더 매끄럽게 이어 갈 수 있을까요?"
         },
         {
           "id": 2,
           "type": "objectives",
           "slug": "objectives",
-          "title": "평가할 소프트웨어 선택 사항",
-          "subtitle": "이 모듈을 마치면 다음을 수행할 수 있습니다.",
+          "title": "데이터 배치가 적절한지 어떻게 확인할까요?",
+          "subtitle": "모델의 가중치를 적재할 때부터 요청이 몰리는 상황에서 답변을 생성할 때까지 살펴봅니다.",
           "objectives": [
-            "HBM과 HBF의 독립적 메모리 관리를 설명합니다.",
-            "NAND 특성을 고려한 쓰기 규칙을 지키면서 병렬 읽기를 최적화합니다.",
-            "수명 주기 및 복구에 대한 호스트 책임을 파악합니다.",
-            "인터리빙 또는 전용 채널 서빙 패턴을 선택합니다.",
-            "워크로드 요구에 따라 모델 가중치와 KV 캐시를 분할합니다."
+            "한 계층의 가중치를 HBM에서 HBF로 옮긴 후 읽기 경로를 추적합니다.",
+            "고정된 가중치를 반복해서 읽는 경우와 커지는 KV 캐시를 읽고 쓰는 경우를 비교합니다.",
+            "쓰기 데이터가 일부만 도착했을 때와 NAND 프로그램 동작이 실패했을 때의 대응 방법을 구분합니다.",
+            "장치 상태와 마모 한도를 바탕으로 리프레시와 복구를 계획합니다.",
+            "첫 토큰까지의 대기 시간과 답변 중간에 멈추는 시간을 따로 측정합니다."
           ],
           "audio": {
             "script_file": "audio/module3/slide_02_objectives.txt",
             "wav_file": "audio/module3/slide_02_objectives.wav",
-            "approved": true
+            "approved": true,
+            "delivery_file": "audio/module3/slide_02_objectives.mp3"
           },
           "source_refs": [
             {
               "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
-              "page": 112
+              "page": 106
             },
-            {
-              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
-              "page": 125
-            }
-          ]
-        },
-        {
-          "id": 3,
-          "type": "content_two_column",
-          "slug": "independent_spaces",
-          "section_label": "메모리 모델",
-          "title": "소프트웨어에는 16개의 독립 선형 공간이 보입니다",
-          "subtitle": "HBF와 HBM은 별도로 관리되며, 채널 읽기는 하나의 전역 순서를 공유하지 않습니다.",
-          "bullets": [
-            {
-              "bold_lead": "분리된 계층",
-              "text": "HBM과 HBF는 용량과 접근 동작이 다르므로 서로 다른 영역을 사용합니다."
-            },
-            {
-              "bold_lead": "채널 로컬 공간",
-              "text": "각 UCIe 채널은 자체 연속 논리 주소 범위를 노출합니다."
-            },
-            {
-              "bold_lead": "병렬 읽기",
-              "text": "가능한 한 많은 채널에 작업을 발행할 때 최대 성능을 얻습니다."
-            },
-            {
-              "bold_lead": "선택적 스크래치패드",
-              "text": "채널별 SRAM은 우선순위가 높은 임시 데이터를 저장할 수 있지만 전원 주기 후에는 유지되지 않습니다."
-            }
-          ],
-          "figure": {
-            "path": "figures/hbf_memory_spaces.svg",
-            "alt": "분리된 HBM 및 HBF 주소 영역과 16개의 채널 로컬 선형 공간 및 선택적 스크래치패드 SRAM으로 나뉜 HBF 영역을 보여 줍니다.",
-            "caption": "전역 맵은 소프트웨어 정책이며, 각 HBF 채널은 독립적인 로컬 리소스로 유지됩니다.",
-            "source": "custom"
-          },
-          "term_refs": [
-            "hbf",
-            "hbm",
-            "scratchpad"
-          ],
-          "audio": {
-            "script_file": "audio/module3/slide_03_independent_spaces.txt",
-            "wav_file": "audio/module3/slide_03_independent_spaces.wav",
-            "approved": true
-          },
-          "source_refs": [
             {
               "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
               "page": 113
@@ -1067,46 +2343,297 @@
             {
               "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
               "page": 116
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 118
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 122
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 126
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 128
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 129
             }
-          ]
+          ],
+          "transcript": "이 모듈을 마치면 어떤 데이터를 HBF로 옮길지, 또 그 선택이 적절한지 어떻게 검증할지 설명할 수 있습니다.\n\n먼저 모델의 한 계층을 살펴보겠습니다. 가중치를 옮기고 나면 프로세서는 다음에 그 가중치가 필요할 때 어디서 찾을까요?\n\n다음은 쓰기입니다. 페이지의 일부만 도착하면 어떻게 될까요? 페이지 전체가 도착했지만 플래시에 기록하지 못했다면요? 두 경우에 호스트가 취할 조치는 다릅니다.\n\n마지막으로 가속기 하나에서 두 서비스를 실행해 봅니다. 답변이 시작되기까지 얼마나 걸리는지, 시작한 뒤에는 끊김 없이 이어지는지 따로 측정합니다. 이 두 수치를 보면 데이터를 옮겨서 공간을 확보할 만한지 판단할 수 있습니다."
+        },
+        {
+          "id": 3,
+          "type": "content_two_column",
+          "slug": "independent_spaces",
+          "section_label": "메모리 모델",
+          "title": "HBM 공간은 언제 다시 써도 될까요?",
+          "subtitle": "호스트는 HBM과 HBF를 따로 관리합니다. 가중치를 복사해도 원본은 공간을 차지합니다.",
+          "bullets": [
+            {
+              "bold_lead": "가중치 복사",
+              "text": "HBF에 공간을 할당하고 쓰기에 성공했는지 확인합니다."
+            },
+            {
+              "bold_lead": "읽기 위치 변경",
+              "text": "새 요청이 올바른 UCIe 채널과 로컬 오프셋을 가리키도록 합니다."
+            },
+            {
+              "bold_lead": "기존 공간 해제",
+              "text": "HBM의 원본이 필요한 요청이 모두 끝날 때까지 기다립니다."
+            },
+            {
+              "bold_lead": "스크래치패드 SRAM",
+              "text": "지원 여부와 주소, 크기를 확인하세요. 복구용이 아니라 임시 결과를 저장하는 공간입니다."
+            }
+          ],
+          "figure": {
+            "path": "figures/hbf_memory_spaces.svg",
+            "alt": "호스트는 HBM과 HBF를 따로 매핑합니다. 채널 0과 채널 1의 같은 오프셋 0x1000은 서로 다른 데이터를 가리킵니다. 선택 기능인 SRAM은 채널별로 제공됩니다.",
+            "caption": "파란색으로 표시한 두 곳은 오프셋은 같지만 위치는 다릅니다. 읽으려면 채널 번호까지 포함한 전체 주소가 필요합니다.",
+            "source": "custom",
+            "text_inventory": {
+              "sha256": "7c756079132e5e63cc193d5c8a9b03c0fa9adda2ab5d6728ea2ee58d2cb0de7e",
+              "entries": [
+                {
+                  "text": "등급 3 예시: 하나의 호스트 주소 맵과 두 메모리 계층"
+                },
+                {
+                  "text": "호스트 전역 주소 맵"
+                },
+                {
+                  "text": "HBM 영역"
+                },
+                {
+                  "text": "HBF 영역"
+                },
+                {
+                  "text": "HBF 채널별 로컬 주소 공간"
+                },
+                {
+                  "text": "CH0"
+                },
+                {
+                  "text": "CH1"
+                },
+                {
+                  "text": "CH2"
+                },
+                {
+                  "text": "CH3"
+                },
+                {
+                  "text": "CH4"
+                },
+                {
+                  "text": "CH5"
+                },
+                {
+                  "text": "CH6"
+                },
+                {
+                  "text": "CH7"
+                },
+                {
+                  "text": "CH8"
+                },
+                {
+                  "text": "CH9"
+                },
+                {
+                  "text": "CH10"
+                },
+                {
+                  "text": "CH11"
+                },
+                {
+                  "text": "CH12"
+                },
+                {
+                  "text": "CH13"
+                },
+                {
+                  "text": "CH14"
+                },
+                {
+                  "text": "CH15"
+                },
+                {
+                  "text": "파란색 표시는 CH0과 CH1의 오프셋 0x1000입니다. 서로 다른 두 위치를 가리킵니다."
+                },
+                {
+                  "text": "SRAM 선택 지원"
+                },
+                {
+                  "text": "채널별 스크래치패드 · 높은 우선순위 · 휘발성 · 지원 여부 확인"
+                }
+              ]
+            }
+          },
+          "term_refs": [
+            "hbf",
+            "hbm",
+            "ucie",
+            "scratchpad"
+          ],
+          "audio": {
+            "script_file": "audio/module3/slide_03_independent_spaces.txt",
+            "wav_file": "audio/module3/slide_03_independent_spaces.wav",
+            "approved": true,
+            "delivery_file": "audio/module3/slide_03_independent_spaces.mp3"
+          },
+          "source_refs": [
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 13
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 106
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 113,
+              "note": "The handoff sequence illustrates one software policy for managing separate allocations. It is not a mandated migration API."
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 114
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 115
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 116
+            }
+          ],
+          "reference_links": [
+            {
+              "label": "OCP HBF · pp. 113–116",
+              "url": "https://www.opencompute.org/documents/ocp-hbf-architecture-specification-v0-7-0-final-pdf#page=113"
+            }
+          ],
+          "transcript": "모델의 한 계층에 쓰이는 가중치를 HBF에 저장했습니다. 이제 HBM에 여유 공간이 생겼을까요?\n\n복사만 했다면 아직 아닙니다. 원본이 그대로 공간을 차지하니까요. 호스트는 두 영역을 따로 관리합니다. 따라서 소프트웨어가 앞으로 어디서 읽을지, 기존 공간을 언제 다시 쓸지 결정해야 합니다.\n\n한 가지 방법을 살펴보죠. HBF에 공간을 할당하고 가중치를 쓴 다음, 쓰기가 성공했는지 확인합니다. 이후의 읽기 요청은 새 위치로 보냅니다. 기존 공간을 해제하기 전에는 그곳의 데이터가 필요한 요청이 더 이상 없는지 확인합니다.\n\n그렇다면 HBF에서 위치는 어떻게 지정할까요? 호스트가 채널 번호와 로컬 오프셋을 모두 지정해야 합니다. 그림에서 파란색으로 표시한 두 곳은 오프셋이 같습니다. 하지만 채널이 달라서 서로 다른 위치를 가리킵니다.\n\n일부 제품은 임시 결과를 저장하는 스크래치패드 SRAM도 제공합니다. 예를 들어 한 계층에서 계산한 값을 다음 계층이 쓸 수 있도록 여기에 남겨 둘 수 있습니다. 먼저 장치 설정에서 시작 주소와 크기를 확인하세요.\n\n전원을 끄면 스크래치패드의 내용은 사라집니다. 모델 가중치를 복구할 사본은 SSD에 따로 보관하세요."
         },
         {
           "id": 4,
           "type": "content_two_column",
           "slug": "parallel_reads_structured_writes",
           "section_label": "프로그래밍 모델",
-          "title": "병렬 읽기는 쉽지만 쓰기에는 구조가 필요합니다",
-          "subtitle": "넓게 읽고, 완전한 페이지를 쓰며, 마모를 명시적으로 관리합니다.",
+          "title": "어떤 작업에서 순서를 지켜야 할까요?",
+          "subtitle": "여러 블록을 동시에 처리하더라도 각 블록 안에서는 쓰기 순서를 지켜야 합니다.",
           "bullets": [
             {
-              "bold_lead": "병렬로 읽기",
-              "text": "채널은 독립적으로 동작하며 비순차적으로 완료될 수 있습니다."
+              "bold_lead": "병렬 읽기",
+              "text": "AXI ID가 다르면 완료 순서가 바뀔 수 있습니다. 채널 전체에 공통으로 적용되는 완료 순서는 없습니다."
             },
             {
-              "bold_lead": "순차적으로 쓰기",
-              "text": "서로 다른 블록이 병렬로 동작하더라도 하나의 NAND 블록 안에서는 페이지가 순서대로 진행됩니다."
+              "bold_lead": "쓰기 단위",
+              "text": "베이스 다이가 제한 시간 내에 4 KiB를 모두 모아야 합니다. 시간이 초과되면 4 KiB 전체를 다시 보냅니다."
             },
             {
-              "bold_lead": "기존 방식의 GC 없음",
-              "text": "HBF는 활성 데이터를 물리적 위치 사이에서 자동으로 이동하지 않습니다."
+              "bold_lead": "페이지 순서",
+              "text": "각 NAND 블록에서 N번 페이지를 N+1번보다 먼저 보냅니다. 블록을 다시 쓸 때는 0번부터 시작합니다."
             },
             {
-              "bold_lead": "영역 재매핑",
-              "text": "베이스 다이 또는 호스트가 제어하는 마모 평준화가 채널 로컬 주소를 새로운 물리 위치로 재지정합니다."
+              "bold_lead": "호스트의 영역 교환",
+              "text": "두 영역을 무효화하고 다시 쓸 때까지 읽기를 중단합니다. 재매핑만으로 유효한 데이터가 복사되지는 않습니다."
             }
           ],
           "figure": {
             "path": "figures/read_write_wear.svg",
-            "alt": "병렬 HBF 읽기, NAND 블록 내 순차 쓰기, 호스트 제어형 핫 영역-콜드 영역 재매핑을 비교합니다.",
-            "caption": "HBF는 플래시 수명 주기 동작을 SSD 컨트롤러 모델 뒤에 숨기지 않고 노출합니다.",
-            "source": "custom"
+            "alt": "병렬 읽기에서는 ID로 응답과 요청을 연결합니다. 한 블록 안에서는 페이지 순서대로 씁니다. 영역을 교환하면 데이터를 복사하지 않고 쓰기 위치를 바꿉니다.",
+            "caption": "같은 다이의 여러 뱅크에서 같은 페이지 번호를 쓰면 처리량이 높아집니다. 서로 다른 다이는 독립적으로 동작합니다.",
+            "source": "custom",
+            "text_inventory": {
+              "sha256": "006752f55f027fa157aeb89b86680a162ebb7360a701c74df68f9906f8cba20a",
+              "entries": [
+                {
+                  "text": "병렬 읽기, 순차 쓰기 및 영역 교환"
+                },
+                {
+                  "text": "병렬 읽기"
+                },
+                {
+                  "text": "여러 채널 동시 사용"
+                },
+                {
+                  "text": "채널 간 완료 순서 제약 없음"
+                },
+                {
+                  "text": "ID로 요청과 응답 연결"
+                },
+                {
+                  "text": "쓰기 규칙"
+                },
+                {
+                  "text": "1 · 페이지 N"
+                },
+                {
+                  "text": "2 · 페이지 N + 1"
+                },
+                {
+                  "text": "3 · 페이지 N + 2"
+                },
+                {
+                  "text": "블록 안에서는 순차 쓰기"
+                },
+                {
+                  "text": "블록 간에는 병렬 쓰기"
+                },
+                {
+                  "text": "4 KiB씩 모아 쓰기"
+                },
+                {
+                  "text": "영역 재매핑"
+                },
+                {
+                  "text": "핫 영역"
+                },
+                {
+                  "text": "콜드 영역"
+                },
+                {
+                  "text": "호스트 또는 베이스 다이가 관리"
+                },
+                {
+                  "text": "교환 전 두 영역 무효화"
+                },
+                {
+                  "text": "자동 데이터 복사 없음"
+                },
+                {
+                  "text": "영역을 교환하면 이후 쓰기 위치가 바뀝니다. 호스트가 다시 쓸 때까지 두 영역 모두에서 읽기를 중단합니다."
+                }
+              ]
+            }
           },
           "audio": {
             "script_file": "audio/module3/slide_04_parallel_reads_structured_writes.txt",
             "wav_file": "audio/module3/slide_04_parallel_reads_structured_writes.wav",
-            "approved": true
+            "approved": true,
+            "delivery_file": "audio/module3/slide_04_parallel_reads_structured_writes.mp3"
           },
           "source_refs": [
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 57
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 58
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 114
+            },
             {
               "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
               "page": 115
@@ -1117,53 +2644,72 @@
             },
             {
               "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 118
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 121
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
               "page": 122
             }
-          ]
+          ],
+          "term_refs": [
+            "axi",
+            "base_die"
+          ],
+          "reference_links": [
+            {
+              "label": "OCP HBF · pp. 57–58, 115, 117–118, 121–122",
+              "url": "https://www.opencompute.org/documents/ocp-hbf-architecture-specification-v0-7-0-final-pdf#page=57"
+            }
+          ],
+          "transcript": "가속기가 한 계층에서 데이터 조각 16개를 동시에 읽어야 합니다. 조각이 서로 다른 채널에 있으면 병렬로 요청할 수 있죠. 모두 채널 0에 있으면 나머지 15개 채널을 쓸 수 없습니다.\n\n같은 AXI 인터페이스에서 식별자가 같은 읽기 요청은 순서대로 완료됩니다. 식별자가 다르면 응답 순서가 바뀔 수 있습니다. 서로 다른 채널이 보조를 맞출 필요는 없습니다.\n\n가중치를 적재할 때 베이스 다이는 4 KiB를 모두 모아 NAND로 보냅니다. 64바이트씩 보낸다면 총 64조각이죠. 한 조각이라도 빠져서 시간 초과가 발생하면 호스트는 4 KiB 전체를 다시 보낼 수 있습니다.\n\n시간 초과는 프로그램 실패와 다릅니다. 데이터가 부족해 프로그램 동작을 시작하지도 못한 상태니까요.\n\n한 블록 안에서는 0번, 1번, 2번 순서로 페이지를 보냅니다. 특정 페이지만 덮어쓸 수는 없습니다. 다시 쓰려면 0번 페이지부터 시작합니다. 다른 블록은 병렬로 쓸 수 있습니다. 처리량을 높이려면 같은 다이의 여러 뱅크에서 같은 페이지 번호를 사용하세요. 서로 다른 다이는 독립적으로 동작합니다.\n\n한쪽이 더 빨리 마모되면 어떻게 할까요? 베이스 다이와 호스트 중 누가 마모 평준화를 맡는지 확인합니다. 호스트가 맡는다면 블록을 쪼개지 않고 각 채널을 같은 크기의 영역으로 나눌 수 있습니다. 프로그램 및 소거 횟수를 비교해 많이 쓴 영역과 덜 마모된 영역의 매핑을 맞바꿉니다.\n\n이때 바뀌는 건 앞으로 쓸 위치입니다. HBF는 유효한 데이터를 옮기거나 가비지 컬렉션을 수행하지 않습니다. 교환 전에 두 영역 모두에 유효한 데이터가 없는지 확인하고, 다시 쓸 때까지 두 영역의 읽기를 중단하세요."
         },
         {
           "id": 5,
           "type": "content_grid",
           "slug": "reliability_host_contract",
           "section_label": "운영 및 수명 주기",
-          "title": "신뢰성은 호스트와 공유하는 계약입니다",
-          "subtitle": "베이스 다이가 상태를 보고하면 호스트 소프트웨어가 이를 정책과 복구 동작으로 전환합니다.",
+          "title": "호스트는 어떻게 대응해야 할까요?",
+          "subtitle": "베이스 다이가 보고한 상태와 제품의 동작 한도에 따라 조치를 선택합니다.",
           "mobile_scroll": true,
           "grid_cols": 3,
           "cards": [
             {
               "title": "내구성",
-              "body": "최대 및 평균 프로그램/소거 횟수를 모니터링합니다. 수명 주기는 워크로드와 제품에 따라 달라집니다.",
+              "body": "현재 평균 프로그램 및 소거 횟수를 제품의 정격 최댓값과 비교합니다.",
               "icon": "◫",
               "tone": "neutral"
             },
             {
               "title": "리프레시",
-              "body": "일반적으로 24~48시간마다 제품이 정의한 리프레시를 예약하고 읽기 교란 위험에 대응합니다.",
+              "body": "제품의 보존 시간과 읽기 횟수를 확인합니다. 같은 다이에 읽기와 리프레시를 동시에 요청하지 마세요.",
               "icon": "↻",
               "tone": "warning"
             },
             {
-              "title": "열 관리",
-              "body": "0°C에서 105°C까지 정상, 경미한 스로틀링, 심각한 스로틀링 및 종료 상태로 동작합니다.",
+              "title": "온도",
+              "body": "접합 온도(0°C~105°C)를 모니터링합니다. 스로틀링이 심해지면 일반적인 읽기와 쓰기가 중단됩니다.",
               "icon": "◒",
               "tone": "warning"
             },
             {
-              "title": "오류",
-              "body": "보고된 상태에 따라 재시도, 리프레시, 재실행, 대기 또는 용량 폐기를 수행합니다.",
+              "title": "블록 재실행",
+              "body": "3번 페이지에서 실패해 재실행 요청을 받으면 0~3번 페이지를 순서대로 다시 쓴 뒤 4번을 보냅니다.",
               "icon": "!",
               "tone": "risk"
             },
             {
-              "title": "보안",
-              "body": "전원 인가 시 삭제와 안전 삭제는 보편적 인라인 보호가 아니라 선택적인 제품별 제어 기능입니다.",
+              "title": "저장된 데이터 보호",
+              "body": "전원 인가 시 삭제와 안전 삭제는 선택 기능입니다. 전원을 껐다 켜기만 해서는 삭제를 보장할 수 없습니다.",
               "icon": "◇",
               "tone": "risk"
             },
             {
-              "title": "영구 사본",
-              "body": "영구 데이터와 복구 소스에는 SSD와 같은 영구 스토리지를 사용합니다.",
+              "title": "복구용 사본",
+              "body": "원본 가중치는 SSD 같은 영구 스토리지에 보관합니다. HBF는 장기 백업용이 아닙니다.",
               "icon": "▰",
               "tone": "neutral"
             }
@@ -1171,7 +2717,8 @@
           "audio": {
             "script_file": "audio/module3/slide_05_reliability_host_contract.txt",
             "wav_file": "audio/module3/slide_05_reliability_host_contract.wav",
-            "approved": true
+            "approved": true,
+            "delivery_file": "audio/module3/slide_05_reliability_host_contract.mp3"
           },
           "source_refs": [
             {
@@ -1180,41 +2727,364 @@
             },
             {
               "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 107
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
               "page": 118
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 119
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 120
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 121
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 122
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 123
             },
             {
               "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
               "page": 124
             }
-          ]
+          ],
+          "reference_links": [
+            {
+              "label": "OCP HBF · pp. 106–107, 118–124",
+              "url": "https://www.opencompute.org/documents/ocp-hbf-architecture-specification-v0-7-0-final-pdf#page=106"
+            }
+          ],
+          "transcript": "서비스에서 토큰을 생성하는 도중에 베이스 다이가 문제를 보고했습니다. 호스트가 무엇을 해야 할지는 보고된 상태에 따라 달라집니다.\n\n예를 들어 3번 페이지에서 프로그램 동작이 실패했습니다. 장치가 블록 재실행을 요청했다면 3번 페이지만 다시 써서는 안 됩니다. 정상임을 확인한 사본으로 0번부터 3번 페이지까지 순서대로 다시 쓴 뒤, 4번 페이지부터 이어 갑니다. 원본 가중치를 SSD에 보관하는 이유 중 하나입니다.\n\n일시적인 제한이라면 해제될 때까지 기다리세요. 장치가 특정 영역을 사용할 수 없다고 표시하면 이후 공간을 할당할 때 그 영역을 제외합니다.\n\n장애가 나기 전에 할 수 있는 일도 있습니다. 현재 평균 프로그램 및 소거 횟수를 제품의 정격 최댓값과 비교하세요. 정격 수명은 10년입니다. 다만 내구성 지표가 그 전에 100%에 도달하면 그때가 수명의 끝입니다.\n\n리프레시를 계획할 때는 제품의 데이터 보존 시간을 확인합니다. 사양에서 보장하는 시간은 전원이 켜진 상태에서 85°C일 때 24시간입니다. 일반적인 리프레시 주기가 24시간에서 48시간이라고 해서 이 온도에서 48시간을 보장하는 것은 아닙니다.\n\n가중치가 바뀌지 않아도 자주 읽으면 블록에 읽기 교란이 생길 수 있습니다. 읽기 횟수를 확인하고 필요하면 리프레시를 앞당기세요. 같은 다이에 읽기와 리프레시 명령을 동시에 보내면 안 됩니다. 다른 다이에서는 계속 읽어도 됩니다.\n\n접합 온도도 살펴보세요. 스로틀링이 가벼우면 서비스가 느려지고, 심해지면 일반적인 읽기와 쓰기가 중단됩니다. 온도가 더 오르면 장치가 꺼질 수 있습니다.\n\n끝으로 제품이 지원하는 보호 기능을 확인하세요. 전원 인가 시 삭제와 안전 삭제는 선택 기능입니다. 전원이 끊겼다고 해서 기존 데이터가 지워졌다고 볼 수는 없습니다."
         },
         {
           "id": 6,
           "type": "content_diagram",
           "slug": "serving_patterns",
-          "section_label": "서빙 아키텍처",
-          "title": "인터리빙이 모델 서빙 패턴을 결정합니다",
+          "section_label": "가속기 공유",
+          "title": "두 모델이 동시에 요청을 처리하면 어떻게 될까요?",
           "figure": {
             "path": "figures/m3_serving_patterns.mp4",
             "media_type": "video",
             "poster": "figures/m3_serving_patterns_poster.png",
-            "alt": "16채널 HBF 그리드가 하나의 완전 인터리빙 모델, 두 개의 인터리빙 모델, 전용 채널 그룹 및 선택된 전문가 혼합 영역으로 전환되는 애니메이션입니다.",
-            "caption": "전체 인터리빙은 대역폭을 극대화하고, 전용 그룹은 총 대역폭을 격리 및 용량 제어와 맞바꿉니다.",
+            "alt": "코딩 도우미가 단독으로 실행되다가 번역 서비스와 번갈아 작동한 뒤 두 서비스가 동시에 요청을 처리합니다. 전문가 혼합 모델은 토큰에 따라 서로 다른 가중치를 선택합니다.",
+            "caption": "두 모델의 가중치를 HBF에 두면 모델을 바꿀 때 다시 불러오지 않아도 됩니다. 두 모델을 함께 실행하면 읽기 요청이 경합할 수 있습니다.",
             "source": "custom",
-            "autoplay": true,
-            "loop": true,
-            "muted": true
+            "autoplay": false,
+            "loop": false,
+            "muted": true,
+            "text_inventory": {
+              "sha256": "85e19e3ae62167c8806246654c657e9e09adf34adc2fa7844d5e06d9f4fa2d37",
+              "entries": [
+                {
+                  "text": "가속기 공유",
+                  "at_seconds": 0
+                },
+                {
+                  "text": "번역",
+                  "at_seconds": 0.997
+                },
+                {
+                  "text": "코딩 도우미",
+                  "at_seconds": 1.995
+                },
+                {
+                  "text": "두 요청이 동시에 들어오면?",
+                  "at_seconds": 4.987
+                },
+                {
+                  "text": "가중치가 HBM 용량을 초과",
+                  "at_seconds": 10.047
+                },
+                {
+                  "text": "xPU",
+                  "at_seconds": 10.047
+                },
+                {
+                  "text": "HBM",
+                  "at_seconds": 10.746
+                },
+                {
+                  "text": "가중치 일부를 HBF로 이동",
+                  "at_seconds": 15.648
+                },
+                {
+                  "text": "HBF",
+                  "at_seconds": 15.648
+                },
+                {
+                  "text": "답변 생성 중",
+                  "at_seconds": 17.655
+                },
+                {
+                  "text": "가중치 병렬 읽기",
+                  "at_seconds": 20.06
+                },
+                {
+                  "text": "가중치가 제때 도착할까?",
+                  "at_seconds": 22.98
+                },
+                {
+                  "text": "한 번에 한 요청씩",
+                  "at_seconds": 26.555
+                },
+                {
+                  "text": "두 모델 모두 HBF에 유지",
+                  "at_seconds": 32.189
+                },
+                {
+                  "text": "번역 모델로 전환",
+                  "at_seconds": 35.074
+                },
+                {
+                  "text": "SSD에서 다시 읽을 필요 없음",
+                  "at_seconds": 37.022
+                },
+                {
+                  "text": "첫 단어까지 걸리는 시간",
+                  "at_seconds": 40.445
+                },
+                {
+                  "text": "안녕하세요",
+                  "at_seconds": 41.579
+                },
+                {
+                  "text": "요청이 겹칠 때",
+                  "at_seconds": 45.186
+                },
+                {
+                  "text": "두 모델 동시 실행",
+                  "at_seconds": 48.684
+                },
+                {
+                  "text": "읽기 요청 경합",
+                  "at_seconds": 51.574
+                },
+                {
+                  "text": "코딩 답변이 잠시 멈춤",
+                  "at_seconds": 54.058
+                },
+                {
+                  "text": "채널 그룹 분리",
+                  "at_seconds": 57.376
+                },
+                {
+                  "text": "간섭 감소",
+                  "at_seconds": 60.71
+                },
+                {
+                  "text": "모델별 대역폭 감소",
+                  "at_seconds": 62.883
+                },
+                {
+                  "text": "한 모델에서도 달라지는 수요",
+                  "at_seconds": 65.584
+                },
+                {
+                  "text": "라우터",
+                  "at_seconds": 66.772
+                },
+                {
+                  "text": "전문가 혼합 모델",
+                  "at_seconds": 68.374
+                },
+                {
+                  "text": "전문가별 가중치",
+                  "at_seconds": 68.814
+                },
+                {
+                  "text": "첫 토큰",
+                  "at_seconds": 70.743
+                },
+                {
+                  "text": "다음 토큰",
+                  "at_seconds": 73.799
+                },
+                {
+                  "text": "다양한 요청을 섞어 테스트",
+                  "at_seconds": 76.451
+                },
+                {
+                  "text": "모델 전환 후 첫 토큰까지",
+                  "at_seconds": 78.814
+                },
+                {
+                  "text": "전환",
+                  "at_seconds": 78.814
+                },
+                {
+                  "text": "부하가 걸릴 때의 토큰 간격",
+                  "at_seconds": 81.795
+                },
+                {
+                  "text": "시간 예시",
+                  "at_seconds": 85.699
+                }
+              ]
+            },
+            "sync_to_narration": true,
+            "duration_seconds": 86.23333333333333
           },
-          "caption": "모델 배치는 하나의 대형 모델, 여러 상주 모델 또는 선택적으로 활성화되는 전문가 등 워크로드를 따릅니다.",
+          "caption": "모델 전환 후 첫 토큰이 나오기까지 걸리는 시간을 재세요. 이어서 다른 서비스의 요청이 있을 때와 없을 때의 토큰 간격을 비교하세요.",
           "term_refs": [
             "moe"
           ],
           "audio": {
             "script_file": "audio/module3/slide_06_serving_patterns.txt",
             "wav_file": "audio/module3/slide_06_serving_patterns.wav",
-            "approved": true
+            "approved": true,
+            "delivery_file": "audio/module3/slide_06_serving_patterns.mp3"
           },
           "source_refs": [
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 125
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 126,
+              "note": "The translation service and coding assistant are teaching examples. The suggested timing tests are workload checks, not specification limits."
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 127
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 128
+            }
+          ],
+          "reference_links": [
+            {
+              "label": "OCP HBF · pp. 125–128",
+              "url": "https://www.opencompute.org/documents/ocp-hbf-architecture-specification-v0-7-0-final-pdf#page=125"
+            }
+          ],
+          "transcript": "번역 서비스와 코딩 도우미가 가속기 하나를 공유합니다. 두 서비스에 요청이 동시에 들어오면 어떻게 될까요?\n\n먼저 코딩 도우미만 실행해 봅니다. 모델이 너무 커서 가중치가 HBM에 마련한 공간에 다 들어가지 않습니다. 가중치 일부를 HBF로 옮깁니다. 모델이 답변을 생성하는 동안 프로세서는 가중치의 여러 부분을 병렬로 읽습니다. 다음 계산에 필요한 가중치가 제때 도착하는지 확인해야 합니다.\n\n이번에는 두 서비스가 번갈아 요청을 처리합니다. 두 모델의 가중치가 모두 HBF에 들어간다면 다음 요청이 올 때까지 그대로 둘 수 있습니다. 번역 요청이 들어오면 번역 모델로 전환합니다. SSD에서 가중치를 다시 불러올 필요가 없죠. 번역문의 첫 단어가 나오기까지 얼마나 걸리는지 재 봅니다.\n\n이제 두 서비스를 동시에 실행해 보죠. 코딩 도우미가 답변하는 도중에 번역 모델도 가중치를 읽기 시작합니다. 두 요청이 같은 자원을 놓고 경합하면 코딩 도우미의 답변이 잠시 끊길 수 있습니다. 메모리 채널을 두 그룹으로 나눠 각 모델에 하나씩 할당할 수도 있습니다. 그러면 간섭은 줄지만, 한 모델이 혼자 쓸 수 있는 대역폭도 줄어듭니다.\n\n모델이 하나여도 필요한 데이터는 달라질 수 있습니다. 전문가 혼합 모델에서는 라우터가 토큰마다 일부 전문가를 선택합니다. 다음 토큰에는 다른 가중치가 필요할 수 있죠.\n\n실제 서비스처럼 여러 요청을 섞어 보세요. 모델 전환 후 첫 토큰이 나오기까지 걸린 시간과, 두 서비스가 모두 바쁠 때의 토큰 간격을 재 보세요. 두 지표가 알려 주는 건 서로 다릅니다.",
+          "media_focus": true
+        },
+        {
+          "id": 7,
+          "type": "content_table",
+          "slug": "weights_kv_cache",
+          "section_label": "AI 데이터 배치",
+          "title": "HBM에서 8 GiB를 비우는 두 가지 방법",
+          "subtitle": "가중치 64 GiB + KV 캐시 24 GiB = 88 GiB입니다. 어느 쪽을 옮겨도 HBM 80 GiB가 꽉 찹니다.",
+          "term_refs": [
+            "kv_cache"
+          ],
+          "audio": {
+            "script_file": "audio/module3/slide_07_weights_kv_cache.txt",
+            "wav_file": "audio/module3/slide_07_weights_kv_cache.wav",
+            "approved": true,
+            "delivery_file": "audio/module3/slide_07_weights_kv_cache.mp3"
+          },
+          "source_refs": [
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 58
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 106
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 122
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 128
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 129,
+              "note": "Illustrative HBM budget from Module 1. These placements describe two possible workloads, not mandated tiering policies."
+            }
+          ],
+          "reference_links": [
+            {
+              "label": "OCP HBF · pp. 128–129",
+              "url": "https://www.opencompute.org/documents/ocp-hbf-architecture-specification-v0-7-0-final-pdf#page=128"
+            }
+          ],
+          "transcript": "두 방법을 같은 조건에서 비교해 보겠습니다. 가중치와 캐시에 쓸 수 있는 HBM은 80 GiB입니다. 가중치는 64 GiB를 차지하고, 키와 값을 담는 KV 캐시는 24 GiB까지 커졌습니다. 8 GiB를 비워야 합니다.\n\n먼저 가중치 8 GiB를 HBF로 옮겨 보죠. HBM에는 가중치 56 GiB와 캐시 24 GiB가 남습니다. 추론 중에는 가중치가 거의 바뀌지 않습니다. 다만 해당 계층을 실행할 때마다 계산에 필요한 가중치가 제때 도착해야 합니다.\n\n이번에는 가중치 대신 캐시 8 GiB를 옮깁니다. HBM에는 가중치 64 GiB가 모두 남고, 나머지 16 GiB는 캐시가 차지합니다.\n\n프리필 단계에서 모델은 프롬프트를 처리하며 캐시를 만듭니다. 디코드 단계에서는 토큰을 생성할 때마다 이전 항목을 읽고 새 항목을 추가합니다. 오래전에 저장한 항목도 다시 필요할 수 있습니다. 새 항목을 플래시에 저장한다면 4 KiB씩 모아서 써야 하고 마모도 고려해야 합니다.\n\n두 방법 모두 80 GiB를 꽉 채웁니다. 다음 토큰 때문에 캐시 항목이 하나 더 생기면 어떻게 될까요?\n\n캐시가 더 커질 수 있도록 8 GiB보다 조금 더 옮겨 두세요. 그런 다음 두 경우 모두 같은 긴 프롬프트를 쓰고, 동시에 진행하는 대화 수도 같게 맞춥니다. 첫 토큰까지 걸리는 시간, 토큰 사이의 간격, 플래시에 쓰는 데이터양을 비교하세요.",
+          "columns": [
+            "비교 항목",
+            "가중치 8 GiB를 HBF로 이동",
+            "KV 캐시 8 GiB를 HBF로 이동"
+          ],
+          "rows": [
+            [
+              "HBM에 남는 데이터",
+              "가중치 56 GiB + 캐시 24 GiB",
+              "가중치 64 GiB + 캐시 16 GiB"
+            ],
+            [
+              "HBF에서 읽는 데이터",
+              "해당 계층을 실행할 때마다 필요한 가중치",
+              "다음 토큰을 생성하는 데 필요한 기존 캐시 항목"
+            ],
+            [
+              "HBF에 쓰는 데이터",
+              "모델을 적재할 때 쓰는 가중치. 추론 중에는 거의 바뀌지 않음",
+              "HBF에 둘 새 항목을 포함해 4 KiB씩 모아서 쓰는 캐시 항목"
+            ],
+            [
+              "확인할 사항",
+              "가중치를 읽느라 다음 토큰이 늦게 나오는가?",
+              "캐시를 읽거나 쓸 때 답변이 끊기는가? 플래시의 마모 속도는 어떤가?"
+            ]
+          ]
+        },
+        {
+          "id": 8,
+          "type": "takeaways",
+          "slug": "module3_summary",
+          "title": "배포 전에 무엇을 확인해야 할까요?",
+          "items": [
+            "용량: 다음 토큰과 다음 대화를 위한 공간을 마련하세요. 8 GiB만 비우면 여유가 없습니다.",
+            "응답 시간: 모델 전환 후 첫 토큰까지의 대기 시간과 두 모델을 함께 실행할 때의 토큰 간격을 측정하세요.",
+            "쓰기: 4 KiB씩 모아서 각 NAND 블록 안에서 페이지 순서대로 쓰세요.",
+            "유지 관리: 마모, 온도, 읽기 횟수를 확인하세요. 같은 다이에서 읽기와 리프레시를 동시에 실행하지 마세요.",
+            "복구: 장치가 블록 재실행을 요청하면 어떤 사본을 쓸지 확인해 두세요."
+          ],
+          "audio": {
+            "script_file": "audio/module3/slide_08_module3_summary.txt",
+            "wav_file": "audio/module3/slide_08_module3_summary.wav",
+            "approved": true,
+            "delivery_file": "audio/module3/slide_08_module3_summary.mp3"
+          },
+          "source_refs": [
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 58
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 106
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 107
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 118
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 122
+            },
             {
               "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
               "page": 125
@@ -1226,49 +3096,7 @@
             {
               "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
               "page": 127
-            }
-          ]
-        },
-        {
-          "id": 7,
-          "type": "content_two_column",
-          "slug": "weights_kv_cache",
-          "section_label": "AI 데이터 배치",
-          "title": "모델 가중치와 KV 캐시를 목적에 맞게 배치합니다",
-          "subtitle": "서로 다른 읽기 및 쓰기 패턴에는 서로 다른 채널 및 영역 정책이 필요합니다.",
-          "bullets": [
-            {
-              "bold_lead": "모델 가중치",
-              "text": "읽기 중심 데이터는 반복적인 토큰 생성 접근을 위해 전체 채널 인터리빙에 적합합니다."
             },
-            {
-              "bold_lead": "KV 캐시",
-              "text": "프리필이 KV 캐시를 만들고, 시퀀스가 길어질수록 디코드가 반복해서 읽고 확장합니다."
-            },
-            {
-              "bold_lead": "균등 분할",
-              "text": "동일한 채널 그룹은 가중치와 KV 캐시 간의 호스트 주도 마모 평준화를 단순화합니다."
-            },
-            {
-              "bold_lead": "비균등 분할",
-              "text": "알려진 모델 크기에 맞춰 채널 그룹을 구성하여 남는 용량을 극대화합니다."
-            }
-          ],
-          "figure": {
-            "path": "figures/weights_kv_partition.svg",
-            "alt": "균등 및 비균등 할당 전략을 사용하여 모델 가중치와 KV 캐시 영역으로 분할된 HBF 채널입니다.",
-            "caption": "호스트가 대역폭, 내구성 및 용량 활용률 사이의 균형을 선택합니다.",
-            "source": "custom"
-          },
-          "term_refs": [
-            "kv_cache"
-          ],
-          "audio": {
-            "script_file": "audio/module3/slide_07_weights_kv_cache.txt",
-            "wav_file": "audio/module3/slide_07_weights_kv_cache.wav",
-            "approved": true
-          },
-          "source_refs": [
             {
               "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
               "page": 128
@@ -1276,123 +3104,111 @@
             {
               "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
               "page": 129
-            },
-            {
-              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
-              "page": 130
             }
-          ]
-        },
-        {
-          "id": 8,
-          "type": "takeaways",
-          "slug": "module3_summary",
-          "title": "HBF 성능은 배치에 달려 있습니다",
-          "items": [
-            "HBF와 HBM은 16개의 HBF 로컬 공간을 갖는 별도 계층으로 관리됩니다.",
-            "읽기는 폭넓은 병렬성을 활용하고, 쓰기는 NAND 순서 및 페이지 규칙을 유지합니다.",
-            "호스트 소프트웨어가 마모, 리프레시, 복구, 열 관리 및 보안 정책에 참여합니다.",
-            "인터리빙은 대역폭을 극대화하고, 전용 채널은 격리 및 할당 제어를 향상합니다.",
-            "가중치와 KV 캐시는 쓰기 동작이 다르므로 서로 다른 배치 정책이 필요합니다."
           ],
-          "audio": {
-            "script_file": "audio/module3/slide_08_module3_summary.txt",
-            "wav_file": "audio/module3/slide_08_module3_summary.wav",
-            "approved": true
-          },
-          "source_refs": [
+          "reference_links": [
             {
-              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
-              "page": 112
-            },
-            {
-              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
-              "page": 130
+              "label": "OCP HBF · pp. 106–107, 118, 122, 126, 128–129",
+              "url": "https://www.opencompute.org/documents/ocp-hbf-architecture-specification-v0-7-0-final-pdf#page=106"
             }
-          ]
+          ],
+          "transcript": "모델을 전환한 뒤 번역은 더 빨리 시작되는데, 코딩 도우미의 답변은 중간에 끊긴다고 해 보죠. 서비스가 개선됐다고 할 수 있을까요?\n\n두 가지를 모두 측정해야 합니다. 먼저 모델 전환 후 첫 토큰이 나올 때까지 걸리는 시간을 잽니다. 다음으로 번역 요청이 있을 때와 없을 때 같은 코딩 요청을 실행합니다. 토큰 간격을 비교하되, 가장 길게 멈춘 구간에 주목하세요.\n\nKV 캐시의 일부를 옮긴다면 플래시에 쓰는 양과 마모 속도도 추적합니다. 다음 요청을 처리할 공간을 HBM에 남겨 두세요.\n\n마지막으로 복구를 연습해 보세요. 장치가 블록 재실행을 요청하면 쓰기에 실패한 페이지뿐 아니라 앞선 페이지들도 복원할 수 있나요? 실제로 복구가 필요해지기 전에 사본을 확인해 두세요."
         },
         {
           "id": 9,
           "type": "knowledge_check",
           "slug": "knowledge_check",
-          "title": "HBF 서빙 전략 이해도 확인",
-          "subtitle": "계속하려면 두 질문에 한 번씩 답하십시오. 정답 여부와 관계없이 진행할 수 있으며 다시 시도할 수 있습니다.",
+          "title": "서비스를 어떻게 검증하고 복구할까요?",
+          "subtitle": "첫 번째 문제에서는 테스트 하나를, 두 번째 문제에서는 쓰기 실패 후 복구에 필요한 조치를 모두 고르세요.",
           "questions": [
             {
               "id": "m3_q1",
-              "prompt": "하나의 대형 모델에서 HBF 대역폭을 가장 잘 극대화하는 배치 전략은 무엇입니까?",
+              "prompt": "코딩 도우미가 답변을 바로 시작하지만 번역이 시작되면 가끔 답변 도중에 멈춥니다. 두 작업이 서로 간섭하는지 알아보려면 무엇을 비교하는 것이 가장 좋을까요?",
               "choices": [
                 {
                   "id": "a",
-                  "text": "모델을 적합한 모든 호스트 채널에 스트라이핑하고 병렬로 읽기",
+                  "text": "번역 요청이 있을 때와 없을 때 같은 코딩 요청을 실행하고 토큰 간격을 비교한다.",
                   "correct": true
                 },
                 {
                   "id": "b",
-                  "text": "전체 모델을 하나의 채널에 배치",
+                  "text": "번역 요청이 있을 때와 없을 때 같은 코딩 요청을 실행하고 첫 토큰까지 걸리는 시간을 비교한다.",
                   "correct": false,
-                  "feedback_incorrect": "하나의 채널에 배치하면 모델은 해당 채널의 대역폭으로 제한됩니다. 전체 인터리빙이 장치의 총 대역폭을 활성화합니다."
+                  "feedback_incorrect": "답변은 이미 빨리 시작됩니다. 첫 토큰까지의 시간만으로는 답변이 중간에 멈추는 현상을 확인할 수 없습니다. 두 경우의 토큰 간격을 비교하세요."
                 },
                 {
                   "id": "c",
-                  "text": "토큰을 생성할 때마다 모든 가중치 페이지를 다시 쓰기",
+                  "text": "두 서비스를 함께 실행할 때의 합산 초당 토큰 수를 코딩 도우미만 실행할 때의 초당 토큰 수와 비교한다.",
                   "correct": false,
-                  "feedback_incorrect": "가중치는 배치 후 읽기 중심입니다. 토큰마다 다시 쓰면 불필요한 NAND 마모와 트래픽이 발생합니다."
+                  "feedback_incorrect": "전체 처리량이 늘어도 코딩 도우미는 멈출 수 있습니다. 번역 요청이 있을 때와 없을 때 코딩 도우미 사용자가 경험하는 토큰 간격을 재세요."
                 },
                 {
                   "id": "d",
-                  "text": "HBF 가비지 컬렉션으로 핫 데이터를 재분배",
+                  "text": "코딩 도우미만 실행하고 짧은 프롬프트와 긴 프롬프트의 토큰 간격을 비교한다.",
                   "correct": false,
-                  "feedback_incorrect": "HBF는 기존 방식의 가비지 컬렉션이나 활성 데이터 자동 이동을 제공하지 않습니다."
+                  "feedback_incorrect": "이렇게 하면 프롬프트 길이만 달라지고 번역 요청은 추가되지 않습니다. 코딩 요청을 고정하고 번역 요청이 겹치는지 여부만 바꾸세요."
                 }
               ],
-              "feedback_correct": "정답입니다. 전체 채널 인터리빙을 통해 하나의 대형 모델이 통합 읽기 경로를 사용할 수 있습니다.",
-              "feedback_incorrect": "채널 로컬 배치와 총 대역폭의 관계를 다시 확인하십시오."
+              "feedback_correct": "맞습니다. 번역 요청 유무만 바꾸면 두 서비스가 동시에 바쁠 때 코딩 도우미가 더 오래 멈추는지 확인할 수 있습니다.",
+              "feedback_incorrect": "나머지 조건은 그대로 두고 번역 요청이 겹치는지 여부만 바꿔 코딩 답변의 토큰 간격을 비교하세요. 첫 토큰이 빨리 나와도 중간에 멈출 수 있습니다."
             },
             {
               "id": "m3_q2",
               "multiple": true,
-              "prompt": "HBF 시스템에서 호스트 소프트웨어가 담당하는 책임을 모두 선택하십시오.",
+              "prompt": "계속 커지는 KV 캐시의 일부를 HBF로 옮깁니다. 3번 페이지에서 쓰기가 실패해 베이스 다이가 블록 재실행을 요청했습니다. 이 상태에 맞는 조치를 모두 고르세요.",
               "choices": [
                 {
                   "id": "a",
-                  "text": "리프레시를 예약하고 읽기 교란 위험에 대응",
+                  "text": "정상임을 확인한 사본으로 0번부터 3번 페이지까지 순서대로 다시 쓴다.",
                   "correct": true
                 },
                 {
                   "id": "b",
-                  "text": "마모를 모니터링하고 선택한 영역 재매핑 정책 적용",
-                  "correct": true
+                  "text": "3번 페이지의 4 KiB만 다시 전송한 뒤 다음 페이지로 넘어간다.",
+                  "correct": false
                 },
                 {
                   "id": "c",
-                  "text": "재시도, 재실행, 대기 및 용량 폐기 동작 처리",
+                  "text": "재실행에 성공하면 4번 페이지부터 이어서 쓴다.",
                   "correct": true
                 },
                 {
                   "id": "d",
-                  "text": "가중치 및 KV 캐시의 채널 배치 선택",
+                  "text": "각 쓰기 단위의 4 KiB를 모두 제한 시간 안에 보낸다.",
                   "correct": true
                 },
                 {
                   "id": "e",
-                  "text": "모든 제품이 동일한 선택적 보안 및 스크래치패드 기능을 구현한다고 가정",
+                  "text": "영역을 교환해 HBF가 유효한 페이지를 새 위치로 복사하도록 한다.",
                   "correct": false
                 }
               ],
-              "feedback_correct": "정답입니다. HBF는 하드웨어-소프트웨어 계약이며, 중요한 수명 주기 및 배치 정책은 호스트가 담당합니다.",
-              "feedback_incorrect": "선택적 기능은 제품마다 다릅니다. 호스트는 기능을 검색하고 리프레시, 마모, 복구 및 배치를 계속 관리해야 합니다."
+              "feedback_correct": "맞습니다. 0번 페이지부터 실패한 페이지까지 다시 씁니다. 각 쓰기 단위는 여전히 4 KiB를 채워야 합니다. 재실행에 성공한 뒤에만 4번 페이지부터 이어 갑니다.",
+              "feedback_incorrect": "데이터를 다 모으지 못해 시간이 초과됐다면 해당 단위 전체를 다시 보낼 수 있습니다. 하지만 프로그램 실패로 블록 재실행을 요청받았다면 0~3번 페이지를 완전한 단위로 다시 쓴 뒤 4번을 보내야 합니다. 재매핑은 데이터를 복사하지 않습니다."
             }
           ],
           "audio": {
             "script_file": "audio/module3/slide_09_knowledge_check.txt",
             "wav_file": "audio/module3/slide_09_knowledge_check.wav",
-            "approved": true
+            "approved": true,
+            "delivery_file": "audio/module3/slide_09_knowledge_check.mp3"
           },
           "source_refs": [
             {
               "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 57
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 58
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
               "page": 117
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 122
             },
             {
               "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
@@ -1400,9 +3216,18 @@
             },
             {
               "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
-              "page": 129
+              "page": 126
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 127
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 128
             }
-          ]
+          ],
+          "transcript": "설계 검토에서 마주칠 두 가지 상황을 살펴보죠. 사용자가 답변이 중간에 끊긴다고 합니다. 원인을 확인하는 데 적합한 테스트 하나를 고르세요.\n\n다음은 캐시가 커지는 도중에 쓰기가 실패한 상황입니다. 장치가 알려 준 상태를 잘 읽고, 복구에 필요한 조치를 모두 선택하세요.\n\n두 문제에 한 번씩 답을 제출하면 정답 여부와 관계없이 계속할 수 있습니다. 해설을 읽고 다시 시도해도 됩니다."
         },
         {
           "id": 10,
@@ -1410,7 +3235,7 @@
           "slug": "course_complete",
           "course_title": "고대역폭 플래시: SSD 용량과 HBM 성능의 연결",
           "thank_you_message": "모듈 3, AI 서빙을 위한 HBF 프로그래밍을 완료해 주셔서 감사합니다.",
-          "cert_message": "OCP Academy HBF 아키텍처 과정을 완료했습니다. 이제 메모리 장벽 문제를 HBF 하드웨어, 소프트웨어 및 AI 서빙 설계 선택과 연결할 수 있습니다.",
+          "cert_message": "HBF 과정을 마쳤습니다. 이제 실제 모델에 적용해 보세요. 최대 KV 캐시 크기를 계산하고, 옮길 데이터를 정한 다음, 요청이 몰릴 때 토큰 간격을 측정하세요.",
           "reference_links": [
             {
               "label": "OCP HBF v0.7.0",
@@ -1432,7 +3257,8 @@
           "audio": {
             "script_file": "audio/module3/slide_10_course_complete.txt",
             "wav_file": "audio/module3/slide_10_course_complete.wav",
-            "approved": true
+            "approved": true,
+            "delivery_file": "audio/module3/slide_10_course_complete.mp3"
           },
           "source_refs": [
             {
@@ -1441,26 +3267,78 @@
             },
             {
               "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 128
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
+              "page": 129
+            },
+            {
+              "source": "OCP HBF Architecture Specification v0.7.0 FINAL.pdf",
               "page": 130
             }
-          ]
+          ],
+          "transcript": "이제 모듈 3과 고대역폭 플래시 과정 전체를 마쳤습니다. 함께해 주셔서 감사합니다.\n\n다음 설계 검토에서는 실제 워크로드 하나를 골라 보세요. 모델 가중치와 예상되는 최대 KV 캐시의 크기를 더해 봅니다. HBM 용량을 넘는다면 어느 부분을 옮길지 정하고, 읽기와 쓰기 패턴을 추적하세요. 장애가 났을 때 어떻게 복구할지도 확인합니다.\n\n마지막으로 사용자가 체감하는 시간을 재 보세요. 요청이 몰릴 때 다음 토큰이 나오기까지 얼마나 기다려야 할까요?"
         }
       ]
     }
   ],
+  "lms_catalog": {
+    "title": "고대역폭 플래시: SSD 용량과 HBM 성능의 연결",
+    "short_description": "AI 모델의 가중치와 점점 커지는 KV 캐시를 HBM, 고대역폭 플래시, SSD 중 어디에 배치할지 판단해 봅니다.",
+    "overview": "처음에는 작업 메모리에 들어가던 모델도 대화가 길어지면 공간이 부족해집니다. 80 GiB 안에서 어떤 데이터를 옮길지 결정하고, 읽기 요청이 플래시에 도달하는 과정을 따라가며, 하나의 가속기를 공유하는 두 서비스를 비교합니다. OCP HBF 아키텍처 사양 v0.7.0을 바탕으로 합니다.",
+    "duration_minutes": 37,
+    "duration_basis": "estimated_learner_time",
+    "duration_note": "내레이션, 그림 설명, 이해도 확인과 복습을 포함한 예상 학습 시간입니다. 외부 자료 열람, 반복 재생과 재시도에는 시간이 더 걸립니다.",
+    "modules": [
+      {
+        "id": 1,
+        "duration_minutes": 10,
+        "summary": "HBM, HBF, SSD의 역할을 비교합니다. 모델이 메모리에 다 들어가도 사용자가 다음 단어를 기다려야 하는 이유를 알아봅니다."
+      },
+      {
+        "id": 2,
+        "duration_minutes": 14,
+        "summary": "프로세서에서 적층 플래시까지 읽기 요청을 따라갑니다. 속도 등급을 해석하고 페이지 경계를 확인한 뒤 병렬 접근 예제를 풀어 봅니다."
+      },
+      {
+        "id": 3,
+        "duration_minutes": 13,
+        "summary": "가중치를 옮길 때와 캐시 항목을 옮길 때를 비교합니다. 모델을 전환하거나 두 모델을 동시에 사용할 때의 성능을 시험하고 마모와 쓰기 실패에 대비합니다."
+      }
+    ],
+    "labels": {
+      "title": "과정명",
+      "short_description": "간략한 설명",
+      "long_description": "과정 설명",
+      "overall_duration": "총 학습 시간: {duration}분",
+      "unit_heading": "모듈 {number}: {title} ({duration}분)"
+    }
+  },
   "narration": {
     "engine": "elevenlabs",
     "voice_id": "PDoCXqBQFGsvfO0hNkEs",
     "voice_name": "Chris - Warm and clear",
-    "model_id": "eleven_multilingual_v2",
-    "model_policy": "stable"
+    "model_id": "eleven_v4",
+    "model_policy": "stable",
+    "delivery": {
+      "format": "mp3",
+      "approved": true,
+      "bitrate_kbps": 96,
+      "sample_rate_hz": 44100,
+      "channels": 1,
+      "bitrate_mode": "CBR",
+      "migration_decision": "mp3"
+    },
+    "speed": 1.18,
+    "teaching_video_mode": "narration-synchronized"
   },
   "metadata_language_name": "Korean",
   "localization": {
     "source_course": "../../course.json",
     "source_language": "en-US",
     "target_language": "ko-KR",
-    "source_course_sha256": "b9c77ba724d7f7d85b33c6a27451f0e97f255a09bc11c649d0adf466436ba561"
+    "source_course_sha256": "fbfc858c5e61cb84803390f9a5bc2738c281c778d23c0bf2dbfe47c263219bcd"
   },
   "ui_labels": {
     "not_started": "시작 전",
@@ -1510,6 +3388,24 @@
     "default_module_thanks": "모듈 {module}을 완료해 주셔서 감사합니다: {title}",
     "default_course_wrap": "{course}의 모든 모듈을 완료했습니다. 이 과정에서 배운 내용을 현업에 적용하는 데 도움이 되기를 바랍니다.",
     "up_next": "다음 과정",
-    "go_to_module": "모듈 {module}로 이동"
+    "go_to_module": "모듈 {module}로 이동",
+    "incorrect": "오답입니다.",
+    "course_home": "과정 홈",
+    "previous_slide_hint": "이전 슬라이드(←). Home 키를 누르면 이 모듈의 첫 슬라이드로 이동합니다.",
+    "next_slide_hint": "다음 슬라이드(→). Home 키를 누르면 이 모듈의 첫 슬라이드로 이동합니다.",
+    "slide_counter_hint": "← 또는 → 키로 슬라이드를 이동합니다. Home 키를 누르면 이 모듈의 첫 슬라이드로 이동합니다.",
+    "lightbox_pan_hint": "드래그해서 살펴보세요. 바깥쪽을 누르면 닫힙니다.",
+    "transcript": "대본",
+    "slide_transcript": "슬라이드 대본",
+    "close_transcript": "대본 닫기",
+    "no_narration": "이 슬라이드에는 내레이션이 없습니다.",
+    "toggle_narration": "자동 내레이션",
+    "narration_off_message": "내레이션이 꺼져 있습니다. 대본을 읽거나 재생 버튼으로 이 슬라이드의 설명을 들으세요.",
+    "narration_off_hint": "내레이션 꺼짐. 누르면 켜집니다.",
+    "narration_on_hint": "내레이션 켜짐. 누르면 꺼집니다.",
+    "play_narrated_video": "내레이션과 함께 동영상 재생",
+    "pause_narrated_video": "내레이션과 동영상 일시 정지",
+    "lms_navigation_note": "학습 완료 기록이 정확히 저장되도록 LMS의 강의 계획서에서 다음 모듈을 여세요.",
+    "start_with_module": "모듈 {module} 시작"
   }
 }

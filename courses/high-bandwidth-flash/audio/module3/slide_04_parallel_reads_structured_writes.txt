@@ -1,13 +1,15 @@
-The H B F programming model is deliberately asymmetric. Reads favor broad parallelism. Writes must respect Nand structure.
+# pronunciation: HBF -> "H B F"; NAND -> "Nand"; KiB -> "kibibyte"; AXI -> "A X I"
 
-For reads, the host can issue requests to all possible U C I E channels at the same time. Completions may return out of order across channels. A good layout gives each channel useful work and lets the request identifiers preserve correctness.
+Imagine the accelerator needs sixteen pieces of a layer at once. If each piece sits on a different channel, the host can request all sixteen in parallel. If all sixteen sit on channel zero, the other fifteen channels can't help with that read.
 
-For writes, the best performance comes from using all banks across all host channels. Banks within the same Nand die use the same page number for maximum parallelism, while different dies and channels can progress independently.
+Within one A X I interface, reads with the same identifier complete in order. Different identifiers allow responses to come back out of order. Neither rule forces two separate channels to finish in lockstep.
 
-Inside a Nand block, however, writes remain sequential. The host can't rewrite an arbitrary page that already contains data. Rewriting begins from the start of the block, and page N must be supplied before page N plus one. The Base die reports overlap, order, timeout, and program-failure conditions when those rules are violated.
+Now suppose you're loading the weights. The Base die collects a complete four-kibibyte unit before sending it to Nand. If the host sends sixty-four bytes at a time, that's sixty-four pieces. A missing piece can cause a timeout. In that case, the host can resend the whole unit.
 
-H B F also doesn't provide conventional garbage collection. It doesn't copy active data from one physical location to another as an S S D controller might. It can remap a channel-local address to a new physical location as part of wear management, but the host must ensure that old data is no longer in use before a zone swap.
+A timeout is different from a program failure. In the timeout case, the Base die never collected enough data to start programming that unit.
 
-Wear leveling can be product-specific and Base-die-managed, or it can be controlled by the host. In the host-controlled model, each channel is divided into equal-sized zones. Software compares program-and-erase counts, then swaps hot and cold zones when appropriate.
+Page order matters, too. Inside one block, send page zero, then page one, then page two. You can't overwrite a page in place. To rewrite that block, start again at page zero. You can work on other blocks in parallel. For maximum throughput, use the same page number across banks on the same die. Different dies can progress independently.
 
-The result is a clear contract: parallelize reads aggressively, plan writes in complete Nand-aware sequences, and treat data movement for wear management as a software-visible operation.
+What happens when one region wears faster than another? Check whether the Base die or the host manages wear leveling. With host control, software can divide each channel into equal zones, each a whole number of blocks. It can then compare program and erase counts and swap a heavily used zone with a less worn one.
+
+A swap redirects future writes. H B F doesn't move live data or perform garbage collection. Before swapping, make sure both zones contain no valid data and stop reads to them until you've rewritten them.

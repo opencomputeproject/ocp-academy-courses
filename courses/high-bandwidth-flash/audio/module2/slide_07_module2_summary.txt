@@ -1,7 +1,6 @@
-H B F combines a logic-rich Base die with a dense stack of sixteen Nand Core dies. Through-silicon vias connect the two, and sixteen channel-local paths let the device work in parallel.
+# pronunciation: HBF -> "H B F"; HBM -> "H B M"; KV -> "K V"; xPU -> "X P U"; NAND -> "Nand"; SSD -> "S S D"; AI -> "A I"; OCP -> "O C P"; UCIe -> "U C I E"; AXI -> "A X I"; TSVs -> "T S Vs"; SRAM -> "S RAM"
+Follow a request through the stack one more time. The processor sends an address. The Base die schedules the work, retrieves the data from flash and sends it back. The link's raw rate includes protocol information, so only part of that rate is available for the weights.
 
-Each host channel uses an advanced-package U C I E link. At the highest speed grade, an x-sixty-four channel runs at 32 gigatransfers per second and supplies 256 gigabytes per second of raw bandwidth. Streaming Protocol and Format Six carry a focused AXI transaction model over that link.
+Now check the shape of the request. A small read needs the right alignment, and it must stay within one page. Updating flash takes a complete four-kibibyte unit at an aligned location. The Base die needs all of it before the timer expires.
 
-The transaction rules remain Nand-aware. Reads are aligned, range from sixty-four bytes through four kibibytes, and stay inside a page. Writes assemble a complete aligned four-kibibyte logical unit.
-
-Finally, global-to-local address mapping decides whether the hardware's parallelism becomes application bandwidth. Data striped across AXI paths and host channels can use the aggregate device. Data concentrated in one channel cannot. Architecture supplies the paths; placement activates them.
+Finally, check how the model was loaded. Splitting a large buffer across independent paths can help, but only if the processor requests several pieces at once. A trace of the actual requests can tell you whether that's happening.

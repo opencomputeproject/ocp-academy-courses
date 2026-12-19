@@ -1,11 +1,10 @@
-H B F makes the most sense as part of a hierarchy. Each tier solves a different part of the problem.
+# pronunciation: HBF -> "H B F"; HBM -> "H B M"; KV -> "K V"; xPU -> "X P U"; NAND -> "Nand"; SSD -> "S S D"; AI -> "A I"; OCP -> "O C P"; UCIe -> "U C I E"; AXI -> "A X I"
+Which eight gibibytes would you move? You could free exactly the same amount of space by moving a piece of the model or part of the cache. The difference is what you have to do with that data next.
 
-High Bandwidth Memory, or H B M, is stacked D RAM close to the accelerator. It provides the fastest working-memory tier in this comparison. It is volatile, and its capacity is limited by package area, power, cost, and the number of stacks that can be attached.
+Take a conversation that's active right now. With every new token, the model adds information to the K V cache. On the very next step, it needs to use that information again. High Bandwidth Memory uses stacked dynamic memory. It can respond quickly to reads and writes. That's a good place for the busiest part of the cache.
 
-High Bandwidth Flash, or H B F, uses stacked Nand and sits in the same package as the X P U. The O C P architecture describes it as non-coherent and read-optimized. Its wide interface and up to sixteen parallel host channels target H B M-class aggregate read bandwidth, while the Nand stack provides far more capacity. That advantage comes with flash behavior: endurance limits, page-oriented writes, refresh needs, and host software responsibilities.
+Now take a block of model weights. During inference, we load those numbers once and read them over and over. That pattern is a good match for High Bandwidth Flash. It uses dense, stacked Nand flash on the same package as the processor. It can deliver a large amount of data in parallel, even though an individual flash read takes longer than a read from H B M.
 
-A solid-state drive, or S S D, remains the durable storage tier. It offers large persistent capacity behind a storage interface, but it is farther from the accelerator and doesn't provide the same on-package bandwidth. The H B F specification explicitly recommends persistent storage such as S S Ds for permanent data.
+Why keep the S S D? Imagine the machine loses power. Your service still needs a reliable place to reload the model from. H B F uses flash, but the specification doesn't promise the kind of persistence you'd expect from a storage drive.
 
-The intended relationship is cooperative. H B M holds the most latency-sensitive working set. H B F keeps large, read-dominant A I data close enough for high-throughput access. S S D storage preserves durable copies and supplies data beyond the local package.
-
-This distinction matters when evaluating H B F claims. H B F is not simply a faster S S D, and it is not D RAM with Nand cells. It is a new tier with its own interface and programming model.
+So let's keep the original model on the drive, the active cache in working memory, and try moving some of the weights to H B F. Moving eight gibibytes just closes the gap. If you expect a longer conversation, you'll need to free a little more.

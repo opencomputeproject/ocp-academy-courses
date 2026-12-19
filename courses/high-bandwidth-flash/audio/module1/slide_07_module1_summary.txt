@@ -1,7 +1,6 @@
-The A I memory wall is a data-delivery problem as much as a compute problem. Larger models, longer contexts, and more simultaneous users increase the amount of weight and K V cache data that must stay close to an accelerator.
+# pronunciation: HBF -> "H B F"; HBM -> "H B M"; KV -> "K V"; xPU -> "X P U"; NAND -> "Nand"; SSD -> "S S D"; AI -> "A I"; OCP -> "O C P"; UCIe -> "U C I E"; AXI -> "A X I"
+Let's go back to the model that fit comfortably when the first user signed in. It still has the same weights. What changed was the amount of information the service needed to keep for the conversations in progress.
 
-H B M supplies the fastest working-memory tier, but capacity is constrained. S S Ds supply durable capacity, but through a storage path. H B F adds a Nand-based, read-optimized tier between them. It sits near the X P U, exposes many parallel channels, and augments rather than replaces the other tiers.
+High Bandwidth Flash gives you another place to put a large part of the model close to the processor. Start with data that you read often and rarely change, such as the weights. Keep the busiest part of the cache in High Bandwidth Memory, and keep a durable copy of the model on the drive.
 
-The Open Compute Project specification turns that idea into shared integration boundaries. Version zero point seven point zero defines a five hundred twelve-gibibyte density calculation and three user-bandwidth grades up to three point zero seven two terabytes per second.
-
-Those numbers depend on parallelism. The highest grade combines sixteen channels, and software must use that path deliberately. That architectural detail is the focus of the next module.
+Then check two things. Have you left room for the conversations to grow? And do the weights still arrive in time for the next calculation? You can answer the first question by counting bytes. The second takes a measurement.

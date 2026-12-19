@@ -1,9 +1,8 @@
-By the end of this module, you'll be able to evaluate an H B F data-placement strategy, not just describe the hardware.
+# pronunciation: HBF -> "H B F"; HBM -> "H B M"; KV -> "K V"; xPU -> "X P U"; NAND -> "Nand"; SSD -> "S S D"; AI -> "A I"; OCP -> "O C P"; UCIe -> "U C I E"; AXI -> "A X I"; TSVs -> "T S Vs"; SRAM -> "S RAM"
+By the end of this module, you'll be able to explain what you'd move to H B F and how you'd test that choice.
 
-You'll explain why H B M and H B F use separate memory management, and how software works with sixteen independent local address spaces. You'll distinguish the easy path for parallel reads from the stricter rules for page-oriented, sequential writes.
+We'll start with a single layer. If you move its weights, how does the processor find them the next time it needs them?
 
-You'll identify the responsibilities shared between the Base die and host software. Those include wear monitoring, zone remapping, refresh scheduling, error recovery, thermal response, and optional data-at-rest controls.
+Then we'll look at writes. What happens if only part of a page arrives? What if the whole page arrives, but the flash can't store it? The host needs a different response in each case.
 
-You'll compare two serving patterns. Full-channel interleaving maximizes bandwidth for a model. Dedicated channel groups trade some aggregate bandwidth for isolation and controlled capacity allocation.
-
-Finally, you'll choose different placement policies for model weights and K V cache. That decision balances performance, endurance, and capacity utilization. These are the choices that determine whether the architecture's theoretical bandwidth becomes useful application behavior.
+Finally, we'll try two applications on one accelerator. You'll choose how to test two things: how long it takes an answer to start, and how smoothly it continues. Those measurements help you decide whether the extra space is worth the cost of moving the data.
