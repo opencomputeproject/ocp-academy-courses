@@ -27,6 +27,7 @@ every course so all three fields are available when preparing a catalog entry.
 | Grid Disturbance Performance for Hyperscale Data Centers | [Catalog fields](../../courses/grid-disturbance-performance/lms-catalog.md) | 111 characters | 64 |
 | High Bandwidth Flash: Bridging SSD Capacity and HBM Performance | [Catalog fields](../../courses/high-bandwidth-flash/lms-catalog.md) | 109 characters | 37 |
 | How to Build Your Brand in the OCP Community | [Catalog fields](../../courses/build-your-brand-in-the-ocp-community/lms-catalog.md) | 87 characters | 26 |
+| Inside OCP Hardware Management | [Catalog fields](../../courses/inside-ocp-hardware-management/lms-catalog.md) | 114 characters | 30 |
 | Inside the OCP Storage Project | [Catalog fields](../../courses/inside-the-ocp-storage-project-workstreams/lms-catalog.md) | 125 characters | 22 |
 | Integrating Quantum Processing Units into Data Center Infrastructure | [Catalog fields](../../courses/integrating-quantum-processing-units-into-data-center-infrastructure/lms-catalog.md) | 113 characters | 45 |
 | Introduction to Emerging Optical Technologies | [Catalog fields](../../courses/introduction-to-emerging-optical-technologies/lms-catalog.md) | 115 characters | 60 |
