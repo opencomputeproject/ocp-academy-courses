@@ -3,6 +3,8 @@
 Use [Docebo course categories](docebo-course-categories.md) to find a course's
 place in the Academy category tree. Use [Docebo catalog memberships](docebo-catalogs.md)
 to see which catalogs include each course and open them in OCP Academy.
+The registry pages retain the date of the original audit. Course 104 was verified
+separately on December 21, 2026, after its update to Inside the OCP Storage Project.
 
 Formal LMS titles and descriptions are maintained with their complete English
 course sources, separately from maintenance README documentation. Each course
@@ -25,6 +27,7 @@ every course so all three fields are available when preparing a catalog entry.
 | Grid Disturbance Performance for Hyperscale Data Centers | [Catalog fields](../../courses/grid-disturbance-performance/lms-catalog.md) | 111 characters | 64 |
 | High Bandwidth Flash: Bridging SSD Capacity and HBM Performance | [Catalog fields](../../courses/high-bandwidth-flash/lms-catalog.md) | 109 characters | 37 |
 | How to Build Your Brand in the OCP Community | [Catalog fields](../../courses/build-your-brand-in-the-ocp-community/lms-catalog.md) | 87 characters | 26 |
+| Inside the OCP Storage Project | [Catalog fields](../../courses/inside-the-ocp-storage-project-workstreams/lms-catalog.md) | 125 characters | 22 |
 | Integrating Quantum Processing Units into Data Center Infrastructure | [Catalog fields](../../courses/integrating-quantum-processing-units-into-data-center-infrastructure/lms-catalog.md) | 113 characters | 45 |
 | Introduction to Emerging Optical Technologies | [Catalog fields](../../courses/introduction-to-emerging-optical-technologies/lms-catalog.md) | 115 characters | 60 |
 | Introduction to Liquid Cooling | [Catalog fields](../../courses/introduction-to-liquid-cooling/lms-catalog.md) | 110 characters | 68 |
@@ -39,7 +42,6 @@ every course so all three fields are available when preparing a catalog entry.
 | OCP L.O.C.K.: Secure Key Management for Self-Encrypting Storage | [Catalog fields](../../courses/ocp-lock-secure-key-management-for-self-encrypting-storage/lms-catalog.md) | 121 characters | 51 |
 | OCP MHS Modular Plug-and-Play (M-PNP) | [Catalog fields](../../courses/ocp-mhs-modular-plug-and-play-m-pnp/lms-catalog.md) | 111 characters | 45 |
 | OCP NIC 3.0 Technical Overview | [Catalog fields](../../courses/ocp-nic-3-0-technical-overview/lms-catalog.md) | 103 characters | 50 |
-| OCP NVMe SSD Qualification and Operations | [Catalog fields](../../courses/ocp-nvme-ssd-qualification-and-operations/lms-catalog.md) | 102 characters | 48 |
 | OCP Project Brazos: Liquid Cooling in Air-Cooled Data Centers | [Catalog fields](../../courses/ocp-project-brazos-liquid-to-air-cooling/lms-catalog.md) | 112 characters | 53 |
 | OCP Project Deschutes: Coolant Distribution Unit (CDU) v1.0 | [Catalog fields](../../courses/project-deschutes-cdu-specification-v1-0/lms-catalog.md) | 115 characters | 40 |
 | OCP Ready™ Data Center Recognition Program | [Catalog fields](../../courses/ocp-orientation/ocp-ready-data-center-recognition-program/lms-catalog.md) | 114 characters | 6 |

@@ -2,7 +2,7 @@
 
 <!-- Generated with scripts/render-docebo-registry.py. -->
 
-Verified against OCP Academy on 2026-11-30. The snapshot covers 49 courses, each assigned to one category, across 12 assigned categories. [See catalog memberships](docebo-catalogs.md).
+Verified against OCP Academy on 2026-11-30. The snapshot covers 50 courses, each assigned to one category, across 12 assigned categories. [See catalog memberships](docebo-catalogs.md).
 
 The Academy homepage links to [Data Center Technical Learning](https://academy.opencompute.org/pages/21/ocp-data-center-technologies). Its Categories selector starts at All. Selecting DC Technologies shows the courses in that branch and its subcategories that are available in the catalog. The counts below show direct assignments. The All link opens the unfiltered technical catalog.
 
@@ -18,7 +18,7 @@ The OCP Orientation category link opens [OCP Community Orientation](https://acad
 | 11 | 2 | [All › DC Technologies › Chiplets and Packaging](https://academy.opencompute.org/pages/21/ocp-data-center-technologies?ctl14=category_id-11) | 2 |
 | 4 | 2 | [All › DC Technologies › Cooling](https://academy.opencompute.org/pages/21/ocp-data-center-technologies?ctl14=category_id-4) | 6 |
 | 7 | 2 | [All › DC Technologies › Facilities](https://academy.opencompute.org/pages/21/ocp-data-center-technologies?ctl14=category_id-7) | 3 |
-| 13 | 2 | [All › DC Technologies › Memory and Storage](https://academy.opencompute.org/pages/21/ocp-data-center-technologies?ctl14=category_id-13) | 1 |
+| 13 | 2 | [All › DC Technologies › Memory and Storage](https://academy.opencompute.org/pages/21/ocp-data-center-technologies?ctl14=category_id-13) | 2 |
 | 10 | 2 | [All › DC Technologies › Networking](https://academy.opencompute.org/pages/21/ocp-data-center-technologies?ctl14=category_id-10) | 5 |
 | 12 | 2 | [All › DC Technologies › Networking Optical-focused](https://academy.opencompute.org/pages/21/ocp-data-center-technologies?ctl14=category_id-12) | 5 |
 | 9 | 2 | [All › DC Technologies › Power](https://academy.opencompute.org/pages/21/ocp-data-center-technologies?ctl14=category_id-9) | 5 |
@@ -79,5 +79,6 @@ The OCP Orientation category link opens [OCP Community Orientation](https://acad
 | [100](https://academy.opencompute.org/course/edit/100) | AI Native Edge-MHS: Architecture and Integration Review | [All › DC Technologies](https://academy.opencompute.org/pages/21/ocp-data-center-technologies?ctl14=category_id-2) | [ai-native-edge-mhs-architecture-and-integration-review](../../courses/ai-native-edge-mhs-architecture-and-integration-review/course.json) |
 | [101](https://academy.opencompute.org/course/edit/101) | OCP Market Impact: What We’re Building in 2027 | [All › OCP Orientation](https://academy.opencompute.org/pages/22/ocp-community-orientation) | [ocp-market-impact-2027](../../courses/ocp-orientation/ocp-market-impact-2027/course.json) |
 | [102](https://academy.opencompute.org/course/edit/102) | Meta IceCube: Anatomy of a 102.4 Tb/s Ethernet Switch | [All › DC Technologies › Networking](https://academy.opencompute.org/pages/21/ocp-data-center-technologies?ctl14=category_id-10) | [meta-icecube](../../courses/meta-icecube/course.json) |
+| [104](https://academy.opencompute.org/course/edit/104) | Inside the OCP Storage Project | [All › DC Technologies › Memory and Storage](https://academy.opencompute.org/pages/21/ocp-data-center-technologies?ctl14=category_id-13) | [inside-the-ocp-storage-project-workstreams](../../courses/inside-the-ocp-storage-project-workstreams/course.json) |
 
 Update the [category JSON](docebo-course-categories.json) after verifying changes in Docebo. Run `python3 scripts/render-docebo-registry.py` to regenerate both pages.

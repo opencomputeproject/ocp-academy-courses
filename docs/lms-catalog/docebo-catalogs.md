@@ -2,13 +2,13 @@
 
 <!-- Generated with scripts/render-docebo-registry.py. -->
 
-Verified against OCP Academy on 2026-11-30. There are 10 catalogs with 46 direct course memberships in general catalogs and 115 in language catalogs. A course can appear in multiple catalogs. [See the separate course category assignments](docebo-course-categories.md).
+Verified against OCP Academy on 2026-11-30. There are 10 catalogs with 47 direct course memberships in general catalogs and 115 in language catalogs. A course can appear in multiple catalogs. [See the separate course category assignments](docebo-course-categories.md).
 
 ## General catalogs
 
 | Catalog ID | OCP Academy catalog | Direct courses | Learning plans |
 | --- | --- | --- | --- |
-| 3 | [OCP Data Center Technologies](https://academy.opencompute.org/pages/21/ocp-data-center-technologies) | 38 | 1 |
+| 3 | [OCP Data Center Technologies](https://academy.opencompute.org/pages/21/ocp-data-center-technologies) | 39 | 1 |
 | 5 | [OCP Community Orientation](https://academy.opencompute.org/pages/22/ocp-community-orientation) | 8 | 0 |
 | 6 | [OCP AI Courses](https://academy.opencompute.org/catalog/manage/catalogs/6/properties) | 0 | 0 |
 
@@ -80,6 +80,7 @@ A course with no direct membership can still appear in a catalog through a learn
 | [100](https://academy.opencompute.org/course/edit/100) | AI Native Edge-MHS: Architecture and Integration Review | [OCP Data Center Technologies](https://academy.opencompute.org/pages/21/ocp-data-center-technologies) |
 | [101](https://academy.opencompute.org/course/edit/101) | OCP Market Impact: What We’re Building in 2027 | [OCP Community Orientation](https://academy.opencompute.org/pages/22/ocp-community-orientation) |
 | [102](https://academy.opencompute.org/course/edit/102) | Meta IceCube: Anatomy of a 102.4 Tb/s Ethernet Switch | [OCP Data Center Technologies](https://academy.opencompute.org/pages/21/ocp-data-center-technologies) |
+| [104](https://academy.opencompute.org/course/edit/104) | Inside the OCP Storage Project | [OCP Data Center Technologies](https://academy.opencompute.org/pages/21/ocp-data-center-technologies) |
 
 ## Learning plans assigned to catalogs
 
