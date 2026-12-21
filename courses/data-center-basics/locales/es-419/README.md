@@ -2,7 +2,7 @@
 
 Spanish (Latin America) edition (`es-419`) of the [canonical English course](../../README.md).
 
-This independently editable source preserves four modules, 78 slides, 13 knowledge-check questions and answer keys, and SCORM 1.2 with five tracked entries: Course Home followed by Modules 1–4. The learner-time estimate remains 95 minutes.
+This independently editable source preserves four modules, 78 slides, eight choice questions and two matching exercises, and SCORM 1.2 with five tracked entries: Course Home followed by Modules 1–4. The learner-time estimate remains 95 minutes.
 
 - [Translated LMS title and descriptions](lms-catalog.md)
 - [Structured LMS catalog copy](lms-catalog.json)
@@ -10,7 +10,7 @@ This independently editable source preserves four modules, 78 slides, 13 knowled
 
 ## Rebuild with the delivered audio
 
-From the repository root, supply this language's unchanged MP3s from its delivered ZIP (the directory containing `module1/` through `module4/`):
+From the repository root, supply this language's MP3s from the updated 3D edition ZIP (the directory containing `module1/` through `module4/`):
 
 ```sh
 python3 courses/data-center-basics/authoring/build_translation.py es-419 \
@@ -23,7 +23,7 @@ Narration scripts remain editable in `audio/`; generated MP3s, WAV/provider mast
 
 ## Media and playback
 
-Ten original Matty recordings keep their pictures and English audio, with translated captions/transcripts and an English caption option. Their slide narration controls remain disabled. Eight teaching videos have localized labels, editable HTML/SVG animation sources and narration-synchronized single-pass timelines with a final hold. The circular Matty Bakkeren author acknowledgement remains on M1S2.
+Ten original Matty recordings keep their pictures and English audio, with translated captions/transcripts and an English caption option. Their slide narration controls remain disabled. Twelve 3D teaching films use [local labels and scene timings](authoring/films) with the [shared scene sources](../../authoring/films). Each runs once and holds its final frame. Four optional practice activities and the bottling-line simulation are ungraded. The circular Matty Bakkeren author acknowledgement remains on M1S2.
 
 Native full Eleven v4 narration uses the recorded locale voice, approved 1.18 pitch-preserving processing and 44.1 kHz / 96 kbps CBR mono MP3 delivery. The learner speed starts at 1.0. Reuse the shared [English LMS poster](../../thumbnail.png); there is no locale catalog poster.
 

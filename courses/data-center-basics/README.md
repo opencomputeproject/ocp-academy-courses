@@ -39,7 +39,7 @@ See [the poster standard](../../skills/academy-wizard/references/lms_poster_styl
 
 ## Translated editions
 
-The seven independently editable editions retain the earlier 78-slide syllabus, 13 questions, translated films and five-SCO SCORM 1.2 structure. The December 2026 English changes have not been applied to them. Each has translated learner text, native narration scripts, localized teaching media, subtitles/transcripts for the ten original recordings, and formal LMS catalog copy.
+The seven translations follow the December 2026 English edition. Each has 78 slides, twelve narrated 3D films, ten original recordings with localized captions, four optional practice activities, a bottling-line simulation, eight choice questions and two matching exercises. Course Home and the four modules retain their existing SCORM 1.2 identities.
 
 | Language | Editable source | LMS information |
 |---|---|---|

@@ -6,7 +6,7 @@ Tìm hiểu điện, làm mát, tủ rack và vận hành trung tâm dữ liệu
 
 **Mô tả dài**
 
-Tìm hiểu cách thiết bị tính toán, mạng, nguồn điện, hệ thống làm mát và cơ sở vật lý hỗ trợ các dịch vụ số hằng ngày. Bốn mô-đun có lời thuyết minh giới thiệu các loại cơ sở, nhà máy AI và vị trí đặt khối lượng công việc, tính sẵn sàng, đường đi của điện và nhiệt, thanh cái DC của tủ rack, kích thước và thiết bị trong rack, trách nhiệm sở hữu và vận hành, cùng các chỉ số hiệu quả tài nguyên. Khóa học giữ lại 10 video gốc, đồng thời bổ sung sơ đồ, 8 video giảng dạy đồng bộ với lời thuyết minh, 13 câu kiểm tra kiến thức có phản hồi cụ thể và bảng thuật ngữ. Các ấn phẩm OCP năm 2026 liên quan kết nối kiến thức nền tảng với giao diện dùng chung và sự phối hợp hệ thống từ chip đến lưới điện, rồi dẫn tới chuỗi khóa học Intro to OCP. Video gốc giữ âm thanh tiếng Anh và có phụ đề tiếng Việt.
+Điều gì xảy ra khi bạn mở một tệp dùng chung? Làm thế nào để phát hiện nắp bị lệch qua hình ảnh camera trước khi chai nước ép rời dây chuyền? Qua hai ví dụ này, bạn sẽ tìm hiểu về máy tính xử lý dữ liệu cùng hệ thống điện, làm mát và mạng giúp máy tính hoạt động. Hãy khám phá một nhà máy AI, quan sát bên trong tủ rack và tìm hiểu vì sao chỉ số PUE giảm nhưng mức tiêu thụ năng lượng vẫn có thể tăng. Bốn học phần gồm 10 video gốc bằng tiếng Anh có phụ đề tiếng Việt và 12 phim 3D có thuyết minh. Bạn có thể thử bốn bài thực hành tự chọn, thay đổi các điều kiện trên dây chuyền đóng chai và kiểm tra kiến thức qua tám câu hỏi trắc nghiệm cùng hai bài ghép đôi. Khóa học giúp bạn chuẩn bị cho khóa Giới thiệu về OCP.
 
 **Tổng thời lượng: 95 phút**
 
