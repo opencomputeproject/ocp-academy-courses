@@ -1,11 +1,12 @@
-A modern accelerator can perform enormous amounts of computation, but useful work only happens when data reaches the compute engines at the right rate. That mismatch between compute capability and memory delivery is the memory wall.
+# pronunciation: HBM -> "H B M"; HBF -> "H B F"; KV -> "K V"; xPU -> "X P U"; NAND -> "Nand"; SSD -> "S S D"
+The weights are the numbers the model learned during training. They're shared across conversations. But each conversation also needs a record of the tokens the model has already processed. A token is a small piece of text, sometimes just part of a word.
 
-The problem becomes more visible in A I inference. Large language models carry billions, and sometimes hundreds of billions, of parameters. Those weights must be available during token generation. Longer prompts and conversations also expand the key-value cache, usually called the K V cache. More users add more active sequences, so capacity and bandwidth pressure grow together.
+That record includes keys and values that the model can reuse when it generates the next token. We call it the key-value cache, or K V cache. In our example, it grows as conversations get longer and more users join.
 
-H B M gives a G P U or another X P U very high local bandwidth. Its capacity, however, is expensive and physically limited. When a complete model or its active data doesn't fit, the system must partition the model, move data from a slower tier, or add accelerators partly to obtain more attached memory. Each response can increase communication, energy use, latency, and cost.
+Let's put numbers to that. Suppose you've set aside eighty gibibytes of H B M for weights and cache, after accounting for everything else. The weights take sixty-four gibibytes. At first, the cache takes eight. That's seventy-two in total, with eight to spare.
 
-The important shift is from a compute-only view to a data-movement view. Inference performance can be limited by how quickly the system supplies weights and cache data, even when arithmetic units are available.
+Now the cache grows to twenty-four gibibytes. The same weights plus the larger cache need eighty-eight. You're eight gibibytes short, even though the model itself still fits.
 
-High Bandwidth Flash addresses that gap with a wide-interface, Nand-based device placed close to the X P U. It doesn't remove the need for H B M or durable storage. It adds another tool: much greater local capacity with enough aggregate read bandwidth to support data-intensive inference.
+That's the capacity problem. Adding an accelerator just to get more memory could leave much of its computing power idle. Now consider the timing. Suppose you move some weights out to a solid-state drive, or S S D. If the X P U has to wait for them each time it generates a token, the time between tokens increases. The compute units are ready, but the data isn't. That's the memory wall.
 
-The progression is straightforward. Compute demand, model weights, and K V cache grow at different rates until the existing two-tier path becomes constrained. H B F then opens a new high-capacity path near the accelerator.
+H B F puts stacked Nand flash close to the X P U. Its independent channels can supply different parts of the weights in parallel. That gives us a way to free up H B M for the growing cache. We still need to check whether those reads finish in time.

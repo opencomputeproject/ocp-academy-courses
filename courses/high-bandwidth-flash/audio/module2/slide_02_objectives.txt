@@ -1,9 +1,10 @@
-By the end of this module, you'll be able to trace an H B F access from the X P U to the Nand stack.
+# pronunciation: HBF -> "H B F"; HBM -> "H B M"; KV -> "K V"; xPU -> "X P U"; NAND -> "Nand"; SSD -> "S S D"; AI -> "A I"; OCP -> "O C P"; UCIe -> "U C I E"; AXI -> "A X I"; TSVs -> "T S Vs"; SRAM -> "S RAM"
+By the end of this module, you'll be able to follow a request through an H B F stack.
 
-You'll identify the Base die, the Core dies, and the through-silicon-via channels that join them. You'll explain why H B F uses sixteen independent host channels rather than one monolithic interface.
+First, we'll take the stack apart. Which chip speaks to the host? Where are the weights stored? What carries the signals between them?
 
-You'll also describe the U C I E path. That includes the streaming protocol, the mainband and sideband functions, and the AXI link layer that carries read and write transactions.
+Then we'll use the speed grades in the specification to work out how much data can cross the interface. We'll separate the raw rate from the bandwidth available for the actual weights.
 
-Then you'll connect protocol behavior to Nand geometry. Reads use aligned transfers from sixty-four bytes through four kibibytes. Writes assemble a complete four-kibibyte device logical unit.
+Next, we'll test a request. Suppose you know its starting address and its length. Can you tell whether the hardware can handle it in one read?
 
-Finally, you'll explain how global addresses become channel-local addresses, and why interleaving across AXI ports and host channels is necessary for maximum bandwidth. The goal is to see one complete system, not a disconnected stack of interface acronyms.
+Finally, we'll follow pieces of the same weight buffer to different parts of the stack. That will help us answer a practical question. If the processor is waiting for data, what could you change when you load the model?

@@ -1,11 +1,12 @@
-The performance tables in version zero point seven point zero show how H B F builds bandwidth through parallelism.
+# pronunciation: HBF -> "H B F"; HBM -> "H B M"; KV -> "K V"; xPU -> "X P U"; NAND -> "Nand"; SSD -> "S S D"; AI -> "A I"; OCP -> "O C P"; UCIe -> "U C I E"; AXI -> "A X I"
+A colleague tells you, this flash device has enough capacity for our entire model. Does that mean it can keep up with a conversation?
 
-The defined density calculation uses sixteen Nand dies and produces a total cube size of five hundred twelve gibibytes. The stack exposes sixteen independent host channels. Each channel has a sixty-four-bit data width, which is eight bytes, and the highest speed grade runs at 32 gigatransfers per second.
+There are three different questions hiding in that claim. The first is about capacity. How much data can the device hold? In our example, we needed eighty-eight gibibytes for the weights and cache together. That's how we found the gap in the first place.
 
-At that rate, one channel provides 256 gigabytes per second of raw bandwidth. Across sixteen channels, the raw total is four thousand ninety-six gigabytes per second. The table applies a seventy-five percent AXI link-layer efficiency, producing three thousand seventy-two gigabytes per second of effective bandwidth.
+The second question is about bandwidth. How much data can reach the processor each second? A model might need to read large groups of weights for every token. Getting those groups across quickly is the main reason to consider High Bandwidth Flash.
 
-The specification defines three grades. Grade one runs at 8 gigatransfers per second and targets zero point three eight four terabytes per second of maximum user bandwidth. Grade two runs at 16 gigatransfers per second and targets one point five three six terabytes per second. Grade three runs at 32 gigatransfers per second and targets three point zero seven two terabytes per second.
+The third question is about latency. When you ask for a particular piece of data, how long do you have to wait? Think of a library with several checkout desks. Together, they can handle a lot of books every minute. But that doesn't tell you how long you'll wait for the one book somebody still has to find.
 
-Grade one supports a maximum stack height of eight. Grades two and three support sixteen. A channel may also expose one, two, or four virtual AXI interfaces, giving the host options for address interleaving.
+For a model, the difference matters. If software knows which weights it will need next, it may be able to request them while the processor is still busy. If the next calculation depends on a result that hasn't arrived yet, the processor may have to wait.
 
-These are architecture targets, not a promise that every workload reaches the maximum. Full bandwidth depends on transfer size, address placement, channel utilization, and the Nand access pattern. The rest of the course explains those conditions.
+To find out which case you have, run a real conversation. Check how long it takes the answer to start, and whether it keeps coming smoothly once it begins.

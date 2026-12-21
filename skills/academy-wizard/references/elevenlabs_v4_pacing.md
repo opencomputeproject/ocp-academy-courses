@@ -31,6 +31,35 @@ synthesized. Timing processing occurs after any approved same-text paragraph
 chunks are assembled, and failed processing preserves the previous recording.
 Keep masters and receipts outside the SCORM runtime and release manifest.
 
+## Partial updates
+
+Inventory all retained narration in this language, including quizzes, before
+staging the change. Check the previous build even when the new staging folder
+is empty. Match WAV hashes to generation receipts in the original audio work
+directory. For MP3-only builds, pass the encoder's receipt using
+`--delivery-report PATH` (default: `<audio-work-dir>/delivery.json`) to
+trace the exact MP3 bytes back to the WAV and its model receipt. Consult the
+original source and provider history if needed. A voice name, the current
+course model setting, or a new MP3 is not evidence of a new recording.
+
+When an update would mix generations, report the affected counts and ask:
+“This update uses Eleven v4. [N] retained clips use [older model] and [M]
+are unverified. Rerecord the entire [language] course for consistent delivery
+(additional ElevenLabs credits), or regenerate only the requested slides and
+keep the existing audio?” Omit zero counts. If the only uncertainty is missing
+provenance, say that; do not assert a mismatch. Wait for an answer. No prompt
+for a fresh course, verified same-model reuse, a codec-only conversion, or an
+already approved full rerecording.
+
+For a full rerecording, preserve the old build, keep the approved voice and
+pacing, stage **all** narrated slides in scope and regenerate with the current
+model. On a populated course use an unfiltered --force; on a fresh build
+use a shared --audio-work-dir across modules. Verify every output against its
+receipt. For a separately approved partial update only, pass
+--allow-mixed-narration for that invocation. Record the decision and actual
+models in the handoff. Do not carry consent forward into unrelated edits.
+If the user declines both, stop without a TTS call.
+
 ## Staged review and migration
 
 When the user asks for one module first, generate and review only that module,

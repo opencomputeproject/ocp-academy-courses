@@ -1,5 +1,5 @@
 """Behavior checks for required full-v4 narration, pacing and module isolation."""
-import array,io,json,math,os,tempfile,unittest,wave
+import array,hashlib,io,json,math,os,tempfile,unittest,wave
 from pathlib import Path
 from unittest.mock import Mock,patch
 import audio_pacing,gen_audio
@@ -72,22 +72,82 @@ class PacingTests(unittest.TestCase):
             if missing_quiz and n==1:s.pop('audio')
             c['modules'].append({'id':n,'slides':[s]})
         (self.root/'course.json').write_text(json.dumps(c))
-    def run_course(self):
+    def retained_receipt(self,model='eleven_v4'):
+        path=self.root/'_narration_work/clip/receipt.json'
+        path.parent.mkdir(parents=True,exist_ok=True)
+        digest=hashlib.sha256((self.root/'audio/module2/slide.wav').read_bytes()).hexdigest()
+        path.write_text(json.dumps({'model_id':model,'output_sha256':digest}))
+    def run_course(self,*extra):
         calls=[]
         def synth(text,path,voice,model,language,speed):calls.append(model);write_tone(path,6)
-        args=['gen_audio.py',str(self.root/'course.json'),'--module','1','--force']
+        args=['gen_audio.py',str(self.root/'course.json'),'--module','1','--force',*extra]
         with patch.object(gen_audio.sys,'argv',args),patch.dict(os.environ,{'ELEVENLABS_API_KEY':'test-key'}),patch.object(gen_audio,'validate_model_language',return_value='verified'),patch.object(gen_audio,'validate_voice_model',return_value='verified'),patch.object(gen_audio,'synth_elevenlabs',side_effect=synth):gen_audio.main()
         return calls
     def test_module_selection_preserves_other_audio_and_metadata(self):
-        self.fixture();other=(self.root/'audio/module2/slide.wav').read_bytes();meta=(self.root/'course.json').read_bytes()
+        self.fixture()
+        self.retained_receipt()
+        other=(self.root/'audio/module2/slide.wav').read_bytes();meta=(self.root/'course.json').read_bytes()
         self.assertEqual(self.run_course(),['eleven_v4'])
         self.assertEqual((self.root/'audio/module2/slide.wav').read_bytes(),other);self.assertEqual((self.root/'course.json').read_bytes(),meta)
     def test_paragraphs_are_paced_after_complete_assembly(self):
-        self.fixture(chunks=True);self.assertEqual(self.run_course(),['eleven_v4','eleven_v4'])
+        self.fixture(chunks=True);self.retained_receipt();self.assertEqual(self.run_course(),['eleven_v4','eleven_v4'])
         self.assertAlmostEqual(audio_pacing.wav_duration(self.root/'audio/module1/slide.wav'),12/1.18,delta=.05)
     def test_missing_knowledge_check_stops_before_paid_text(self):
         self.fixture(missing_quiz=True)
         with self.assertRaisesRegex(SystemExit,'missing audio'):self.run_course()
+    def test_cross_module_mismatch_requires_a_choice_before_spending(self):
+        self.fixture();self.retained_receipt('eleven_multilingual_v2')
+        with patch.object(gen_audio,'pick_engine') as auth:
+            with self.assertRaisesRegex(SystemExit,'eleven_multilingual_v2'):self.run_course('--slide','1')
+            auth.assert_not_called()
+        self.assertEqual(self.run_course('--allow-mixed-narration'),['eleven_v4'])
+    def test_edited_master_invalidates_previous_model_evidence(self):
+        self.fixture();self.retained_receipt()
+        write_tone(self.root/'audio/module2/slide.wav',4)
+        with self.assertRaisesRegex(SystemExit,'unverified'):self.run_course()
+    def test_mp3_only_retention_needs_both_receipts_and_exact_audio(self):
+        self.fixture();self.retained_receipt()
+        src=self.root/'course.json'
+        course=json.loads(src.read_text())
+        slide=course['modules'][1]['slides'][0]
+        slide.update(type='knowledge_check',narration_enabled=False)
+        slide['audio']['delivery_file']='audio/module2/slide.mp3'
+        src.write_text(json.dumps(course))
+        wav=self.root/slide['audio']['wav_file']
+        master=hashlib.sha256(wav.read_bytes()).hexdigest()
+        wav.unlink()
+        mp3=self.root/slide['audio']['delivery_file']
+        mp3.write_bytes(b'encoded')
+        report=self.root/'delivery.json'
+        with self.assertRaisesRegex(SystemExit,'unverified'):self.run_course()
+        report.write_text(json.dumps({'clips':[{'master_sha256':master,
+            'delivery_sha256':hashlib.sha256(mp3.read_bytes()).hexdigest()}]}))
+        self.assertEqual(self.run_course('--delivery-report',str(report)),['eleven_v4'])
+        mp3.write_bytes(b'replaced')
+        with self.assertRaisesRegex(SystemExit,'unverified'):self.run_course('--delivery-report',str(report))
+    def test_full_regeneration_and_noop_do_not_prompt(self):
+        self.fixture()
+        course=json.loads((self.root/'course.json').read_text())
+        for force in (False,True):
+            args=gen_audio.argparse.Namespace(module=None,slide=None,force=force,allow_mixed_narration=False)
+            gen_audio.check_retained_narration(course,self.root,self.root/'_narration_work',args)
+    def test_timed_hook_master_is_retained_even_with_force(self):
+        self.fixture()
+        course=json.loads((self.root/'course.json').read_text())
+        course['course_slug']='timed-demo'
+        audio=course['modules'][1]['slides'][0]['audio']
+        audio['generation_hook']='scripts/generate_demo_narration.py'
+        args=gen_audio.argparse.Namespace(module=None,slide=None,force=True,allow_mixed_narration=False)
+        receipt=self.root/'build/_caption-narration/timed-demo/slide-1/timed-receipt.json'
+        receipt.parent.mkdir(parents=True)
+        with patch.object(gen_audio,'__file__',str(self.root/'skills/academy-wizard/scripts/gen_audio.py')):
+            def check():
+                gen_audio.check_retained_narration(course,self.root,self.root/'_narration_work',args)
+            with self.assertRaisesRegex(SystemExit,'unverified'):
+                check()
+            digest=hashlib.sha256((self.root/audio['wav_file']).read_bytes()).hexdigest()
+            receipt.write_text(json.dumps({'model_id':'eleven_v4','output_sha256':digest}))
+            check()
     def test_professional_voice_identity_is_verified(self):
         self.assertIn('full v4',validate_voice_model('eleven_v4','Leo',voice_metadata={'voice_id':'Leo','category':'professional'}))
         with self.assertRaises(RuntimeError):validate_voice_model('eleven_v4','Leo',voice_metadata={'voice_id':'wrong'})

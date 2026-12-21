@@ -2,19 +2,19 @@
 High Bandwidth Flash: Bridging SSD Capacity and HBM Performance
 
 **Short Description**\
-Explore HBF architecture, host interfaces, memory management, and placement of AI model weights and KV cache.
+Decide where AI model weights and a growing KV cache belong across HBM, High Bandwidth Flash and SSDs.
 
 **Long Description**
 
-Explore High Bandwidth Flash as a NAND-based memory tier between SSD capacity and HBM performance for AI systems. Follow the OCP HBF architecture from stacked dies and host channels to transaction rules, address interleaving, and software responsibilities. Evaluate how workload behavior, reliability, and memory placement affect its use for AI serving.
+A model fits in working memory until its conversations grow. Use an 80 GiB memory budget to decide what to move, follow a request into flash and compare two services sharing an accelerator. The course uses the OCP HBF Architecture Specification v0.7.0.
 
 **Overall duration: 37 minutes**
 
 **Module 1: Why AI Needs a New Memory Layer — 10 minutes.**\
-Explain the AI memory bottleneck, position HBF alongside SSDs and HBM, and interpret the specification's capacity, bandwidth, and open integration boundaries.
+Compare HBM, HBF and SSDs. Find out why a model that fits in memory can still leave people waiting for the next word.
 
 **Module 2: How HBF Connects Capacity to the xPU — 14 minutes.**\
-Trace base and core dies, UCIe channels, AXI transactions, page geometry, and address interleaving. Connect host access patterns to available parallel bandwidth.
+Follow a read from the processor to stacked flash. Interpret speed grades, check page boundaries and work through one example of parallel access.
 
 **Module 3: Programming HBF for AI Serving — 13 minutes.**\
-Review separate HBM and HBF management, NAND-aware writes, lifecycle and recovery responsibilities, and channel allocation. Compare placement strategies for model weights and KV cache.
+Compare moving weights with moving cache entries. Test model switching and simultaneous requests, and plan for wear and write failures.
