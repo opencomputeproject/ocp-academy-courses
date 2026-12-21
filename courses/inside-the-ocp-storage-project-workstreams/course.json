@@ -1,0 +1,2041 @@
+{
+  "style": "Slides",
+  "course_slug": "inside-the-ocp-storage-project-workstreams",
+  "course_title": "Inside the OCP Storage Project",
+  "course_subtitle": "Explore OCP’s storage and memory workstreams, then follow a team adding SSDs to a file service. No prior experience required.",
+  "language": "en-US",
+  "audience_level": "introductory",
+  "target_duration_minutes": 22,
+  "tagline": "Community-driven Hyperscale Innovation for All",
+  "spec_version_chip": "Academy beta · OCP Storage",
+  "index_show_module_status": false,
+  "index_module_links": false,
+  "index_navigation_instruction": "Start with the project tour. In Module 2, try the decisions a deployment team faces.",
+  "index_start": {
+    "enabled": true,
+    "label": "Start with MODULE 1",
+    "navigation": "direct"
+  },
+  "brand": {
+    "primary_color": "#8DC63F",
+    "primary_color_dark": "#6FA030",
+    "gray": "#5F6062",
+    "course_logo": "storage_mark.svg",
+    "academy_logo": "ocp_academy_white.svg",
+    "motion_intro_logo": "ocp_academy_white.svg",
+    "badge_text": "OCP Storage"
+  },
+  "scorm": {
+    "version": "1.2",
+    "organization": "multi-sco",
+    "include_home_sco": true,
+    "expected_sco_count": 3
+  },
+  "narration": {
+    "engine": "elevenlabs",
+    "voice_id": "bbGtsRRKUfYO634UxSjz",
+    "voice_name": "Leo",
+    "model_id": "eleven_v4",
+    "model_policy": "stable",
+    "speed": 1.18,
+    "teaching_video_mode": "narration-synchronized",
+    "delivery": {
+      "format": "mp3",
+      "approved": true,
+      "bitrate_kbps": 96,
+      "sample_rate_hz": 44100,
+      "channels": 1,
+      "bitrate_mode": "CBR"
+    }
+  },
+  "sources": [
+    {
+      "title": "OCP Storage Project",
+      "url": "https://www.opencompute.org/projects/storage/",
+      "kind": "web"
+    },
+    {
+      "title": "Storage contributions",
+      "url": "https://www.opencompute.org/contributions/?project=Storage",
+      "kind": "web"
+    },
+    {
+      "title": "May 13, 2026 · Storage Tech Talks",
+      "url": "https://www.opencompute.org/events/ocp-tech-day/ocp-storage-project-tech-talks/",
+      "kind": "web"
+    },
+    {
+      "title": "OCP and SNIA",
+      "url": "https://www.opencompute.org/blog/open-compute-project-foundation-and-snia-announce-a-new-collaboration",
+      "kind": "web"
+    },
+    {
+      "title": "Datacenter NVMe SSD Specification v2.8",
+      "url": "https://www.opencompute.org/wp-content/uploads/2026/12/Datacenter-NVMe-SSD-Specification-v2.8-FINAL.pdf",
+      "kind": "pdf"
+    },
+    {
+      "title": "2026 OCP Global Summit · Storage track",
+      "url": "https://www.opencompute.org/events/ocp-summit/2026-ocp-global-summit/recorded-content/#storage",
+      "kind": "recordings"
+    },
+    {
+      "title": "OCP HDD Dynamics · Phase 1",
+      "url": "https://www.opencompute.org/documents/hdd-acoustic-surrogate-white-paper-pdf/",
+      "kind": "pdf"
+    },
+    {
+      "title": "OCP HDD Dynamics · Phase 2",
+      "url": "https://www.opencompute.org/documents/ocp-storage-hdd-dynamics-wg-combinedacvibhddsurrogate-15nov2024-pdf/",
+      "kind": "pdf"
+    },
+    {
+      "title": "Open Vault",
+      "url": "https://www.opencompute.org/documents/facebook-open-vault-storage-hardware-v08-spec/",
+      "kind": "pdf"
+    },
+    {
+      "title": "Lightning",
+      "url": "https://www.opencompute.org/documents/facebook-lightning-hardware-specification/",
+      "kind": "pdf"
+    },
+    {
+      "title": "SAS/SATA v1.5",
+      "url": "https://www.opencompute.org/documents/datacenter-sas-sata-device-specification-1-5-2025-06-27-pdf/",
+      "kind": "pdf"
+    },
+    {
+      "title": "L.O.C.K. v1.1",
+      "url": "https://www.opencompute.org/documents/ocp-lock-specification-v1-1-final-pdf/",
+      "kind": "pdf"
+    },
+    {
+      "title": "High Bandwidth Flash",
+      "url": "https://www.opencompute.org/projects/semi-private-workstreams/high-bandwidth-flash/",
+      "kind": "web"
+    },
+    {
+      "title": "Semi-private workstreams",
+      "url": "https://www.opencompute.org/projects/semi-private-workstreams/",
+      "kind": "web"
+    },
+    {
+      "title": "NVMe SSD · Feedback",
+      "url": "https://www.opencompute.org/projects/semi-private-workstreams/nvme-ssd-feedback/",
+      "kind": "web"
+    },
+    {
+      "title": "SAS / SATA specifications",
+      "url": "https://www.opencompute.org/projects/semi-private-workstreams/datacenter-sas-sata-specifications/",
+      "kind": "web"
+    },
+    {
+      "title": "NVMe Key Management",
+      "url": "https://www.opencompute.org/projects/semi-private-workstreams/nvme-key-management/",
+      "kind": "web"
+    },
+    {
+      "title": "OCP Academy · OCP L.O.C.K.",
+      "url": "https://academy.opencompute.org/learn/courses/68/ocp-lock-secure-key-management-for-self-encrypting-storage",
+      "kind": "web"
+    },
+    {
+      "title": "OCP Academy · High Bandwidth Flash",
+      "url": "https://academy.opencompute.org/learn/courses/60/high-bandwidth-flash-hbf-bridging-ssd-capacity-and-hbm-performance",
+      "kind": "web"
+    },
+    {
+      "title": "OCP Storage Tech Talk 2024 · SSD resilience",
+      "url": "https://www.opencompute.org/wp-content/uploads/2026/07/2686392520fb20191e5c334d8b8a35e51da858a0.pdf",
+      "kind": "pdf"
+    },
+    {
+      "title": "OCP Global Summit 2021 · Update checks",
+      "url": "https://www.opencompute.org/wp-content/uploads/2026/07/16d68df2d7e8af97736b4348a246335aa898c8ba.pdf",
+      "kind": "pdf"
+    }
+  ],
+  "lms_catalog": {
+    "title": "Inside the OCP Storage Project",
+    "short_description": "Explore OCP’s storage and memory workstreams, then follow a team adding SSDs to a file service. No prior experience required.",
+    "overview": "Meet four workstreams covering NVMe SSDs, SAS/SATA drives, key management and High Bandwidth Flash. Find the standalone OCP L.O.C.K. and HBF courses. Follow a question about fan noise from a hard drive bay to a published measurement standard. Then follow a team from delivery to a firmware check using selected examples from the Datacenter NVMe SSD Specification v2.8. No hardware or deployment experience is required. Consult the published specifications for exact requirements.",
+    "duration_minutes": 22,
+    "home_duration_minutes": 1,
+    "duration_basis": "estimated_learner_time",
+    "duration_note": "Includes a one-minute orientation, narrated cases, short activities and five questions. Optional external recordings and related courses take additional time.",
+    "modules": [
+      {
+        "id": 1,
+        "duration_minutes": 13,
+        "summary": "Find the group working on your question. See how fan noise in a server led to a shared test."
+      },
+      {
+        "id": 2,
+        "duration_minutes": 8,
+        "summary": "Plan a small rollout, investigate a slow file and decide when to expand."
+      }
+    ]
+  },
+  "modules": [
+    {
+      "id": 1,
+      "title": "How the Storage Project Works",
+      "subtitle": "Find the group working on your question. See how fan noise in a server led to a shared test.",
+      "duration_minutes": 13,
+      "slides": [
+        {
+          "id": 1,
+          "slug": "title",
+          "type": "title",
+          "title": "How the Storage Project Works",
+          "transcript": "Suppose your team is choosing new drives. A colleague wants to know how the drives protect data. Another wants to know how quickly an AI system could reach that data. Where would you start? The Open Compute Project, or OCP, has groups working on each of those questions. The Storage Project holds public meetings. Some smaller groups, called workstreams, develop specifications with participating organizations. You can read their published work even if you never join a meeting.",
+          "audio": {
+            "script_file": "audio/module1/slide_01_title.txt",
+            "wav_file": "audio/module1/slide_01_title.wav",
+            "delivery_file": "audio/module1/slide_01_title.mp3",
+            "approved": false
+          },
+          "subtitle": "Where can you find drive requirements, explore new memory designs or bring a storage question?",
+          "version_chip": "OCP Academy · Project tour"
+        },
+        {
+          "id": 2,
+          "slug": "map",
+          "type": "content_diagram",
+          "title": "Which group works on your question?",
+          "transcript": "Let’s start with three semi-private workstreams under the Storage Project. Say you’re choosing a solid state drive for a server. What should the next specification say about reporting delays? That’s a question for the Datacenter NVMe SSD Feedback group. For drives that use SAS or SATA, a second group works on shared requirements, like how drives report their use. What if your concern is who can access an encryption key? Look for NVMe Key Management, the group behind OCP L.O.C.K. A fourth group, High Bandwidth Flash, works with Storage and other projects. It explores how to keep more data close to an AI processor.",
+          "audio": {
+            "script_file": "audio/module1/slide_02_map.txt",
+            "wav_file": "audio/module1/slide_02_map.wav",
+            "delivery_file": "audio/module1/slide_02_map.mp3",
+            "approved": false
+          },
+          "section_label": "Storage and memory · Four semi-private workstreams",
+          "media_focus": true,
+          "term_refs": [],
+          "reference_links": [
+            {
+              "label": "Semi-private workstreams",
+              "url": "https://www.opencompute.org/projects/semi-private-workstreams/"
+            },
+            {
+              "label": "NVMe SSD · Feedback",
+              "url": "https://www.opencompute.org/projects/semi-private-workstreams/nvme-ssd-feedback/"
+            },
+            {
+              "label": "SAS / SATA specifications",
+              "url": "https://www.opencompute.org/projects/semi-private-workstreams/datacenter-sas-sata-specifications/"
+            },
+            {
+              "label": "NVMe Key Management",
+              "url": "https://www.opencompute.org/projects/semi-private-workstreams/nvme-key-management/"
+            },
+            {
+              "label": "High Bandwidth Flash",
+              "url": "https://www.opencompute.org/projects/semi-private-workstreams/high-bandwidth-flash/"
+            }
+          ],
+          "figure": {
+            "path": "figures/map.mp4",
+            "poster": "figures/map.jpg",
+            "media_type": "video",
+            "muted": true,
+            "autoplay": false,
+            "loop": false,
+            "sync_to_narration": true,
+            "duration_seconds": 35.733333333333334,
+            "alt": "Storage includes Datacenter NVMe SSD Feedback, Datacenter SAS/SATA Specifications and NVMe Key Management for OCP L.O.C.K. High Bandwidth Flash works with Storage and other projects.",
+            "caption": "Anyone can read the published specifications. Organizations can request an invitation through OCP’s workstream directory.",
+            "text_inventory": {
+              "sha256": "124d449a3370bd89ce12637dd6367344fee3b4b110970e1ffc8d77f3734fa04b",
+              "entries": [
+                {
+                  "at_seconds": 0.1,
+                  "text": "OCP Storage Project · Three semi-private workstreams"
+                },
+                {
+                  "at_seconds": 1.42,
+                  "text": "Datacenter NVMe SSD – Feedback"
+                },
+                {
+                  "at_seconds": 1.76,
+                  "text": "Datacenter SAS / SATA Specifications"
+                },
+                {
+                  "at_seconds": 2.1,
+                  "text": "NVMe Key Management OCP L.O.C.K."
+                },
+                {
+                  "at_seconds": 7.15,
+                  "text": "How should a drive report delays?"
+                },
+                {
+                  "at_seconds": 18.87,
+                  "text": "What usage data should drives report?"
+                },
+                {
+                  "at_seconds": 21.32,
+                  "text": "Who can access the encryption key?"
+                },
+                {
+                  "at_seconds": 28.61,
+                  "text": "High Bandwidth Flash · Works with Storage and other projects"
+                },
+                {
+                  "at_seconds": 32.86,
+                  "text": "How can flash keep data near an AI processor?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": 3,
+          "slug": "paths",
+          "type": "content_grid",
+          "title": "Where can you learn more?",
+          "transcript": "For a practical look at solid state drives, stay with this course. In module two, we’ll use OCP’s published Datacenter NVMe SSD specification, version 2.8, to ask why a file can open slowly even when the drive responds quickly. If you’re more interested in protecting data or getting it to an AI processor, OCP Academy has a separate course on each topic. Choose OCP L.O.C.K. for key management, or High Bandwidth Flash for memory design. You can come back to either course later.",
+          "audio": {
+            "script_file": "audio/module1/slide_03_paths.txt",
+            "wav_file": "audio/module1/slide_03_paths.wav",
+            "delivery_file": "audio/module1/slide_03_paths.mp3",
+            "approved": false
+          },
+          "section_label": "OCP Academy · Two standalone courses",
+          "subtitle": "Why might a file open slowly when the drive responds quickly? Module 2 explores that question using the Datacenter NVMe SSD Specification v2.8.",
+          "cards": [
+            {
+              "title": "OCP L.O.C.K.",
+              "body": "How does a self-encrypting drive protect the key to your data? See how the NVMe Key Management group approached this question.",
+              "url": "https://academy.opencompute.org/learn/courses/68/ocp-lock-secure-key-management-for-self-encrypting-storage",
+              "link_text": "Open the OCP L.O.C.K. course"
+            },
+            {
+              "title": "High Bandwidth Flash (HBF)",
+              "body": "Why put flash close to an AI processor? See how HBF aims to combine high capacity with fast access to a model’s data.",
+              "url": "https://academy.opencompute.org/learn/courses/60/high-bandwidth-flash-hbf-bridging-ssd-capacity-and-hbm-performance",
+              "link_text": "Open the High Bandwidth Flash course"
+            }
+          ],
+          "grid_cols": 2,
+          "reference_links": [
+            {
+              "label": "v2.8 · Datacenter NVMe SSD · Scope · p. 8",
+              "url": "https://www.opencompute.org/wp-content/uploads/2026/12/Datacenter-NVMe-SSD-Specification-v2.8-FINAL.pdf#page=8",
+              "kind": "pdf"
+            },
+            {
+              "label": "Datacenter SAS/SATA v1.5 · Scope · p. 6",
+              "url": "https://www.opencompute.org/documents/datacenter-sas-sata-device-specification-1-5-2025-06-27-pdf/#page=6",
+              "kind": "pdf"
+            },
+            {
+              "label": "OCP Storage Project",
+              "url": "https://www.opencompute.org/projects/storage/"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "slug": "investigation",
+          "type": "content_grid",
+          "title": "Why is the overnight backup running late?",
+          "transcript": "Now let’s see how a storage question becomes a project. It’s almost time for the morning shift, and last night’s backup is still running. When the cooling fans speed up, the hard drives seem to slow down. The drive maker tests one drive on a bench. It works perfectly. The server designer checks the fans. They keep the machine cool. Should anyone order new drives? Before spending that money, the team needs to know what’s happening where the drives sit inside the chassis. The OCP Storage Project’s Hard Disk Drive Dynamics group developed a way to investigate just that problem.",
+          "audio": {
+            "script_file": "audio/module1/slide_04_investigation.txt",
+            "wav_file": "audio/module1/slide_04_investigation.wav",
+            "delivery_file": "audio/module1/slide_04_investigation.mp3",
+            "approved": false
+          },
+          "section_label": "The Storage Project · A case from HDD Dynamics",
+          "subtitle": "In this fictional case, hard drives seem to slow down as cooling fans speed up. Three parts of the Storage Project’s work come together here.",
+          "cards": [
+            {
+              "title": "Storage devices",
+              "body": "A drive designer wants to know what disturbs the tiny head that reads data from a spinning disk."
+            },
+            {
+              "title": "Storage chassis",
+              "body": "A server designer has to cool a whole row of drives inside one frame, or chassis. Each bay has a different position."
+            },
+            {
+              "title": "Storage technologies",
+              "body": "Teams need a common way to measure and describe the conditions inside a bay so another lab can compare results."
+            }
+          ],
+          "grid_cols": 3,
+          "reference_links": [
+            {
+              "label": "OCP Storage Project",
+              "url": "https://www.opencompute.org/projects/storage/"
+            },
+            {
+              "label": "2026 Summit · Project tour · 1:55–3:40",
+              "url": "resources/watch.html#project-tour"
+            },
+            {
+              "label": "HDD Dynamics · The problem · p. 5",
+              "url": "https://www.opencompute.org/documents/hdd-acoustic-surrogate-white-paper-pdf/#page=5",
+              "kind": "pdf"
+            }
+          ],
+          "term_refs": [
+            "chassis"
+          ]
+        },
+        {
+          "id": 5,
+          "slug": "bays",
+          "type": "content_diagram",
+          "title": "How can a fan affect a hard drive?",
+          "transcript": "Inside a hard drive, a tiny head follows a track on a spinning disk. If the head moves off track, it can take longer to read the data. Now look inside this server. The drives sit in bays at the front. A separate row of fans behind them pulls air through the chassis. Sound can travel through the air to a drive. Vibration can also reach it through the frame. Either can make tracking harder. How would you measure what one drive actually experiences? In a lab, you can replace it with a test device that fits the same slot. The OCP Storage Project’s hard drive dynamics group designed one with microphones on both faces. They measure sound right where the drive would sit.",
+          "audio": {
+            "script_file": "audio/module1/slide_05_bays.txt",
+            "wav_file": "audio/module1/slide_05_bays.wav",
+            "delivery_file": "audio/module1/slide_05_bays.mp3",
+            "approved": false
+          },
+          "section_label": "HDD Dynamics · Inside the server",
+          "media_focus": true,
+          "term_refs": [],
+          "reference_links": [
+            {
+              "label": "Acoustic instrument · pp. 5–9",
+              "url": "https://www.opencompute.org/documents/hdd-acoustic-surrogate-white-paper-pdf/#page=5",
+              "kind": "pdf"
+            },
+            {
+              "label": "2022 Summit · HDD Dynamics · 2:00–3:20",
+              "url": "resources/watch.html#hdd-dynamics"
+            }
+          ],
+          "figure": {
+            "path": "figures/bays.mp4",
+            "poster": "figures/bays.jpg",
+            "media_type": "video",
+            "muted": true,
+            "autoplay": false,
+            "loop": false,
+            "sync_to_narration": true,
+            "duration_seconds": 37.63333333333333,
+            "alt": "A cutaway shows the head following a disk track. Twelve covered drives occupy front bays. Fans sit inside the chassis behind them. Air and frame paths lead back to one bay. A test device replaces that drive.",
+            "caption": "The cutaway shows one server layout. The drive stays closed in its bay. The test device measures sound there.",
+            "text_inventory": {
+              "sha256": "54d90994ec7b24a03e4137894c420d433431f08df6533d71d8a2dbe849e674b8",
+              "entries": [
+                {
+                  "at_seconds": 0.65,
+                  "text": "Inside a hard drive"
+                },
+                {
+                  "at_seconds": 1.59,
+                  "text": "Inside a hard drive · Read/write head"
+                },
+                {
+                  "at_seconds": 3.39,
+                  "text": "Inside a hard drive · Read/write head · Track"
+                },
+                {
+                  "at_seconds": 5.18,
+                  "text": "Head off track"
+                },
+                {
+                  "at_seconds": 6.51,
+                  "text": "Head off track · A read can take longer"
+                },
+                {
+                  "at_seconds": 8.21,
+                  "text": "2U storage server"
+                },
+                {
+                  "at_seconds": 10.62,
+                  "text": "Front drive bays"
+                },
+                {
+                  "at_seconds": 12.44,
+                  "text": "Front drive bays · Cooling fans"
+                },
+                {
+                  "at_seconds": 13.36,
+                  "text": "Cooling fans · Airflow from front to back"
+                },
+                {
+                  "at_seconds": 14.67,
+                  "text": "Airflow from front to back"
+                },
+                {
+                  "at_seconds": 16.56,
+                  "text": "Sound through air"
+                },
+                {
+                  "at_seconds": 19.42,
+                  "text": "Sound through air · Vibration through the frame"
+                },
+                {
+                  "at_seconds": 23.65,
+                  "text": "Which drive slot?"
+                },
+                {
+                  "at_seconds": 26.11,
+                  "text": "Lab test"
+                },
+                {
+                  "at_seconds": 26.82,
+                  "text": "Lab test · Same slot"
+                },
+                {
+                  "at_seconds": 28.99,
+                  "text": "Drive-shaped test device · Same slot"
+                },
+                {
+                  "at_seconds": 30.73,
+                  "text": "OCP Storage Project · Hard Drive Dynamics"
+                },
+                {
+                  "at_seconds": 33.96,
+                  "text": "Microphones on both faces · Top face · Bottom face"
+                },
+                {
+                  "at_seconds": 37.12,
+                  "text": "Sound at the drive slot"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": 6,
+          "slug": "instrument",
+          "type": "content_grid",
+          "title": "Why put microphones inside the bay?",
+          "transcript": "Think about standing in a server room with a sound meter. You can hear the fans, but your ear is a long way from the top of a particular drive. A nearby panel or a different air path can change the sound at that spot. The OCP group gave teams a common place to measure, right inside the bay. Their stand-in is called a surrogate. Here’s why a designer would use it. Even with a prototype that can’t yet open a file, the designer can run the fans, compare two layouts and decide which deserves a closer look.",
+          "audio": {
+            "script_file": "audio/module1/slide_06_instrument.txt",
+            "wav_file": "audio/module1/slide_06_instrument.wav",
+            "delivery_file": "audio/module1/slide_06_instrument.mp3",
+            "approved": false
+          },
+          "section_label": "HDD Dynamics · A shared test",
+          "subtitle": "A room microphone and a drive experience different surroundings. OCP’s HDD Dynamics group designed a stand-in called a surrogate.",
+          "cards": [
+            {
+              "title": "Measure at the drive",
+              "body": "The first OCP design puts microphones on opposite faces of a drive-shaped instrument. It occupies the same space as the hard drive."
+            },
+            {
+              "title": "Describe the setup",
+              "body": "Record the bay, fan model, fan speed and background sound. A second lab needs those details to make a useful comparison."
+            },
+            {
+              "title": "Test a design early",
+              "body": "An enclosure team can compare designs as soon as it can run the fans, even before the server can read or write files."
+            }
+          ],
+          "grid_cols": 3,
+          "reference_links": [
+            {
+              "label": "Phase 1 · Design · pp. 6–9",
+              "url": "https://www.opencompute.org/documents/hdd-acoustic-surrogate-white-paper-pdf/#page=6",
+              "kind": "pdf"
+            },
+            {
+              "label": "Phase 1 · Test setup · pp. 10–12",
+              "url": "https://www.opencompute.org/documents/hdd-acoustic-surrogate-white-paper-pdf/#page=10",
+              "kind": "pdf"
+            },
+            {
+              "label": "Phase 2 · Early design · p. 10",
+              "url": "https://www.opencompute.org/documents/ocp-storage-hdd-dynamics-wg-combinedacvibhddsurrogate-15nov2024-pdf/#page=10",
+              "kind": "pdf"
+            }
+          ],
+          "term_refs": [
+            "surrogate"
+          ]
+        },
+        {
+          "id": 7,
+          "slug": "bands",
+          "type": "content_diagram",
+          "title": "Which setup is quieter?",
+          "transcript": "Let’s look at the example in the group’s first paper. The top microphone picked up a range of pitches. Each row here covers a small range, called a frequency band. At one thousand hertz, the first setup measured ninety-three decibels. The second measured ninety-six. So the first setup was quieter in that band. Now move up to sixteen hundred hertz. The first reading rises to a hundred and three. The second is still ninety-six. The order has flipped. If someone tells you one setup is quieter, you now have a useful question to ask. At which frequencies? And we still haven’t timed a single read.",
+          "audio": {
+            "script_file": "audio/module1/slide_07_bands.txt",
+            "wav_file": "audio/module1/slide_07_bands.wav",
+            "delivery_file": "audio/module1/slide_07_bands.mp3",
+            "approved": false
+          },
+          "section_label": "HDD Dynamics · Reading a published example",
+          "media_focus": true,
+          "term_refs": [
+            "pitch"
+          ],
+          "reference_links": [
+            {
+              "label": "Phase 1 · Table 2 · p. 12",
+              "url": "https://www.opencompute.org/documents/hdd-acoustic-surrogate-white-paper-pdf/#page=12",
+              "kind": "pdf"
+            },
+            {
+              "label": "Phase 1 · Figure 7 · p. 14",
+              "url": "https://www.opencompute.org/documents/hdd-acoustic-surrogate-white-paper-pdf/#page=14",
+              "kind": "pdf"
+            },
+            {
+              "label": "Explore the microphone readings",
+              "url": "resources/bay-lab.html"
+            }
+          ],
+          "figure": {
+            "path": "figures/bands.mp4",
+            "poster": "figures/bands.jpg",
+            "media_type": "video",
+            "muted": true,
+            "autoplay": false,
+            "loop": false,
+            "sync_to_narration": true,
+            "duration_seconds": 33.43333333333333,
+            "alt": "Two selected frequency bands from the top microphone. At 1,000 Hz X1 measures 93 dB and X2 measures 96 dB. At 1,600 Hz X1 measures 103 dB and X2 measures 96 dB. The lower reading changes sides.",
+            "caption": "OCP’s example compares sound in two setups. The readings cannot rank drive performance or isolate a single cause.",
+            "text_inventory": {
+              "sha256": "7b768ebec3600d066e1dab4765f9a7b02cf4e9474a672d9374ecd8d32f79c2ed",
+              "entries": [
+                {
+                  "at_seconds": 4.8,
+                  "text": "HDD Dynamics / Top microphone · Setup X1 · Setup X2 · Sound across 24 frequency bands · 70–110 dB · Band center in hertz (Hz) · 100 to 20,000"
+                },
+                {
+                  "at_seconds": 9.5,
+                  "text": "Two bands, two different answers · 90–105 dB · 1,000 Hz · Compare one band at a time."
+                },
+                {
+                  "at_seconds": 16,
+                  "text": "93 dB · 96 dB · X1 lower · At 1,000 Hz, X1 has the lower reading."
+                },
+                {
+                  "at_seconds": 23,
+                  "text": "1,600 Hz · 103 dB · 96 dB · Does that hold at 1,600 Hz?"
+                },
+                {
+                  "at_seconds": 26,
+                  "text": "X2 lower · At 1,600 Hz, X2 has the lower reading."
+                },
+                {
+                  "at_seconds": 32,
+                  "text": "Next, measure how much data a drive can read."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": 8,
+          "slug": "decision_bay",
+          "type": "content_grid",
+          "title": "Would you replace the drives?",
+          "transcript": "Back to that backup. A colleague says, let’s replace the drives in the first server. Pause for a moment. Would you sign off on that purchase? The microphone has told us about sound. What we need now is a measurement of work. In the lab, put a real drive back in the bay. Repeat the same task under comparable conditions and measure how much data moves in a minute. Change one condition at a time. If the slowdown follows a particular bay, the enclosure deserves a closer look. If it happens everywhere, keep investigating. Neither result on its own proves a drive has failed.",
+          "audio": {
+            "script_file": "audio/module1/slide_08_decision_bay.txt",
+            "wav_file": "audio/module1/slide_08_decision_bay.wav",
+            "delivery_file": "audio/module1/slide_08_decision_bay.mp3",
+            "approved": false
+          },
+          "section_label": "Try it · The late backup",
+          "subtitle": "Your colleague wants to replace every drive in the first setup because one sound reading is higher. What evidence is missing?",
+          "cards": [
+            {
+              "title": "Check the comparison",
+              "body": "The two examples can differ in enclosure, fan, speed and slot. The sound reading alone cannot tell us which change mattered."
+            },
+            {
+              "title": "Test the real task",
+              "body": "In a controlled lab, use a real drive and repeat the same workload. Record how much data moves in a fixed time. Keep cooling within the approved range."
+            },
+            {
+              "title": "Decide what to change",
+              "body": "If performance falls under the same conditions repeatedly, investigate the enclosure and drive together. Check other causes if the task stays slow elsewhere."
+            }
+          ],
+          "grid_cols": 3,
+          "reference_links": [
+            {
+              "label": "Explore the microphone readings",
+              "url": "resources/bay-lab.html"
+            },
+            {
+              "label": "Phase 1 · Interpretation · pp. 11–14",
+              "url": "https://www.opencompute.org/documents/hdd-acoustic-surrogate-white-paper-pdf/#page=11",
+              "kind": "pdf"
+            },
+            {
+              "label": "Phase 2 · Applications · p. 10",
+              "url": "https://www.opencompute.org/documents/ocp-storage-hdd-dynamics-wg-combinedacvibhddsurrogate-15nov2024-pdf/#page=10",
+              "kind": "pdf"
+            }
+          ],
+          "term_refs": []
+        },
+        {
+          "id": 9,
+          "slug": "ecma",
+          "type": "content_grid",
+          "title": "What changed because OCP did this work?",
+          "transcript": "Here’s how far that simple question traveled. The group published the microphone design in twenty twenty-one. But remember the other path, through the frame? In twenty twenty-four the team described a device that measures vibration as well as sound. In December twenty twenty-six, Ecma International published a standard based on that work. It covers the combined instrument. Imagine two companies investigating our late backup. One can now send the other a test setup and measurements made using a shared method. They can spend their next meeting discussing what to try, instead of trying to work out where each person put a microphone.",
+          "audio": {
+            "script_file": "audio/module1/slide_09_ecma.txt",
+            "wav_file": "audio/module1/slide_09_ecma.wav",
+            "delivery_file": "audio/module1/slide_09_ecma.mp3",
+            "approved": false
+          },
+          "section_label": "HDD Dynamics · From a problem to a standard",
+          "subtitle": "Different companies can now ask for a measurement made in the same way and compare what their teams observed.",
+          "cards": [
+            {
+              "title": "2021 · OCP Phase 1",
+              "body": "HDD Dynamics published an acoustic instrument design and a way to share the readings. A lab could describe what it measured at one slot."
+            },
+            {
+              "title": "2024 · OCP Phase 2",
+              "body": "The group combined microphones with vibration sensors called accelerometers. Teams could study both paths in the same test."
+            },
+            {
+              "title": "2026 · ECMA-435",
+              "body": "Ecma International standardized the combined instrument and measurement method. The standard draws on both OCP papers."
+            }
+          ],
+          "grid_cols": 3,
+          "reference_links": [
+            {
+              "label": "OCP Phase 1 · p. 5",
+              "url": "https://www.opencompute.org/documents/hdd-acoustic-surrogate-white-paper-pdf/#page=5",
+              "kind": "pdf"
+            },
+            {
+              "label": "OCP Phase 2 · pp. 9–10",
+              "url": "https://www.opencompute.org/documents/ocp-storage-hdd-dynamics-wg-combinedacvibhddsurrogate-15nov2024-pdf/#page=9",
+              "kind": "pdf"
+            }
+          ],
+          "term_refs": []
+        },
+        {
+          "id": 10,
+          "slug": "design-reuse",
+          "type": "content_diagram",
+          "title": "Which parts could the next team keep?",
+          "transcript": "The same idea of sharing work shows up in the equipment itself. Picture a technician who needs to reach one hard drive in a tray full of them. The Open Vault design, introduced in twenty twelve, split thirty drives across two trays. One tray could stay connected while the technician worked on the other. That design family grew through a system called Honey Badger. When the team later designed Lightning for flash storage, it kept the chassis, fans and latches from Honey Badger. The team designed new boards and carriers for the new drives. So a different storage technology could use a service arrangement that people already knew.",
+          "audio": {
+            "script_file": "audio/module1/slide_10_design-reuse.txt",
+            "wav_file": "audio/module1/slide_10_design-reuse.wav",
+            "delivery_file": "audio/module1/slide_10_design-reuse.mp3",
+            "approved": false
+          },
+          "section_label": "Shared hardware · Open Vault to Lightning",
+          "media_focus": true,
+          "term_refs": [],
+          "reference_links": [
+            {
+              "label": "Open Vault history",
+              "url": "https://www.opencompute.org/news/ocp-summit-iv-breaking-up-the-monolith/"
+            },
+            {
+              "label": "Open Vault · pp. 6–7",
+              "url": "https://www.opencompute.org/documents/facebook-open-vault-storage-hardware-v08-spec/#page=6",
+              "kind": "pdf"
+            },
+            {
+              "label": "Lightning · pp. 6–7",
+              "url": "https://www.opencompute.org/documents/facebook-lightning-hardware-specification/#page=6",
+              "kind": "pdf"
+            },
+            {
+              "label": "Carriers · pp. 37–39",
+              "url": "https://www.opencompute.org/documents/facebook-lightning-hardware-specification/#page=37",
+              "kind": "pdf"
+            }
+          ],
+          "figure": {
+            "path": "figures/design-reuse.svg",
+            "media_type": "image",
+            "alt": "Open Vault divides thirty hard drives between two accessible trays. A later design in the same family, Lightning, uses new carriers that can hold one U.2 drive or two M.2 modules.",
+            "caption": "Lightning kept familiar service hardware. New boards and carriers let a bay hold flash. Carriers shown enlarged.",
+            "text_inventory": {
+              "sha256": "7824d189f0eca3e48359a66e1a967c8b171e40d1bf66c9b7b82f1af66d7f0839",
+              "entries": [
+                {
+                  "text": "Open Vault · Lightning · 2 trays of 15 HDDs · 3.5-inch bay · or · 1 U.2 SSD · 2 M.2 modules"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": 11,
+          "slug": "catalog_walk",
+          "type": "content_grid",
+          "title": "What does a contribution give you?",
+          "transcript": "If you open the Storage Project’s contribution database, you’ll see several versions of some documents. A good place to start is with the question you need answered. Here’s an easy mistake to make. Suppose you’re looking for how much writing a solid state drive can tolerate. You search for endurance and find a document with that word in the title. Open it and you’ll see a complete server design from Jabil. It’s a useful document for a different question. Check the opening description, the date and the equipment it covers. Try that with one of the entries in the catalog.",
+          "audio": {
+            "script_file": "audio/module1/slide_11_catalog_walk.txt",
+            "wav_file": "audio/module1/slide_11_catalog_walk.wav",
+            "delivery_file": "audio/module1/slide_11_catalog_walk.mp3",
+            "approved": false
+          },
+          "section_label": "The contribution database",
+          "subtitle": "Three entries from the Storage Project answer three different questions. Follow one of them into the public catalog.",
+          "cards": [
+            {
+              "title": "A system design",
+              "body": "How do 24 drives fit in a server? Jabil’s 2025 Endurance Storage System shows the front positions, chassis and connections. Endurance is the server’s name."
+            },
+            {
+              "title": "A device specification",
+              "body": "What behavior should teams expect from a drive? The 2020 NVMe Cloud SSD document records requirements that different companies could use."
+            },
+            {
+              "title": "A measurement method",
+              "body": "How do two labs compare a drive bay? The HDD Dynamics papers give teams a way to build the instrument and share results."
+            }
+          ],
+          "grid_cols": 3,
+          "reference_links": [
+            {
+              "label": "Explore 46 contributions",
+              "url": "resources/contributions.html"
+            },
+            {
+              "label": "Storage contributions",
+              "url": "https://www.opencompute.org/contributions/?project=Storage"
+            },
+            {
+              "label": "Endurance · pp. 6–8",
+              "url": "https://www.opencompute.org/documents/ocp-jabil-endurance-storage-server-v4r0-pdf/#page=6",
+              "kind": "pdf"
+            },
+            {
+              "label": "Cloud SSD v1.0 · p. 1",
+              "url": "https://www.opencompute.org/documents/nvme-cloud-ssd-specification-v1-0-3-pdf/#page=1",
+              "kind": "pdf"
+            }
+          ],
+          "term_refs": []
+        },
+        {
+          "id": 12,
+          "slug": "common_terms",
+          "type": "content_grid",
+          "title": "Why combine two companies’ requirements?",
+          "transcript": "Imagine receiving two drive reports. One tells you how many hours a drive has been on. The other tells you how often it has been turned on. A drive could run for months and only be switched on once. You can’t compare those two numbers. At a Storage Tech Talk, teams from Meta and Microsoft described bringing their hard drive requirements together. For a concrete example of why that helps, look at the later OCP specification for two drive interfaces, SAS and SATA. It calls for both figures in the data that drives report. Now a team can ask the same question across both kinds of equipment.",
+          "audio": {
+            "script_file": "audio/module1/slide_12_common_terms.txt",
+            "wav_file": "audio/module1/slide_12_common_terms.wav",
+            "delivery_file": "audio/module1/slide_12_common_terms.mp3",
+            "approved": false
+          },
+          "section_label": "A shared specification · SAS and SATA",
+          "subtitle": "Imagine managing drives from several suppliers. You want to know how long each drive has been powered on and how often it has been switched on.",
+          "cards": [
+            {
+              "title": "The original problem",
+              "body": "Teams at Meta and Microsoft described how different customer requirements made shared testing more difficult. They combined their hard drive requirements."
+            },
+            {
+              "title": "A concrete result",
+              "body": "OCP’s Datacenter SAS/SATA Device Specification v1.5 calls for both interfaces to report power-on hours and power cycles in OCP telemetry, the data a device reports."
+            },
+            {
+              "title": "A useful comparison",
+              "body": "An operator can ask for the same two figures across supported drives. They describe use. A health assessment would need more evidence."
+            }
+          ],
+          "grid_cols": 3,
+          "reference_links": [
+            {
+              "label": "2022 Tech Talk · pp. 2–4",
+              "url": "https://www.opencompute.org/wp-content/uploads/2026/07/b7376c29575fb44592c3525c35e8b1bdf5bec111.pdf#page=2",
+              "kind": "pdf"
+            },
+            {
+              "label": "SAS/SATA · Scope · p. 6",
+              "url": "https://www.opencompute.org/documents/datacenter-sas-sata-device-specification-1-5-2025-06-27-pdf/#page=6",
+              "kind": "pdf"
+            },
+            {
+              "label": "SAS/SATA · PWR-15 · p. 111",
+              "url": "https://www.opencompute.org/documents/datacenter-sas-sata-device-specification-1-5-2025-06-27-pdf/#page=111",
+              "kind": "pdf"
+            },
+            {
+              "label": "Talks and viewing guide",
+              "url": "resources/watch.html"
+            }
+          ],
+          "term_refs": []
+        },
+        {
+          "id": 13,
+          "slug": "interface",
+          "type": "content_table",
+          "title": "Does NVMe tell you what’s inside?",
+          "transcript": "You open a purchase request and it says, NVMe drive. Is that enough to choose a specification? Many people picture a solid state drive, or SSD, with flash memory. But the Storage Project also has a group working on hard disk drives that use NVMe. The letters describe how the server sends commands. Even when you know it’s an SSD, ask what job it will do. OCP has a publication specifically for drives that start a server. Before comparing two products, find out what stores the data, how the server talks to it and which job it needs to perform.",
+          "audio": {
+            "script_file": "audio/module1/slide_13_interface.txt",
+            "wav_file": "audio/module1/slide_13_interface.wav",
+            "delivery_file": "audio/module1/slide_13_interface.mp3",
+            "approved": false
+          },
+          "section_label": "Find the right document",
+          "subtitle": "The interface tells you how the server talks to a drive. Also ask what stores the data and which job the device does.",
+          "columns": [
+            "What you learn",
+            "Where to look",
+            "Why it matters"
+          ],
+          "rows": [
+            [
+              "The drive uses spinning disks and NVMe.",
+              "OCP’s NVMe HDD workstream",
+              "NVMe can carry commands to a hard disk drive."
+            ],
+            [
+              "The SSD starts the server.",
+              "Hyperscale NVMe Boot SSD Specification",
+              "The drive has a specific job at startup."
+            ],
+            [
+              "It is a single-port PCI Express SSD using NVMe.",
+              "Datacenter NVMe SSD Specification",
+              "Check the deployment’s requirements and edition. A more specific document may also apply."
+            ]
+          ],
+          "reference_links": [
+            {
+              "label": "NVMe HDD workstream",
+              "url": "https://www.opencompute.org/projects/storage/nvme-hdd/"
+            },
+            {
+              "label": "NVMe HDD · p. 18",
+              "url": "https://www.opencompute.org/documents/ocp-nvme-hdd-spec-rev1-0b-2023-4-20-docx-1-pdf/#page=18",
+              "kind": "pdf"
+            },
+            {
+              "label": "Boot SSD · p. 7",
+              "url": "https://www.opencompute.org/documents/hyperscale-nvme-boot-ssd-specification-v1-0-pdf/#page=7",
+              "kind": "pdf"
+            },
+            {
+              "label": "v2.8 · SSD scope · p. 8",
+              "url": "https://www.opencompute.org/wp-content/uploads/2026/12/Datacenter-NVMe-SSD-Specification-v2.8-FINAL.pdf#page=8",
+              "kind": "pdf"
+            }
+          ],
+          "mobile_scroll": true
+        },
+        {
+          "id": 14,
+          "slug": "fit",
+          "type": "content_diagram",
+          "title": "Will the drive fit the server?",
+          "transcript": "A team has picked the right type of drive. Now picture someone sliding it into a server. Will the connector reach the socket? Is there room behind it? How will it shed heat? The shape and dimensions of a drive are its form factor. Here are two in the same family. E1.S is the short version, and E1.L is the long one. SNIA’s Small Form Factor group works on physical details like these. When drive and server designers start from the same dimensions, they can spot a mismatch while the design is still on paper. That can save a team from discovering it on installation day.",
+          "audio": {
+            "script_file": "audio/module1/slide_14_fit.txt",
+            "wav_file": "audio/module1/slide_14_fit.wav",
+            "delivery_file": "audio/module1/slide_14_fit.mp3",
+            "approved": false
+          },
+          "section_label": "OCP and SNIA · Small Form Factor",
+          "media_focus": true,
+          "term_refs": [
+            "form"
+          ],
+          "reference_links": [
+            {
+              "label": "Storage Tech Talks · SFF · 8:10–10:20",
+              "url": "resources/watch.html#sff"
+            },
+            {
+              "label": "v2.8 · E1.S and E1.L · pp. 235–236",
+              "url": "https://www.opencompute.org/wp-content/uploads/2026/12/Datacenter-NVMe-SSD-Specification-v2.8-FINAL.pdf#page=235",
+              "kind": "pdf"
+            }
+          ],
+          "figure": {
+            "path": "figures/fit.svg",
+            "media_type": "image",
+            "alt": "Two illustrative side views of the short E1.S and the longer E1.L, with connector ends aligned. A longer device needs more space in the enclosure.",
+            "caption": "SNIA’s Small Form Factor group publishes physical specifications. Check the server’s supported drives and cooling too.",
+            "text_inventory": {
+              "sha256": "6a8f6d616836e34254a81a7efaa98a25eb5fd91184f9e93a524e8fda24f405df",
+              "entries": [
+                {
+                  "text": "Connector ends aligned · E1.S · Short · E1.L · Long · Illustrative side views · Check the supported length and cooling design."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": 15,
+          "slug": "cooling",
+          "type": "content_grid",
+          "title": "Who makes sure the drive stays cool?",
+          "transcript": "Return to the fans for a moment. With hard drives, our question was whether sound might disturb a moving head. A flash drive has no moving head, but the team still has to get heat out. At an OCP workshop in twenty nineteen, a presentation explored how air could cool different versions of a short drive. In the May twenty twenty-six Tech Talks, the SNIA update showed a liquid cooling example. Look at the surface where the cooler needs to meet the drive. The drive maker and the server maker both have a stake in exactly where that surface sits. A shared workshop gives them a place to compare designs.",
+          "audio": {
+            "script_file": "audio/module1/slide_15_cooling.txt",
+            "wav_file": "audio/module1/slide_15_cooling.wav",
+            "delivery_file": "audio/module1/slide_15_cooling.mp3",
+            "approved": false
+          },
+          "section_label": "Storage workshops · A design conversation",
+          "subtitle": "OCP and SNIA formed a technology alliance to advance standards and education in storage, memory and networking. The Storage Project’s workshops show how that cooperation can help.",
+          "cards": [
+            {
+              "title": "2019 · Air cooling",
+              "body": "At an OCP storage workshop, Western Digital compared E1.S designs. How would a thicker drive affect the space available for air?"
+            },
+            {
+              "title": "2026 · Liquid cooling",
+              "body": "The May 13 Storage Tech Talks included a SNIA SFF update on E1.S cooling. Look at where the cooling surface would meet the drive."
+            },
+            {
+              "title": "A question to bring",
+              "body": "If we change the cooling approach, which dimensions, contact surfaces and operating conditions do both teams need to agree on?"
+            }
+          ],
+          "grid_cols": 3,
+          "reference_links": [
+            {
+              "label": "OCP and SNIA alliance",
+              "url": "https://www.opencompute.org/blog/open-compute-project-foundation-and-snia-announce-a-new-collaboration"
+            },
+            {
+              "label": "2019 · E1.S study · p. 2",
+              "url": "https://www.opencompute.org/wp-content/uploads/2026/07/da2ed080663271b6cb7056e5c047a16b190dca8b.pdf#page=2",
+              "kind": "pdf"
+            },
+            {
+              "label": "May 13 · SFF · 8:10–10:20",
+              "url": "resources/watch.html#sff"
+            },
+            {
+              "label": "Talks and viewing guide",
+              "url": "resources/watch.html"
+            }
+          ],
+          "term_refs": []
+        },
+        {
+          "id": 16,
+          "slug": "lock",
+          "type": "content_grid",
+          "title": "What happens when a drive leaves the rack?",
+          "transcript": "Now jump ahead a few years. A drive needs to go back to the supplier. Someone says, it encrypts the data, so we’re ready to ship it. You might ask a second question. Who can get the key that makes the data readable? The OCP L.O.C.K. contribution describes how a dedicated part of the device can manage that key without giving the raw key to the software that runs the drive. That gives a team something specific to ask about when choosing equipment. When it’s time to return an actual drive, the organization still needs to follow its own retirement procedure and check the evidence for that device.",
+          "audio": {
+            "script_file": "audio/module1/slide_16_lock.txt",
+            "wav_file": "audio/module1/slide_16_lock.wav",
+            "delivery_file": "audio/module1/slide_16_lock.mp3",
+            "approved": false
+          },
+          "section_label": "Drive retirement · OCP L.O.C.K.",
+          "subtitle": "A team needs to return a self-encrypting drive for service. The data is encrypted. Who can access the key that protects it?",
+          "cards": [
+            {
+              "title": "The concern",
+              "body": "A drive can pass through several hands after removal. The operator needs to know how the design protects access to data."
+            },
+            {
+              "title": "The contribution",
+              "body": "The Storage catalog lists OCP L.O.C.K. v1.1. It describes a key management component that lets drive software request operations without reading the raw media key."
+            },
+            {
+              "title": "The decision",
+              "body": "Ask how the product manages keys and what evidence your organization requires before releasing a drive. A design document alone cannot clear a particular device for return."
+            }
+          ],
+          "grid_cols": 3,
+          "reference_links": [
+            {
+              "label": "NVMe Key Management",
+              "url": "https://www.opencompute.org/projects/semi-private-workstreams/nvme-key-management/"
+            },
+            {
+              "label": "L.O.C.K. · Key management · pp. 10–12",
+              "url": "https://www.opencompute.org/documents/ocp-lock-specification-v1-1-final-pdf/#page=10",
+              "kind": "pdf"
+            },
+            {
+              "label": "May 13 · L.O.C.K. · 30:00–30:30",
+              "url": "resources/watch.html#lock"
+            },
+            {
+              "label": "Academy · L.O.C.K.",
+              "url": "https://academy.opencompute.org/learn/courses/68/ocp-lock-secure-key-management-for-self-encrypting-storage"
+            }
+          ],
+          "term_refs": []
+        },
+        {
+          "id": 17,
+          "slug": "flash",
+          "type": "content_grid",
+          "title": "Where can someone follow new work?",
+          "transcript": "Suppose a colleague is interested in how an AI processor gets the data it needs. The fastest memory near that processor can hold only so much. A group working on High Bandwidth Flash is exploring a way to keep more data nearby. You can find one of its publications in the Storage catalog. Does that mean you can walk into every design meeting? The team developing this technology has a separate, semi-private workstream. You can read its public contribution, take the Academy introduction and check the workstream page for participation terms. The catalog helps you find the work. The group’s page tells you how to join it.",
+          "audio": {
+            "script_file": "audio/module1/slide_17_flash.txt",
+            "wav_file": "audio/module1/slide_17_flash.wav",
+            "delivery_file": "audio/module1/slide_17_flash.mp3",
+            "approved": false
+          },
+          "section_label": "Exploring the catalog · High Bandwidth Flash",
+          "subtitle": "An AI processor repeatedly needs large amounts of data. Could placing more flash memory nearby reduce how far that data has to travel?",
+          "cards": [
+            {
+              "title": "The design goal",
+              "body": "High Bandwidth Flash (HBF) explores a memory tier between very fast memory and SSDs. It aims to keep more of an AI model’s data close to the processor."
+            },
+            {
+              "title": "The public contribution",
+              "body": "The Storage catalog includes an HBF specification. Readers can examine how the components are intended to work together."
+            },
+            {
+              "title": "How to participate",
+              "body": "HBF has a separate, semi-private workstream. Its page explains how to get involved. Reading a public contribution and joining the working group are separate steps."
+            }
+          ],
+          "grid_cols": 3,
+          "reference_links": [
+            {
+              "label": "High Bandwidth Flash",
+              "url": "https://www.opencompute.org/projects/semi-private-workstreams/high-bandwidth-flash/"
+            },
+            {
+              "label": "Explore 46 contributions",
+              "url": "resources/contributions.html"
+            },
+            {
+              "label": "Academy · HBF",
+              "url": "https://academy.opencompute.org/learn/courses/60/high-bandwidth-flash-hbf-bridging-ssd-capacity-and-hbm-performance"
+            }
+          ],
+          "term_refs": []
+        },
+        {
+          "id": 18,
+          "slug": "participation",
+          "type": "content_grid",
+          "title": "What would you bring to a public call?",
+          "transcript": "Imagine you’ve just joined your first Storage Project call. You don’t need to arrive with a finished design. Think back to our backup. Suppose the team repeated the work in several bays and only one position showed the slowdown. That’s a much more useful starting point for a discussion. Share only the test conditions you’re free to discuss. Then ask a question another team could help you answer. If we moved that drive to a different bay and repeated the same workload, would the slowdown follow the drive, or stay with the bay?",
+          "audio": {
+            "script_file": "audio/module1/slide_18_participation.txt",
+            "wav_file": "audio/module1/slide_18_participation.wav",
+            "delivery_file": "audio/module1/slide_18_participation.mp3",
+            "approved": false
+          },
+          "section_label": "Your place in the project",
+          "subtitle": "Turn “our backup is slow” into a question another team could explore. Keep private reports, customer details and device identifiers out of public discussions.",
+          "cards": [
+            {
+              "title": "Explain the observation",
+              "body": "“When the fans speed up, the backup takes longer in one bay. We repeated the same workload in the other bays and saw no slowdown.”"
+            },
+            {
+              "title": "Build on published work",
+              "body": "Look for the HDD Dynamics papers or watch a talk. Bring the test conditions you can share and ask how others would compare the results."
+            },
+            {
+              "title": "Ask for a comparison",
+              "body": "Would the slowdown follow the drive if you moved it, or would it stay with the bay? Ask how another team would test that idea."
+            }
+          ],
+          "grid_cols": 3,
+          "reference_links": [
+            {
+              "label": "OCP Storage Project",
+              "url": "https://www.opencompute.org/projects/storage/"
+            },
+            {
+              "label": "How to contribute",
+              "url": "https://www.opencompute.org/contributions/how-to-contribute/"
+            },
+            {
+              "label": "Semi-private workstreams",
+              "url": "https://www.opencompute.org/projects/semi-private-workstreams/"
+            },
+            {
+              "label": "2026 Summit · Join in · 3:10–3:40",
+              "url": "resources/watch.html#join-in"
+            }
+          ],
+          "term_refs": []
+        },
+        {
+          "id": 19,
+          "slug": "check",
+          "type": "knowledge_check",
+          "title": "What would you do next?",
+          "transcript": "Try three short decisions. Think about what the microphone could tell you, how a new design can use earlier work, and where you could bring an idea. You can revisit the examples before you answer.",
+          "audio": {
+            "script_file": "audio/module1/slide_19_check.txt",
+            "wav_file": "audio/module1/slide_19_check.wav",
+            "delivery_file": "audio/module1/slide_19_check.mp3",
+            "approved": false
+          },
+          "subtitle": "Answer all three questions. Read the feedback and retry any you miss.",
+          "questions": [
+            {
+              "id": "sound_next",
+              "prompt": "A microphone shows more sound in one drive bay. What would help you find out whether that affects the backup?",
+              "multiple": false,
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "Replace the drives with the highest sound readings.",
+                  "correct": false,
+                  "feedback_incorrect": "The microphone measures the bay environment. It cannot tell you that a drive needs replacement."
+                },
+                {
+                  "id": "b",
+                  "text": "Repeat the same task with a real drive and compare how much data moves.",
+                  "correct": true
+                },
+                {
+                  "id": "c",
+                  "text": "Ask which server has the most fans.",
+                  "correct": false,
+                  "feedback_incorrect": "Fan count leaves out conditions at the drive and how much work it completed."
+                }
+              ],
+              "feedback_correct": "A working drive lets you compare performance. OCP’s sensor helps describe the conditions during the test.",
+              "feedback_incorrect": "Which observation would show how much work the drive actually got done?"
+            },
+            {
+              "id": "reuse",
+              "prompt": "A team wants to design a flash storage system. What lesson could it take from the Open Vault design family?",
+              "multiple": false,
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "Every enclosure can take flash drives without changes.",
+                  "correct": false,
+                  "feedback_incorrect": "Lightning needed new boards and drive carriers."
+                },
+                {
+                  "id": "b",
+                  "text": "It should start by discarding all the previous mechanical designs.",
+                  "correct": false,
+                  "feedback_incorrect": "Lightning kept useful features from an earlier enclosure."
+                },
+                {
+                  "id": "c",
+                  "text": "It could reuse service features that work and redesign the parts that connect the new drives.",
+                  "correct": true
+                }
+              ],
+              "feedback_correct": "The Lightning design kept useful service hardware while adapting the boards and carriers for flash.",
+              "feedback_incorrect": "Which parts could stay useful to a technician when the drive technology changed?"
+            },
+            {
+              "id": "first_steps",
+              "prompt": "Which two steps would help you join a Storage Project discussion about drive cooling?",
+              "multiple": true,
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "Watch the workshop example on cooling a drive.",
+                  "correct": true
+                },
+                {
+                  "id": "b",
+                  "text": "Wait until you have designed your own drive.",
+                  "correct": false,
+                  "feedback_incorrect": "You can listen to a public meeting or bring a question now."
+                },
+                {
+                  "id": "c",
+                  "text": "Find an upcoming public call on the project page.",
+                  "correct": true
+                },
+                {
+                  "id": "d",
+                  "text": "Assume a catalog entry gives you access to every meeting.",
+                  "correct": false,
+                  "feedback_incorrect": "The publications are open. Organizations can request an invitation to a semi-private workstream through OCP’s directory."
+                }
+              ],
+              "feedback_correct": "A workshop gives you context. A public project meeting gives you a place to share your question.",
+              "feedback_incorrect": "Look for one way to learn about the problem and one way to talk with others."
+            }
+          ],
+          "reference_links": [
+            {
+              "label": "OCP Storage Project",
+              "url": "https://www.opencompute.org/projects/storage/"
+            },
+            {
+              "label": "May 13, 2026 · Storage Tech Talks",
+              "url": "https://www.opencompute.org/events/ocp-tech-day/ocp-storage-project-tech-talks/"
+            },
+            {
+              "label": "Explore the microphone readings",
+              "url": "resources/bay-lab.html"
+            },
+            {
+              "label": "Semi-private workstreams",
+              "url": "https://www.opencompute.org/projects/semi-private-workstreams/"
+            }
+          ]
+        },
+        {
+          "id": 20,
+          "slug": "handoff",
+          "type": "up_next",
+          "title": "From the project to a rollout",
+          "transcript": "We started with a late backup and a suspicion about fans. Now we have a way to measure the conditions in a drive bay, a way to check whether performance changed, and a public method another team can use. That’s the value of doing this work together. In the next module, take the same habit of asking what the evidence shows into a small trial of new solid state drives.",
+          "audio": {
+            "script_file": "audio/module1/slide_20_handoff.txt",
+            "wav_file": "audio/module1/slide_20_handoff.wav",
+            "delivery_file": "audio/module1/slide_20_handoff.mp3",
+            "approved": false
+          },
+          "next_module_number": 2,
+          "next_module_title": "Deploying SSDs in Practice",
+          "thank_you_message": "A shared test gives two teams a way to investigate together. Next, decide what evidence you would need before adding SSDs to more servers."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Deploying SSDs in Practice",
+      "subtitle": "Plan a small rollout, investigate a slow file and decide when to expand.",
+      "duration_minutes": 8,
+      "slides": [
+        {
+          "id": 1,
+          "slug": "title",
+          "type": "title",
+          "title": "Deploying SSDs in Practice",
+          "transcript": "A team needs more room for shared files. Before adding solid state drives to every server, they try one server first. That small trial is called a pilot. We’ll use the OCP Datacenter NVMe SSD specification, version 2.8, to make sense of what the drive reports. Even if you never install a drive, you can judge the result. How long do people wait for a file to open?",
+          "audio": {
+            "script_file": "audio/module2/slide_01_title.txt",
+            "wav_file": "audio/module2/slide_01_title.wav",
+            "delivery_file": "audio/module2/slide_01_title.mp3",
+            "approved": false
+          },
+          "subtitle": "Should the team add new drives to every server? Use the OCP Datacenter NVMe SSD Specification v2.8 to interpret what one drive reports during a small trial.",
+          "version_chip": "OCP Academy · Practical case"
+        },
+        {
+          "id": 2,
+          "slug": "pilot",
+          "type": "content_grid",
+          "title": "What would make this a fair trial?",
+          "transcript": "First, check which drives the server supports. A drive can fit in the bay and still be incompatible. Then, before changing anything, open a familiar file several times while the service is busy. Those times give us a baseline for comparison. To see which parts of the specification apply, we need one more detail. How does the drive connect to the server?",
+          "audio": {
+            "script_file": "audio/module2/slide_02_pilot.txt",
+            "wav_file": "audio/module2/slide_02_pilot.wav",
+            "delivery_file": "audio/module2/slide_02_pilot.mp3",
+            "approved": false
+          },
+          "section_label": "Before the pilot",
+          "subtitle": "The team chooses one test server and a set of files that people open every day.",
+          "cards": [
+            {
+              "title": "Check compatibility",
+              "body": "Match the exact drive model and interface to the server, drive bay and controller documentation. A drive can fit in the bay and still be incompatible."
+            },
+            {
+              "title": "Describe the workload",
+              "body": "How much space is needed? How often do people read or change the files? Try the mix of work the service actually handles."
+            },
+            {
+              "title": "Record a baseline",
+              "body": "Measure file opening times before the change. Record the setup and how busy the server was so you can repeat the test."
+            }
+          ],
+          "grid_cols": 3,
+          "reference_links": [
+            {
+              "label": "2026 Summit · Repeatable tests · 1:13–2:18",
+              "url": "resources/watch.html#repeatability"
+            }
+          ],
+          "term_refs": [
+            "base"
+          ]
+        },
+        {
+          "id": 3,
+          "slug": "server",
+          "type": "content_diagram",
+          "title": "Which guidance fits this drive?",
+          "audio": {
+            "script_file": "audio/module2/slide_03_server.txt",
+            "wav_file": "audio/module2/slide_03_server.wav",
+            "delivery_file": "audio/module2/slide_03_server.mp3",
+            "approved": false
+          },
+          "transcript": "Walk down a row of racks and pick one server. Inside, a solid state drive stores data even when the power is off. The server is the host. It uses NVM Express, or NVMe, to send commands to the drive. Version 2.8 covers drives with one PCI Express port. That detail tells you where the requirements apply.",
+          "section_label": "Our example · Inside the test server",
+          "figure": {
+            "path": "figures/server.mp4",
+            "poster": "figures/server.jpg",
+            "media_type": "video",
+            "alt": "A rack opens to reveal a server, a solid-state drive and its single connection to the host.",
+            "caption": "The pilot drive fits the scope of OCP’s Datacenter NVMe SSD Specification v2.8. Other drives may offer different records.",
+            "sync_to_narration": true,
+            "autoplay": false,
+            "loop": false,
+            "muted": true,
+            "text_inventory": {
+              "sha256": "913cb632fd44a6382d22676b32e54fb179ed465196c9acad6b33d420b00d0105",
+              "entries": [
+                {
+                  "at_seconds": 2.29,
+                  "text": "NVMe · SOLID STATE DRIVE"
+                },
+                {
+                  "at_seconds": 5.37,
+                  "text": "NVMe SSD · NAND flash · NAND · DRAM"
+                },
+                {
+                  "at_seconds": 11.66,
+                  "text": "NVMe commands · Host · SSD"
+                },
+                {
+                  "at_seconds": 17.5,
+                  "text": "One PCIe port on the drive · Host · SSD"
+                }
+              ]
+            },
+            "duration_seconds": 19.466666666666665
+          },
+          "reference_links": [
+            {
+              "label": "v2.8 · Scope · p. 8",
+              "url": "https://www.opencompute.org/wp-content/uploads/2026/12/Datacenter-NVMe-SSD-Specification-v2.8-FINAL.pdf#page=8",
+              "kind": "pdf"
+            },
+            {
+              "label": "Watch · Which settings did we order?",
+              "url": "resources/drive-questions.html#profiles"
+            }
+          ],
+          "term_refs": [],
+          "media_focus": true
+        },
+        {
+          "id": 4,
+          "slug": "health",
+          "type": "content_grid",
+          "title": "What can the records tell us?",
+          "audio": {
+            "script_file": "audio/module2/slide_04_health.txt",
+            "wav_file": "audio/module2/slide_04_health.wav",
+            "delivery_file": "audio/module2/slide_04_health.mp3",
+            "approved": false
+          },
+          "transcript": "Our test drive has that single port. Once it’s installed, the same file takes longer to open. Where did the extra time go? The specification describes two records that can help. A health report shows wear over time. A diagnostic snapshot, called telemetry, may show what the drive was doing during the delay. Check the drive and the time on that snapshot. Then look at the server’s timeline, called a host trace. Do the drive and the application start their clocks together?",
+          "section_label": "A file opens slowly",
+          "subtitle": "After the team installs the new drive, the same file takes longer to open. Which records cover that drive and that moment?",
+          "cards": [
+            {
+              "title": "Drive health",
+              "body": "The wear estimate reflects how much the drive’s memory has been used. It can’t explain a single slow read on its own."
+            },
+            {
+              "title": "Diagnostic snapshot",
+              "body": "A snapshot records what was happening at one moment. Check when it was taken. It may be older than the delay."
+            },
+            {
+              "title": "Server timeline",
+              "body": "The server, or host, can record when it sent the request and when it saw the result. Compare those times with the drive’s measurement."
+            }
+          ],
+          "grid_cols": 3,
+          "reference_links": [
+            {
+              "label": "v2.8 · Drive wear · p. 21",
+              "url": "https://www.opencompute.org/wp-content/uploads/2026/12/Datacenter-NVMe-SSD-Specification-v2.8-FINAL.pdf#page=21",
+              "kind": "pdf"
+            },
+            {
+              "label": "v2.8 · Telemetry · pp. 97–102",
+              "url": "https://www.opencompute.org/wp-content/uploads/2026/12/Datacenter-NVMe-SSD-Specification-v2.8-FINAL.pdf#page=97",
+              "kind": "pdf"
+            },
+            {
+              "label": "May Tech Talks · Fleet latency · 52:00–53:30",
+              "url": "resources/watch.html#fleet-latency"
+            }
+          ],
+          "term_refs": []
+        },
+        {
+          "id": 5,
+          "slug": "latency",
+          "type": "content_diagram",
+          "title": "Why can the app wait longer?",
+          "audio": {
+            "script_file": "audio/module2/slide_05_latency.txt",
+            "wav_file": "audio/module2/slide_05_latency.wav",
+            "delivery_file": "audio/module2/slide_05_latency.mp3",
+            "approved": false
+          },
+          "transcript": "A read feels slow to the application. Watch where the time goes. The host submits a command. It can wait in a queue before the drive fetches it. The drive’s active measured latency starts at that fetch and ends when the drive updates the completion queue. The application can still be waiting. Compare the host trace with the drive’s measurement before assigning a cause.",
+          "section_label": "Latency · Time spent waiting",
+          "figure": {
+            "path": "figures/latency.mp4",
+            "poster": "figures/latency.jpg",
+            "media_type": "video",
+            "alt": "The application’s wait starts before the drive picks up the request and continues after the drive posts the result. The shorter bar shows the drive’s measured time.",
+            "caption": "The app can wait in line before the drive’s timer starts and keep waiting after the drive posts the result.",
+            "sync_to_narration": true,
+            "autoplay": false,
+            "loop": false,
+            "muted": true,
+            "text_inventory": {
+              "sha256": "de111320e76631c10c95b1880cf8358ea69ef270a7993c58d8a7535d6b7b42dc",
+              "entries": [
+                {
+                  "at_seconds": 1.1,
+                  "text": "Why is the read slow?"
+                },
+                {
+                  "at_seconds": 4.47,
+                  "text": "Host · Submission queue · NVMe SSD · Application wait · NAND · DRAM · NVMe"
+                },
+                {
+                  "at_seconds": 6.12,
+                  "text": "Submission queue · Completion queue · Application wait"
+                },
+                {
+                  "at_seconds": 10.1,
+                  "text": "Fetch · Drive latency · Application wait"
+                },
+                {
+                  "at_seconds": 14.19,
+                  "text": "Fetch · Drive latency · CQ update · Application wait"
+                },
+                {
+                  "at_seconds": 17.64,
+                  "text": "Host · Host trace · Submission queue · Completion queue · NVMe SSD · C3h counters · Fetch · Drive latency · CQ update · Application wait"
+                }
+              ]
+            },
+            "duration_seconds": 19.333333333333332
+          },
+          "reference_links": [
+            {
+              "label": "v2.8 · The drive’s timer · p. 291",
+              "url": "https://www.opencompute.org/wp-content/uploads/2026/12/Datacenter-NVMe-SSD-Specification-v2.8-FINAL.pdf#page=291",
+              "kind": "pdf"
+            },
+            {
+              "label": "2026 Summit · Latency · 6:46–7:34",
+              "url": "resources/watch.html#latency"
+            }
+          ],
+          "term_refs": [
+            "latency"
+          ],
+          "media_focus": true
+        },
+        {
+          "id": 6,
+          "slug": "history",
+          "type": "content_table",
+          "title": "A request timed out. Did it finish?",
+          "audio": {
+            "script_file": "audio/module2/slide_06_history.txt",
+            "wav_file": "audio/module2/slide_06_history.wav",
+            "delivery_file": "audio/module2/slide_06_history.mp3",
+            "approved": false
+          },
+          "transcript": "To investigate the gap between those two clocks, the server asks the drive for a diagnostic log. Now a second delay crops up. After two seconds, the server stops waiting for the log. That’s a timeout. Did the drive pick up this request? The specification describes a record called Admin Command History. It tracks administrative requests like this one. Find the middle row. Was the drive still working on the request when the team saved this record?",
+          "section_label": "Exercise · Simulated Admin Command History",
+          "subtitle": "While investigating the slow file, the server waited two seconds for a diagnostic log. Find that separate request, 004Dh, in the saved history.",
+          "columns": [
+            "Request",
+            "Still working?",
+            "Result available?"
+          ],
+          "rows": [
+            [
+              "0005h · Identify drive",
+              "No",
+              "Yes"
+            ],
+            [
+              "004Dh · Get log",
+              "Yes",
+              "No"
+            ],
+            [
+              "004Ch · Get log",
+              "No",
+              "Yes"
+            ]
+          ],
+          "reference_links": [
+            {
+              "label": "v2.8 · Command history · pp. 94–97",
+              "url": "https://www.opencompute.org/wp-content/uploads/2026/12/Datacenter-NVMe-SSD-Specification-v2.8-FINAL.pdf#page=94",
+              "kind": "pdf"
+            },
+            {
+              "label": "2026 Summit · Command history · 3:50–4:20",
+              "url": "resources/watch.html#history"
+            }
+          ],
+          "mobile_scroll": true,
+          "term_refs": [
+            "history"
+          ]
+        },
+        {
+          "id": 7,
+          "slug": "replay",
+          "type": "content_diagram",
+          "title": "What did the drive see?",
+          "audio": {
+            "script_file": "audio/module2/slide_07_replay.txt",
+            "wav_file": "audio/module2/slide_07_replay.wav",
+            "delivery_file": "audio/module2/slide_07_replay.mp3",
+            "approved": false
+          },
+          "transcript": "The host reports a timeout. Find the matching command in the saved history, starting with the newest entry. In our example, the drive fetched the command. The in progress bit is one. The status valid bit is zero. The zero in the time field means there’s no valid duration yet. We know what the drive had seen at capture. We still need the host trace to explain the delay.",
+          "section_label": "Exercise · Reading the replay",
+          "figure": {
+            "path": "figures/replay.mp4",
+            "poster": "figures/replay.jpg",
+            "media_type": "video",
+            "alt": "The drive picked up request 004Dh. The replay shows it was still working when the record was saved. Its final result and duration were unknown.",
+            "caption": "The drive was still working on 004Dh. Its result and duration were unknown. This snapshot cannot explain the slow file.",
+            "sync_to_narration": true,
+            "autoplay": false,
+            "loop": false,
+            "muted": true,
+            "text_inventory": {
+              "sha256": "0a7fb0903433351df6b5dd7654fcb36a059907212fb2500ead906655bb7fedbc",
+              "entries": [
+                {
+                  "at_seconds": 0.5,
+                  "text": "Host timeout · NVMe · SOLID STATE DRIVE"
+                },
+                {
+                  "at_seconds": 4.57,
+                  "text": "Host timeout · Ctrl 0012h · CID 004Dh · Simulated capture · CBh · Admin Command History · Ctrl 0012h · Newest first · 0005h · Identify · 004Dh · Get Log Page 07h · 004Ch · Get Log Page 03h · NAND · DRAM · NVMe"
+                },
+                {
+                  "at_seconds": 7.8,
+                  "text": "Command fetched · Ctrl 0012h · CID 004Dh · CBh · Admin Command History · 004Dh · Get Log Page 07h"
+                },
+                {
+                  "at_seconds": 9.72,
+                  "text": "In progress · 1"
+                },
+                {
+                  "at_seconds": 11.9,
+                  "text": "Status valid · 0"
+                },
+                {
+                  "at_seconds": 13.81,
+                  "text": "Time to completion · 0"
+                },
+                {
+                  "at_seconds": 15.38,
+                  "text": "No valid duration"
+                },
+                {
+                  "at_seconds": 19.93,
+                  "text": "Command fetched · Ctrl 0012h · CID 004Dh · Simulated capture · CBh · Admin Command History · 004Dh · Get Log Page 07h · In progress · 1 · Status valid · 0 · Time to completion · 0 · No valid duration · Check the host trace"
+                }
+              ]
+            },
+            "duration_seconds": 21.1
+          },
+          "reference_links": [
+            {
+              "label": "v2.8 · Saved entry · pp. 95–97",
+              "url": "https://www.opencompute.org/wp-content/uploads/2026/12/Datacenter-NVMe-SSD-Specification-v2.8-FINAL.pdf#page=95",
+              "kind": "pdf"
+            },
+            {
+              "label": "v2.8 · Time limits · p. 20",
+              "url": "https://www.opencompute.org/wp-content/uploads/2026/12/Datacenter-NVMe-SSD-Specification-v2.8-FINAL.pdf#page=20",
+              "kind": "pdf"
+            }
+          ],
+          "term_refs": [],
+          "media_focus": true
+        },
+        {
+          "id": 8,
+          "slug": "recovery",
+          "type": "content_grid",
+          "title": "The drive answers again. Is the service ready?",
+          "transcript": "That record tells us what happened earlier. How can we check the drive now? One of the recovery checks in the specification asks the drive to identify itself. In our pilot, it reports its model number. That tells us it can answer one question. Can people open their files as quickly as before? The team saves the records, follows its recovery plan and repeats the original file test. The file still opens slowly.",
+          "audio": {
+            "script_file": "audio/module2/slide_08_recovery.txt",
+            "wav_file": "audio/module2/slide_08_recovery.wav",
+            "delivery_file": "audio/module2/slide_08_recovery.mp3",
+            "approved": false
+          },
+          "section_label": "Recovery",
+          "subtitle": "The saved history tells us about one request. How can the team check whether people can use the service as before?",
+          "cards": [
+            {
+              "title": "Keep the evidence",
+              "body": "Save the timing information and available records from both the server and the drive. They can help the team reconstruct what happened."
+            },
+            {
+              "title": "Follow the recovery plan",
+              "body": "Check the procedure for this model and the reported problem. A timeout alone cannot tell you whether to reset the drive."
+            },
+            {
+              "title": "Repeat the test",
+              "body": "Run the approved checks for the drive and the service. Compare the same file task under similar load. If it stays slow, pause the rollout."
+            }
+          ],
+          "grid_cols": 3,
+          "reference_links": [
+            {
+              "label": "2024 Storage Tech Talk · After an alert · p. 119",
+              "url": "https://www.opencompute.org/wp-content/uploads/2026/07/2686392520fb20191e5c334d8b8a35e51da858a0.pdf#page=119",
+              "kind": "pdf"
+            },
+            {
+              "label": "v2.8 · Recovery checks · pp. 41–42",
+              "url": "https://www.opencompute.org/wp-content/uploads/2026/12/Datacenter-NVMe-SSD-Specification-v2.8-FINAL.pdf#page=41",
+              "kind": "pdf"
+            }
+          ],
+          "term_refs": []
+        },
+        {
+          "id": 9,
+          "slug": "firmware",
+          "type": "content_grid",
+          "title": "Is the update safe to try?",
+          "transcript": "While the team investigates the slowdown, the supplier releases a firmware update. Could it help? First, check the release notes for this drive. Two parts of the specification help us evaluate the update. The security section describes how the drive checks signatures. The section on firmware activation explains how an update takes effect. Follow the approved procedure on a test system. Check which version is running, then open that same file again.",
+          "audio": {
+            "script_file": "audio/module2/slide_09_firmware.txt",
+            "wav_file": "audio/module2/slide_09_firmware.wav",
+            "delivery_file": "audio/module2/slide_09_firmware.mp3",
+            "approved": false
+          },
+          "section_label": "A separate maintenance decision",
+          "subtitle": "Firmware is the software that runs on a drive. The supplier has released an update. The team has yet to establish the cause of the delay.",
+          "cards": [
+            {
+              "title": "Confirm the source",
+              "body": "Get the update from the approved supplier. Match the model and current version to the release notes. Follow the required signature checks."
+            },
+            {
+              "title": "Plan the change",
+              "body": "Try the approved update on matching test hardware first. Confirm how it takes effect and how the team will recover if a check fails."
+            },
+            {
+              "title": "Verify the result",
+              "body": "A download alone cannot tell you what is running. Check the active version, then repeat the service test. Pause if a required check fails."
+            }
+          ],
+          "grid_cols": 3,
+          "reference_links": [
+            {
+              "label": "2021 Summit · Update checks · p. 17",
+              "url": "https://www.opencompute.org/wp-content/uploads/2026/07/16d68df2d7e8af97736b4348a246335aa898c8ba.pdf#page=17",
+              "kind": "pdf"
+            },
+            {
+              "label": "2026 Summit · Security priorities · 9:23–10:16",
+              "url": "resources/watch.html#security"
+            },
+            {
+              "label": "Watch · Did the update take effect?",
+              "url": "resources/drive-questions.html#activation"
+            },
+            {
+              "label": "v2.8 · Security checks · p. 249",
+              "url": "https://www.opencompute.org/wp-content/uploads/2026/12/Datacenter-NVMe-SSD-Specification-v2.8-FINAL.pdf#page=249",
+              "kind": "pdf"
+            },
+            {
+              "label": "v2.8 · Activation · pp. 158–160",
+              "url": "https://www.opencompute.org/wp-content/uploads/2026/12/Datacenter-NVMe-SSD-Specification-v2.8-FINAL.pdf#page=158",
+              "kind": "pdf"
+            }
+          ],
+          "term_refs": [
+            "firm"
+          ]
+        },
+        {
+          "id": 10,
+          "slug": "decision",
+          "type": "content_grid",
+          "title": "Would you expand the rollout?",
+          "transcript": "The new version is running on our test server. Before the pilot, the file opened in under a second. Under a similar load, the wait is now twice as long. Remember, the slowdown began before the update. We still don’t know the cause. Where should the team take that question? Suppliers use the NVMe SSD Feedback workstream for proposed changes to the specification. Our team needs help with a slow file. They pause the rollout and share both measurements with product support.",
+          "audio": {
+            "script_file": "audio/module2/slide_10_decision.txt",
+            "wav_file": "audio/module2/slide_10_decision.wav",
+            "delivery_file": "audio/module2/slide_10_decision.mp3",
+            "approved": false
+          },
+          "section_label": "Your turn · Simulated pilot",
+          "subtitle": "The expected firmware is running. Under similar load, the same file took 0.8 seconds to open before the pilot and 1.6 seconds after the update.",
+          "cards": [
+            {
+              "title": "Decide",
+              "body": "Would you expand the pilot today? Say which observation matters most to the people using the service."
+            },
+            {
+              "title": "Compare the results",
+              "body": "The wait doubled under similar conditions. That matters to the person opening the file. What else would you want to know before blaming the drive?"
+            },
+            {
+              "title": "Where does the question go?",
+              "body": "The team pauses the rollout and reports the slowdown to product support. Participating suppliers use the NVMe SSD Feedback workstream to comment on proposed changes to the specification."
+            }
+          ],
+          "grid_cols": 3,
+          "reference_links": [
+            {
+              "label": "2026 Summit · Repeatable tests · 1:13–2:18",
+              "url": "resources/watch.html#repeatability"
+            },
+            {
+              "label": "NVMe SSD · Feedback",
+              "url": "https://www.opencompute.org/projects/semi-private-workstreams/nvme-ssd-feedback/"
+            }
+          ],
+          "term_refs": []
+        },
+        {
+          "id": 11,
+          "slug": "knowledge_check",
+          "type": "knowledge_check",
+          "title": "What would you check before expanding?",
+          "transcript": "Think back to slide five, where we compared the time a person waits with the time the drive measures. Why might those differ? Then decide what you’d check before expanding the pilot.",
+          "audio": {
+            "script_file": "audio/module2/slide_11_knowledge_check.txt",
+            "wav_file": "audio/module2/slide_11_knowledge_check.wav",
+            "delivery_file": "audio/module2/slide_11_knowledge_check.mp3",
+            "approved": false
+          },
+          "subtitle": "Question 1 revisits the two timers on slide 5. The replay opens in a new tab and keeps your place here.",
+          "questions": [
+            {
+              "id": "m2_app_wait",
+              "prompt": "A file takes longer to open than the time recorded by the drive. How can both measurements be right?",
+              "multiple": false,
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "The drive skips the time spent reading the data.",
+                  "correct": false,
+                  "feedback_incorrect": "The drive’s timer includes the time it spends reading the data. Look at what happens before it starts."
+                },
+                {
+                  "id": "b",
+                  "text": "The request can wait in line before the drive picks it up.",
+                  "correct": true
+                },
+                {
+                  "id": "c",
+                  "text": "The drive measures the entire wait from the moment the app asks.",
+                  "correct": false,
+                  "feedback_incorrect": "The drive starts timing when it picks up the request. The earlier wait in line is part of the app’s wait."
+                }
+              ],
+              "feedback_correct": "The app can wait both before the drive picks up the request and after it posts the result. The shorter bar shows the time in between.",
+              "feedback_incorrect": "Think of the two bars. When the request is still waiting in line, which timer is already running?"
+            },
+            {
+              "id": "pilot_checks",
+              "prompt": "The update finished downloading. Which two observations would help the team decide whether to expand the pilot?",
+              "multiple": true,
+              "choices": [
+                {
+                  "id": "a",
+                  "text": "The intended firmware is active on the test drive.",
+                  "correct": true
+                },
+                {
+                  "id": "b",
+                  "text": "The download progress bar reached the end.",
+                  "correct": false,
+                  "feedback_incorrect": "The file arrived. The team still needs to check which version is running."
+                },
+                {
+                  "id": "c",
+                  "text": "The drive reports its model number.",
+                  "correct": false,
+                  "feedback_incorrect": "That confirms one response. It tells you little about the file service."
+                },
+                {
+                  "id": "d",
+                  "text": "People can open the same files as quickly as before under similar load.",
+                  "correct": true
+                }
+              ],
+              "feedback_correct": "Check the running version and repeat the task people depend on. Complete the rest of the approved rollout checks too.",
+              "feedback_incorrect": "Look for one observation about the running drive and one about the user experience."
+            }
+          ],
+          "reference_links": [
+            {
+              "label": "Replay slide 5 · The two timers",
+              "url": "module2.html?review=1&slide=5"
+            },
+            {
+              "label": "2026 Summit · Latency · 6:46–7:34",
+              "url": "resources/watch.html#latency"
+            }
+          ]
+        },
+        {
+          "id": 12,
+          "slug": "complete",
+          "type": "course_complete",
+          "title": "Course Complete",
+          "transcript": "The next time someone says a drive is slow, ask how long they waited and what the drive measured. Try the same task before and after a change to see whether it helped. Thank you for taking this course. Please select Share Feedback and tell us which example helped you most, or what you’d like us to explain more clearly.",
+          "audio": {
+            "script_file": "audio/module2/slide_12_complete.txt",
+            "wav_file": "audio/module2/slide_12_complete.wav",
+            "delivery_file": "audio/module2/slide_12_complete.mp3",
+            "approved": false
+          },
+          "course_title": "Inside the OCP Storage Project",
+          "cert_message": "Think of one task people rely on. What would you measure before and after a change to decide whether it helped?",
+          "reference_links": [
+            {
+              "label": "OCP Storage Project",
+              "url": "https://www.opencompute.org/projects/storage/"
+            },
+            {
+              "label": "Talks and viewing guide",
+              "url": "resources/watch.html"
+            },
+            {
+              "label": "Three questions about one drive",
+              "url": "resources/drive-questions.html"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "term_glossary": [
+    {
+      "id": "chassis",
+      "term": "Chassis",
+      "aliases": [],
+      "tooltip": "The frame that holds components such as drive bays and fans.",
+      "reference_label": "OCP Storage Project",
+      "url": "https://www.opencompute.org/projects/storage/"
+    },
+    {
+      "id": "form",
+      "term": "Form factor",
+      "aliases": [],
+      "tooltip": "The physical shape and dimensions of a device. A matching shape alone cannot establish compatibility.",
+      "reference_label": "OCP · E1.S and E1.L · pp. 235–236",
+      "url": "https://www.opencompute.org/wp-content/uploads/2026/12/Datacenter-NVMe-SSD-Specification-v2.8-FINAL.pdf#page=235"
+    },
+    {
+      "id": "base",
+      "term": "Baseline",
+      "aliases": [],
+      "tooltip": "A measurement taken before a change. Repeat the same task under similar conditions to compare results.",
+      "reference_label": "OCP · Example of a baseline in testing · p. 274",
+      "url": "https://www.opencompute.org/wp-content/uploads/2026/12/Datacenter-NVMe-SSD-Specification-v2.8-FINAL.pdf#page=274"
+    },
+    {
+      "id": "firm",
+      "term": "Firmware",
+      "aliases": [],
+      "tooltip": "Software that runs on a drive and controls its behavior.",
+      "reference_label": "OCP · Firmware activation · p. 158",
+      "url": "https://www.opencompute.org/wp-content/uploads/2026/12/Datacenter-NVMe-SSD-Specification-v2.8-FINAL.pdf#page=158"
+    },
+    {
+      "id": "latency",
+      "term": "Latency",
+      "aliases": [],
+      "tooltip": "How long an operation takes. Ask where the timer starts and stops. Different parts of a system measure different intervals.",
+      "reference_label": "OCP v2.8 · Measurement · p. 291",
+      "url": "https://www.opencompute.org/wp-content/uploads/2026/12/Datacenter-NVMe-SSD-Specification-v2.8-FINAL.pdf#page=291"
+    },
+    {
+      "id": "history",
+      "term": "Admin Command History",
+      "aliases": [],
+      "tooltip": "A record of administrative commands the drive fetched through its NVMe Admin queue. The snapshot can include unfinished commands.",
+      "reference_label": "OCP v2.8 · §4.8.17 · p. 94",
+      "url": "https://www.opencompute.org/wp-content/uploads/2026/12/Datacenter-NVMe-SSD-Specification-v2.8-FINAL.pdf#page=94"
+    },
+    {
+      "id": "surrogate",
+      "term": "Surrogate",
+      "aliases": [],
+      "tooltip": "A stand-in that occupies a drive bay and measures the conditions a drive would experience there.",
+      "reference_label": "OCP HDD Dynamics · Phase 1 · p. 6",
+      "url": "https://www.opencompute.org/documents/hdd-acoustic-surrogate-white-paper-pdf/#page=6"
+    },
+    {
+      "id": "pitch",
+      "term": "Frequency band",
+      "aliases": [
+        "frequency bands"
+      ],
+      "tooltip": "A range of sound frequencies grouped around a central value. Higher frequencies correspond to higher pitches.",
+      "reference_label": "OCP HDD Dynamics · Phase 1 · p. 12",
+      "url": "https://www.opencompute.org/documents/hdd-acoustic-surrogate-white-paper-pdf/#page=12"
+    }
+  ],
+  "index_footer_line": "Academy beta · Use Share Feedback at the end of the course to suggest a correction.",
+  "resources": [
+    {
+      "label": "Semi-private workstreams",
+      "url": "https://www.opencompute.org/projects/semi-private-workstreams/"
+    },
+    {
+      "label": "Explore 46 contributions",
+      "url": "resources/contributions.html"
+    },
+    {
+      "label": "Talks and viewing guide",
+      "url": "resources/watch.html"
+    },
+    {
+      "label": "Explore the microphone readings",
+      "url": "resources/bay-lab.html"
+    },
+    {
+      "label": "Three questions about one drive",
+      "url": "resources/drive-questions.html"
+    },
+    {
+      "label": "Course feedback",
+      "url": "https://opencomputeproject.github.io/ocp-academy-courses/feedback/"
+    }
+  ],
+  "resource_assets": [
+    "resources/profiles.mp4",
+    "resources/profiles.jpg",
+    "resources/activation.mp4",
+    "resources/activation.jpg",
+    "resources/integrity.mp4",
+    "resources/integrity.jpg",
+    "assets/fonts/OFL.txt",
+    "assets/fonts/open-sans-0.ttf",
+    "assets/fonts/open-sans-1.ttf",
+    "assets/fonts/open-sans-2.ttf",
+    "assets/fonts/open-sans-3.ttf",
+    "assets/fonts/open-sans-4.ttf",
+    "assets/fonts/open-sans-5.ttf",
+    "assets/fonts/open-sans.css"
+  ],
+  "local_font_stylesheet": "assets/fonts/open-sans.css"
+}

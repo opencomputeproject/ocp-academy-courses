@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Storage viewing guide · OCP Academy</title>
+<style>
+:root{--navy:#0b2843;--teal:#006d69;--lime:#bcf297;--soft:#ecf8ed;--muted:#465f71;--line:#d6e3e6;--paper:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--navy);font:100%/1.48 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.shell{width:min(58rem,91%);margin-inline:auto}
+a{color:var(--teal);text-decoration-thickness:.08em;text-underline-offset:.19em}
+a:hover{text-decoration-thickness:.14em}
+a:focus-visible,section:focus-visible{outline:3px solid #965000;outline-offset:4px}
+h1,h2,h3,p,ul{margin:0}
+h1,h2,h3{line-height:1.18}
+header{background:var(--navy);color:white;border-top:.32rem solid var(--lime)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 12rem;align-items:center;gap:1.6rem;padding-block:2.15rem}
+.eyebrow,.source,.num{font-size:.77rem;letter-spacing:.085em;font-weight:750;text-transform:uppercase}
+.eyebrow{color:var(--lime)}
+h1{font-size:clamp(2rem,5.2vw,3.1rem);letter-spacing:-.04em;margin-block:.35rem .52rem}
+.hero p:last-child{color:#d4e8f1;max-width:37rem;line-height:1.55}
+.bay{display:block;width:100%;height:auto}
+nav{border-bottom:1px solid var(--line);background:#f2f7f8}
+nav .shell{display:flex;flex-wrap:wrap;column-gap:1.8rem}
+nav a{display:flex;align-items:center;min-height:3.1rem;font-size:.95rem;font-weight:680}
+nav a::before{content:"↓";margin-right:.42rem;text-decoration:none}
+section{margin-block:2rem;scroll-margin:1.2rem}
+.num{color:var(--teal);margin-bottom:.22rem}
+h2{font-size:clamp(1.4rem,3.5vw,1.82rem);letter-spacing:-.028em}
+ul{list-style:none;padding:0;border-block:1px solid var(--line);margin-top:1rem}
+li{padding:.9rem 0 1rem;position:relative;scroll-margin-top:1rem}
+li:target{background:var(--soft);box-shadow:inset .25rem 0 var(--teal);padding-inline:1rem}
+li .route{display:none}
+li:target .route, .source:target~.route{display:block;font-size:.93rem;color:var(--teal);font-weight:650;margin-top:.4rem}
+.source:target{scroll-margin-top:1rem}
+@supports selector(li:has(:target)){li:has(.source:target){background:var(--soft);box-shadow:inset .25rem 0 var(--teal);padding-inline:1rem}}
+li+li{border-top:1px solid var(--line)}
+.source{letter-spacing:.055em;color:var(--muted);font-size:.735rem}
+h3{font-size:1.13rem;margin-top:.2rem}
+h3 a{display:flex;align-items:center;gap:1rem;justify-content:space-between;min-height:1.65rem;text-decoration:none}
+h3 a::after{content:"";position:absolute;inset:0}
+h3 a:focus-visible{outline:0}
+li:focus-within{outline:3px solid #965000;outline-offset:3px}
+h3 a:hover .topic,h3 a:focus .topic{text-decoration-thickness:.14em}
+.topic{text-decoration:underline;text-decoration-thickness:.075em;text-underline-offset:.18em}
+.point{font-size:.9rem;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--navy);display:inline-flex;align-items:center;gap:.55rem}
+.watch .point::before{content:"◷";font-size:1.15rem;color:var(--teal)}
+.docs .point::after{content:"↗";color:var(--teal);font-size:1.1rem}
+li p:last-child{margin-top:.28rem;color:#344e61;max-width:74ch}
+.note{background:var(--soft);border-left:4px solid var(--teal);padding:.9rem 1.1rem;margin-top:1rem;line-height:1.55}
+.note a{font-weight:680}
+.end{margin-top:.8rem;color:var(--muted);font-size:.93rem}
+footer{padding:1.35rem 0 1.75rem;border-top:1px solid var(--line);background:#f2f7f8}
+footer .shell{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1.3rem}
+footer a{padding-block:.55rem;font-weight:650;font-size:.94rem}
+@media(max-width:48rem){
+ .hero{grid-template-columns:1fr;padding-block:1.55rem}
+ .bay{display:none}
+ nav .shell{column-gap:1.2rem}
+ section{margin-block:1.55rem}
+}
+@media(max-width:39rem){
+ .shell{width:89%}
+ h3 a{align-items:flex-start;flex-direction:column;gap:.45rem}
+ h3{margin-top:.32rem;line-height:1.32}
+ .point{font-size:.875rem}
+ nav .shell{flex-direction:column;align-items:flex-start;padding-block:.3rem}
+ nav a{min-height:2.75rem}
+ footer .shell{flex-direction:column;align-items:flex-start}
+}
+@media(forced-colors:active){
+ li:focus-within{outline-color:Highlight}
+ .point{color:LinkText}
+}
+@media print{
+ body{font-size:10pt}
+ .shell{width:100%}
+ header,footer,nav,.note{background:white;border:0}
+ header,.eyebrow,.hero p:last-child{color:var(--navy)}
+ .hero{padding-block:.3rem;display:block}
+ .bay,nav,footer{display:none}
+ section{margin-block:1rem}
+ h2,.num{break-after:avoid}
+ li,.note{break-inside:avoid;padding-block:.55rem}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="shell hero">
+    <div>
+      <p class="eyebrow">OCP Academy · Optional viewing</p>
+      <h1>Storage viewing guide</h1>
+      <p>Choose a question from either module. Each title opens an OCP page in a new tab. For a Summit talk, find the session in the Storage table and choose Video. For a Tech Talk, use the event player. Move to the first time shown and pause at the second.</p>
+    </div>
+    <svg class="bay" viewBox="0 0 228 146" fill="none" aria-hidden="true" focusable="false">
+      <defs>
+        <g id="shelf" stroke="#85d8c8" stroke-width="1.8" stroke-linejoin="round">
+          <rect x="6" y="1" width="215" height="34" rx="4"/>
+          <path d="M18 1v34m191-34v34M65 7v22M113 7v22m48-22v22"/>
+          <g fill="#bcf297" stroke="none">
+            <circle cx="12" cy="18" r="2"/><circle cx="215" cy="18" r="2"/>
+            <rect x="26" y="10" width="11" height="4" rx="1.5"/>
+            <rect x="74" y="10" width="11" height="4" rx="1.5"/>
+            <rect x="122" y="10" width="11" height="4" rx="1.5"/>
+            <rect x="170" y="10" width="11" height="4" rx="1.5"/>
+          </g>
+          <path d="M27 23h29m19 0h29m19 0h29m19 0h29" stroke-linecap="round"/>
+        </g>
+      </defs>
+      <use href="#shelf" y="12"/><use href="#shelf" y="55"/><use href="#shelf" y="98"/>
+    </svg>
+  </div>
+</header>
+<nav aria-label="Jump to a section">
+  <div class="shell">
+    <a href="#project">The Storage Project</a>
+    <a href="#case">An SSD deployment</a>
+    <a href="#archive">Earlier workshops</a>
+  </div>
+</nav>
+<main class="shell">
+  <section id="project" tabindex="-1" aria-labelledby="project-heading">
+    <p class="num">Module 1</p>
+    <h2 id="project-heading">How the Storage Project works</h2>
+    <ul class="watch" role="list">
+      <li id="project-tour" tabindex="-1">
+        <p class="source" id="join-in">2026 OCP Global Summit · Storage</p>
+        <h3><a href="https://www.opencompute.org/events/ocp-summit/2026-ocp-global-summit/recorded-content/#storage" target="_blank" rel="noopener noreferrer"><span class="topic">Storage Track Introduction</span><span class="point">1:55–3:40</span></a></h3>
+        <p class="route">Find this title in the Storage table, choose Video and move to the time shown.</p>
+        <p>Which part of the roadmap interests you? For ways to join in, watch <strong>3:10–3:40</strong>.</p>
+      </li>
+      <li id="project-update" tabindex="-1">
+        <p class="source">7th Annual OCP Storage Tech Talks · May 13, 2026</p>
+        <h3><a href="https://www.opencompute.org/events/ocp-tech-day/ocp-storage-project-tech-talks/" target="_blank" rel="noopener noreferrer"><span class="topic">Storage Project update</span><span class="point">4:30–7:30</span></a></h3>
+        <p class="route">Open the event recording and move to the time shown.</p>
+        <p>How does a draft become a published document? At 7:10, look for ways to bring an idea to a project meeting.</p>
+      </li>
+      <li id="hdd-dynamics" tabindex="-1">
+        <p class="source">2022 OCP Global Summit · Storage</p>
+        <h3><a href="https://www.opencompute.org/events/ocp-summit/2022-ocp-global-summit/" target="_blank" rel="noopener noreferrer"><span class="topic">HDD Dynamics: Combined Acoustical &amp; Vibration Measurement Surrogate</span><span class="point">2:00–3:20</span></a></h3>
+        <p class="route">Find this title in the Storage table, choose Video and move to the time shown.</p>
+        <p>Why measure sound and vibration inside a drive bay? What would you still have to test on a working drive?</p>
+      </li>
+      <li id="sff" tabindex="-1">
+        <p class="source">7th Annual OCP Storage Tech Talks · May 13, 2026</p>
+        <h3><a href="https://www.opencompute.org/events/ocp-tech-day/ocp-storage-project-tech-talks/" target="_blank" rel="noopener noreferrer"><span class="topic">SNIA SFF update on drive cooling</span><span class="point">8:10–10:20</span></a></h3>
+        <p class="route">Open the event recording and move to the time shown.</p>
+        <p>At 9:10, look for the E1.S drive. Where must a cooling plate touch the drive to draw heat away?</p>
+      </li>
+      <li id="lock" tabindex="-1">
+        <p class="source">7th Annual OCP Storage Tech Talks · May 13, 2026</p>
+        <h3><a href="https://www.opencompute.org/events/ocp-tech-day/ocp-storage-project-tech-talks/" target="_blank" rel="noopener noreferrer"><span class="topic">OCP L.O.C.K. and drive security</span><span class="point">30:00–30:30</span></a></h3>
+        <p class="route">Open the event recording and move to the time shown.</p>
+        <p>What does the key management block help protect in a self-encrypting drive?</p>
+      </li>
+    </ul>
+    <p class="end">Explore the <a href="https://www.opencompute.org/projects/storage/" target="_blank" rel="noopener noreferrer">Storage Project’s work and meetings</a> or see <a href="https://www.opencompute.org/contributions/how-to-contribute/" target="_blank" rel="noopener noreferrer">how to propose a contribution</a>.</p>
+  </section>
+  <section id="case" tabindex="-1" aria-labelledby="case-heading">
+    <p class="num">Module 2</p>
+    <h2 id="case-heading">Deploying SSDs in practice</h2>
+    <p class="note">Follow the questions teams ask as they test a drive, investigate a delay and decide whether to proceed. These talks illustrate practices at the time of the event.</p>
+    <ul class="watch" role="list">
+      <li id="repeatability" tabindex="-1">
+        <p class="source">2026 OCP Global Summit · Storage</p>
+        <h3><a href="https://www.opencompute.org/events/ocp-summit/2026-ocp-global-summit/recorded-content/#storage" target="_blank" rel="noopener noreferrer"><span class="topic">Comprehensive Testing for OCP Datacenter NVMe SSD Specification Compliance</span><span class="point">1:13–2:18</span></a></h3>
+        <p class="route">Find this title in the Storage table, choose Video and move to the time shown.</p>
+        <p>What conditions would you keep the same if two teams repeated the test?</p>
+      </li>
+      <li id="fleet-latency" tabindex="-1">
+        <p class="source">7th Annual OCP Storage Tech Talks · May 13, 2026</p>
+        <h3><a href="https://www.opencompute.org/events/ocp-tech-day/ocp-storage-project-tech-talks/" target="_blank" rel="noopener noreferrer"><span class="topic">Fleet latency and read times</span><span class="point">52:00–53:30</span></a></h3>
+        <p class="route">Open the event recording and move to the time shown.</p>
+        <p>Two drives report how long requests took. How could you check that they group the results in the same way?</p>
+      </li>
+      <li id="latency" tabindex="-1">
+        <p class="source">2026 OCP Global Summit · Storage</p>
+        <h3><a href="https://www.opencompute.org/events/ocp-summit/2026-ocp-global-summit/recorded-content/#storage" target="_blank" rel="noopener noreferrer"><span class="topic">Recent Advancements in OCP Telemetry for SSDs</span><span class="point">6:46–7:34</span></a></h3>
+        <p class="route">Find this title in the Storage table, choose Video and move to the time shown.</p>
+        <p>What might the drive record between two checks by the host computer?</p>
+      </li>
+      <li id="history" tabindex="-1">
+        <p class="source">2026 OCP Global Summit · Storage</p>
+        <h3><a href="https://www.opencompute.org/events/ocp-summit/2026-ocp-global-summit/recorded-content/#storage" target="_blank" rel="noopener noreferrer"><span class="topic">OCP Storage Specifications Update and What Customers Care About</span><span class="point">3:50–4:20</span></a></h3>
+        <p class="route">Find this title in the Storage table, choose Video and move to the time shown.</p>
+        <p>What can a saved command tell you about a timeout? What would you still need to learn from the server?</p>
+      </li>
+      <li id="security" tabindex="-1">
+        <p class="source">2026 OCP Global Summit · Storage</p>
+        <h3><a href="https://www.opencompute.org/events/ocp-summit/2026-ocp-global-summit/recorded-content/#storage" target="_blank" rel="noopener noreferrer"><span class="topic">OCP Storage Specifications Update and What Customers Care About</span><span class="point">9:23–10:16</span></a></h3>
+        <p class="route">Find this title in the Storage table, choose Video and move to the time shown.</p>
+        <p>Listen to an operator describe its security priorities. What evidence would you want before trusting a firmware update?</p>
+      </li>
+    </ul>
+  </section>
+  <section id="archive" tabindex="-1" aria-labelledby="archive-heading">
+    <p class="num">Earlier workshops</p>
+    <h2 id="archive-heading">From a design question to a test</h2>
+    <ul class="docs" role="list">
+      <li id="hdd-interfaces" tabindex="-1">
+        <p class="source">Storage workshop · October 28, 2019</p>
+        <h3><a href="https://www.opencompute.org/events/ocp-tech-day/ocp-storage-project-workshop-hosted-by-seagate/" target="_blank" rel="noopener noreferrer"><span class="topic">Future HDD Interfaces</span><span class="point">Slides · p. 4</span></a></h3>
+        <p>Open the session slides. How could a hard drive and an SSD use the same interface?</p>
+      </li>
+      <li id="airflow" tabindex="-1">
+        <p class="source">Storage workshop · October 29, 2019</p>
+        <h3><a href="https://www.opencompute.org/wp-content/uploads/2026/07/da2ed080663271b6cb7056e5c047a16b190dca8b.pdf#page=2" target="_blank" rel="noopener noreferrer"><span class="topic">Airflow and power in an E1.S drive</span><span class="point">PDF · p. 2</span></a></h3>
+        <p>Pick one power level. How does the simulated airflow change with enclosure thickness?</p>
+      </li>
+      <li id="boot-drive" tabindex="-1">
+        <p class="source">Storage Tech Talks · May 31, 2022</p>
+        <h3><a href="https://www.opencompute.org/events/ocp-tech-day/ocp-tech-talk-series-storage/" target="_blank" rel="noopener noreferrer"><span class="topic">Boot SSD Specification</span><span class="point">Slides · p. 5</span></a></h3>
+        <p>Open the session slides. How much work continues after the system starts?</p>
+      </li>
+      <li id="chassis" tabindex="-1">
+        <p class="source">Storage Tech Talks · May 16, 2023</p>
+        <h3><a href="https://www.opencompute.org/events/ocp-tech-day/2023-ocp-storage-tech-talks/" target="_blank" rel="noopener noreferrer"><span class="topic">Chassis design and fleet health</span><span class="point">Agenda and recording</span></a></h3>
+        <p>Which talk would help you investigate a drive bay? Which one covers many drives at once?</p>
+      </li>
+      <li id="fan-speed" tabindex="-1">
+        <p class="source">HDD Dynamics · 2024 white paper</p>
+        <h3><a href="https://www.opencompute.org/documents/ocp-storage-hdd-dynamics-wg-combinedacvibhddsurrogate-15nov2024-pdf/#page=10" target="_blank" rel="noopener noreferrer"><span class="topic">Comparing fan speeds in a drive enclosure</span><span class="point">PDF · p. 10</span></a></h3>
+        <p>What would you hold constant as you change fan speed?</p>
+      </li>
+      <li id="maintenance" tabindex="-1">
+        <p class="source">Storage Tech Talks · May 14, 2025</p>
+        <h3><a href="https://www.opencompute.org/events/ocp-tech-day/2025-ocp-storage-tech-talk/" target="_blank" rel="noopener noreferrer"><span class="topic">Testing and maintaining a fleet</span><span class="point">Event and recording</span></a></h3>
+        <p>What would you measure before deployment and continue tracking afterward?</p>
+      </li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <div class="shell">
+    <strong>Full programs</strong>
+    <a href="https://www.opencompute.org/events/ocp-tech-day/ocp-storage-project-tech-talks/" target="_blank" rel="noopener noreferrer">May 2026 Storage Tech Talks</a>
+    <a href="https://www.opencompute.org/events/ocp-summit/2026-ocp-global-summit/recorded-content/#storage" target="_blank" rel="noopener noreferrer">2026 Global Summit Storage track</a>
+  </div>
+</footer>
+</body>
+</html>

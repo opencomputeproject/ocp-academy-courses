@@ -25,6 +25,7 @@ It also includes the `academy-wizard` Codex skill used to author and rebuild cou
 | [Fast Optical Circuit Switching for Dynamic AI Fabrics](courses/fast-optical-circuit-switching-for-dynamic-ai-fabrics/README.md) | Evaluate optical circuit switching against AI workload timing, complete reconfiguration delays, switching mechanisms, and deployment constraints. |
 | [Grid Disturbance Performance for Hyperscale Data Centers](courses/grid-disturbance-performance/README.md) | Interpret voltage ride-through and active-power recovery requirements, coordinate facility responses, and assess mitigations at the utility interface. |
 | [High Bandwidth Flash: Bridging SSD Capacity and HBM Performance](courses/high-bandwidth-flash/README.md) | Explore where high-bandwidth flash fits between SSDs and HBM, including interconnect architecture, memory mapping, reliability, and AI serving workloads. |
+| [Inside the OCP Storage Project](courses/inside-the-ocp-storage-project-workstreams/README.md) | Explore OCP storage workstreams, investigate fan noise in a drive bay, and use a shared-file pilot to decide whether to deploy more SSDs. |
 | [Integrating Quantum Processing Units into Data Center Infrastructure](courses/integrating-quantum-processing-units-into-data-center-infrastructure/README.md) | Connect hybrid quantum-classical architectures to QPU facility requirements, environmental controls, shared services, and operational readiness. |
 | [Introduction to the Open Compute Project](courses/intro-to-ocp/README.md) | Discover the OCP Community, governance and contribution process, connect Open Rack and cooling to infrastructure decisions, and plan a practical next step. |
 | [Introduction to Emerging Optical Technologies](courses/introduction-to-emerging-optical-technologies/README.md) | Compare emerging optical approaches for AI infrastructure, including co-packaged optics, blind-mate connectivity, multicore fiber, hollow-core fiber, and quantum applications. |
@@ -38,7 +39,6 @@ It also includes the `academy-wizard` Codex skill used to author and rebuild cou
 | [OCP L.O.C.K.: Secure Key Management for Self-Encrypting Storage](courses/ocp-lock-secure-key-management-for-self-encrypting-storage/README.md) | Trace secure key management for self-encrypting storage through threat models, key hierarchies, lifecycle rules, controller interfaces, and compliance requirements. |
 | [OCP MHS Modular Plug-and-Play (M-PNP)](courses/ocp-mhs-modular-plug-and-play-m-pnp/README.md) | Explore modular hardware discovery, FRU data, boot coordination, programmable-device interfaces, and conformance requirements for interoperable platforms. |
 | [OCP NIC 3.0 Technical Overview](courses/ocp-nic-3-0-technical-overview/README.md) | Review NIC form factors, mechanical and electrical interfaces, management, firmware, signal integrity, thermal design, and compliance requirements. |
-| [OCP NVMe SSD Qualification and Operations](courses/ocp-nvme-ssd-qualification-and-operations/README.md) | Qualify datacenter SSDs against v2.8, interpret fleet health and latency, trace an Admin timeout, and verify recovery, firmware activation, and device security. |
 | [Understanding and Procuring Open Technologies and Products](courses/ocp-orientation/understanding-and-procuring-open-technologies-and-products/README.md) | Assess open-technology ecosystems, commercial models, benefits, and qualification criteria to support informed procurement decisions. |
 | [Introduction to the OCP Solution Provider Program](courses/ocp-orientation/introduction-to-the-ocp-solution-provider-program/README.md) | Understand how OCP Marketplace listings, recognition programs, agreements, and fees help solution providers bring offerings to the OCP market. |
 | [OCP's Volunteer Leadership Guide](courses/ocp-orientation/ocp-volunteer-leadership-guide/README.md) | Learn volunteer leadership responsibilities, project onboarding, community collaboration, contribution processes, and product and data-center recognition. |
@@ -112,6 +112,7 @@ courses/
   fast-optical-circuit-switching-for-dynamic-ai-fabrics/
   grid-disturbance-performance/
   high-bandwidth-flash/
+  inside-the-ocp-storage-project-workstreams/
   integrating-quantum-processing-units-into-data-center-infrastructure/
   intro-to-ocp/
   introduction-to-emerging-optical-technologies/
@@ -125,7 +126,6 @@ courses/
   ocp-lock-secure-key-management-for-self-encrypting-storage/
   ocp-mhs-modular-plug-and-play-m-pnp/
   ocp-nic-3-0-technical-overview/
-  ocp-nvme-ssd-qualification-and-operations/
   ocp-orientation/understanding-and-procuring-open-technologies-and-products/
   ocp-orientation/introduction-to-the-ocp-solution-provider-program/
   ocp-orientation/ocp-volunteer-leadership-guide/

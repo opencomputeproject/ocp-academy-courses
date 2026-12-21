@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Compare sound levels in two drive bay setups and choose the next test. An optional OCP Academy activity with published sample readings.">
+<title>Sound in a drive bay | OCP Academy</title>
+<style>*{box-sizing:border-box}
+:root{--navy:#0b2843;--teal:#006d69;--light:#d1f6b0;--ink:#19364e;--muted:#496577;--line:#cddfe4;--pale:#edf8f4}
+body{margin:0;color:var(--ink);background:#f4f8f9;font:1rem/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal);text-underline-offset:3px}a:hover{text-decoration-thickness:2px}
+button,select{font:inherit;color:inherit}
+button,select,summary{cursor:pointer}
+button{border:1px solid #a7c6ca;border-radius:9px;background:white;font-weight:620;min-height:46px}
+button:hover,summary:hover{background:var(--pale)}
+button,summary,a,select{touch-action:manipulation}
+:focus-visible{outline:3px solid #265ec5;outline-offset:3px}
+h1,h2,h3,p,figure{margin:0}h1,h2{letter-spacing:-.025em;line-height:1.18}h2{color:var(--navy);font-size:1.28rem;display:flex;gap:11px;align-items:center}
+[hidden]{display:none!important}svg{vertical-align:middle}
+.skip{position:fixed;z-index:1;top:-200px;left:9px;padding:12px;background:var(--navy);color:white}.skip:focus{top:9px}
+.shell{width:min(1100px,92%);margin:auto}
+header{background:var(--navy);color:white}
+.brand{display:flex;align-items:center;gap:9px;font-size:1.04rem;font-weight:720;letter-spacing:.01em;padding:16px 0;border-bottom:1px solid #ffffff2b}
+.brand span{font-size:.89rem;font-weight:530;color:#c9dde5;padding-left:13px;border-left:1px solid #43617a;margin-left:5px}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) 27%;align-items:center;gap:4%;padding:20px 0 48px}
+.rack{width:100%;max-height:169px}
+.eyebrow{color:var(--light);font-size:.76rem;font-weight:710;text-transform:uppercase;letter-spacing:.13em}
+h1{font-size:clamp(2rem,4vw,3.17rem);line-height:1.08;letter-spacing:-.04em;margin:7px 0 12px}
+.intro p{max-width:68ch;color:#d9eaf1;font-size:1.04rem}.intro strong{color:white}
+.panes{display:grid;grid-template-columns:1.14fr 1fr;gap:17px;margin-top:-26px}
+.panel,details{border:1px solid var(--line);border-radius:16px;background:white;box-shadow:0 5px 16px #0b284307;min-width:0}
+.panel{padding:clamp(18px,2.2vw,28px)}
+.n{display:flex;flex:none;align-items:center;justify-content:center;background:var(--light);color:#125241;width:32px;height:32px;font-size:1.04rem;border-radius:50%}
+.prompt{margin:13px 0 18px;color:#2a485f;font-size:.98rem}
+.controls{display:grid;grid-template-columns:1.55fr 1fr;gap:16px;margin:16px 0 18px}
+.label{display:block;margin:0 0 5px;font-size:.83rem;font-weight:660;color:var(--navy)}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:7px}.quick button{color:var(--teal);font-size:.95rem;line-height:1.2;padding:9px 5px}
+.quick button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+select{color:var(--navy);width:100%;min-height:46px;border:1px solid #9cb9c6;border-radius:9px;padding:9px;background:white;font-variant-numeric:tabular-nums}
+figure{background:#f5f8fa;border-radius:12px;padding:15px 18px 12px;border:1px solid #d9e6eb}
+figcaption{font-size:1rem;font-weight:700;letter-spacing:-.012em;color:var(--navy)}figcaption span{color:var(--teal)}
+.small{font-size:.85rem;line-height:1.45;color:var(--muted)}
+figure p{margin:3px 0 11px}
+.plot{font-variant-numeric:tabular-nums}
+.line{display:grid;grid-template-columns:6.25rem minmax(0,1fr) 4.35rem;gap:11px;align-items:center;min-height:34px;font-size:.89rem;color:var(--teal)}
+.line b{font-weight:660}.line strong{text-align:right;font-size:.94rem;white-space:nowrap}
+.x2{color:var(--navy)}.bg{color:#546b7c}.bg strong,.bg b{font-weight:560}
+.track{position:relative;height:100%;background:linear-gradient(to right,#c7dbe2 1px,transparent 1px) 0 0/25% 100%;box-shadow:1px 0 #c7dbe2}
+.track:before{content:"";position:absolute;height:1px;top:50%;width:100%;background:#aec5d1}
+.point{width:16px;height:16px;position:absolute;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:currentColor;box-shadow:0 0 0 2px white}
+.x2 .point{border-radius:3px}.bg .point{height:12px;width:12px;border:2px solid currentColor;background:white}
+.ticks{min-height:24px;color:var(--muted);font-size:.77rem}
+.axis{display:flex;justify-content:space-between;align-items:center}.axis span{width:0;display:flex;justify-content:center}
+#finding,#feedback{margin-top:15px;border-radius:10px;padding:13px 15px;line-height:1.42;font-size:.94rem;background:var(--pale);color:#124e4b}
+#finding strong,#feedback strong{display:block;font-size:.98rem;font-weight:670;margin-bottom:2px}
+.context{margin-top:12px}
+.answers{display:grid;gap:10px}
+.answers button{display:grid;grid-template-columns:30px 1fr;text-align:left;gap:12px;align-items:center;color:var(--ink);font-size:.97rem;line-height:1.4;font-weight:510;padding:14px;border-color:#c1d6de}
+.answers button span{display:grid;place-items:center;width:30px;height:30px;background:#e8f1f4;color:var(--navy);font-size:.88rem;font-weight:710;border-radius:7px}
+.answers button[aria-pressed=true]{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal);background:var(--pale)}
+.answers button[aria-pressed=true] span{color:white;background:var(--teal)}
+#feedback{color:var(--muted);background:#f4f8f9}
+#feedback[data-state="retry"]{background:#fff5e6;color:#774313}
+#feedback[data-state="done"]{background:var(--pale);color:#124e4b}
+.again{display:flex;align-items:center;gap:6px;padding:7px 10px;color:var(--teal);font-size:.89rem;border:none;background:transparent;margin:8px 0 -10px -9px}
+details{margin:17px 0 22px}
+summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:1rem;font-size:1rem;font-weight:655;color:var(--teal);padding:17px 24px;border-radius:15px}
+summary::-webkit-details-marker{display:none}
+summary span{width:11px;height:11px;flex:none;transform:rotate(45deg);border:solid currentColor;border-width:0 2px 2px 0;margin-bottom:5px}
+details[open] summary span{transform:rotate(225deg);margin-bottom:-5px}
+.inside{padding:0 22px 20px;max-width:830px;margin:auto;font-size:.94rem}
+table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}
+caption{text-align:left;margin:16px 0 9px;font-weight:650;color:var(--teal)}
+th,td{padding:7px 14px;border-bottom:1px solid #dde8eb;width:24%}
+th:first-child{text-align:left}th:last-child{width:28%}
+tbody tr:nth-child(odd){background:#f4f8f9}thead{background:var(--navy);color:white}
+tbody tr.marked{background:#e1f4e8;color:#134d46;font-weight:650}
+.reading{padding:5px 5px 35px;max-width:980px}.reading h2{font-size:1.09rem;margin-bottom:7px}
+.reading p:not(.small){font-size:.93rem;color:#38576e}
+.links{display:flex;flex-wrap:wrap;gap:6px 22px;margin:10px 0;font-weight:630;font-size:.88rem}
+.links a{display:inline-block;padding:3px 0}
+@media(max-width:985px){
+ .shell{width:min(94%,760px)}.panes{grid-template-columns:1fr}.intro{grid-template-columns:1fr 24%}.intro p{font-size:.98rem}
+}
+@media(max-width:630px){
+ .shell{width:92%}.intro{display:block;padding:20px 0 45px}.intro p{font-size:.96rem}.rack{display:none}.eyebrow{font-size:.7rem}.brand{padding:14px 0}
+ h2{font-size:1.14rem}.panel{padding:18px 15px}.prompt{font-size:.95rem;margin:11px 0 15px}
+ .controls{gap:9px;grid-template-columns:minmax(0,1.6fr) minmax(105px,1fr)}
+ .quick{gap:5px}.quick button{font-size:.86rem}.label{font-size:.8rem}select{padding:8px 4px}
+ figure{padding:12px}.line{grid-template-columns:5.2rem minmax(0,1fr) 3.5rem;gap:9px;font-size:.8rem}.line strong{font-size:.83rem}
+ .ticks{font-size:.7rem}.point{width:13px;height:13px}.bg .point{height:10px;width:10px}
+ .small{font-size:.825rem}.answers button{padding:12px 10px;font-size:.94rem;gap:10px}
+ summary{padding:15px 16px;font-size:.94rem}.inside{padding:0 12px 15px;font-size:.875rem}
+ th,td{padding:7px 4px}.links{display:grid;gap:4px}th span{display:block}table{font-size:.82rem}
+}
+@media(max-width:385px){
+ .controls{grid-template-columns:1fr}.controls label{display:flex;align-items:center;gap:9px}.controls label span{margin:0;white-space:nowrap}
+ .line{grid-template-columns:4.75rem minmax(0,1fr) 3.15rem;gap:8px;font-size:.74rem}.line strong{font-size:.76rem}
+ .ticks{font-size:.63rem}
+}
+@media print{.controls,.answers,.again,.skip,.rack{display:none!important}header,header strong,.intro p,.intro strong,.brand span,.eyebrow{background:white;color:var(--navy)}.panes,.intro{display:block}.panel,figure,tr{break-inside:avoid}.point,.track,thead{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+.silent{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(forced-colors:active){.point{outline:2px solid CanvasText}.track:before{background:CanvasText}button[aria-pressed=true]{border:3px solid Highlight}}
+</style>
+</head>
+<body>
+<a href="#lab" class="skip">Skip to the exercise</a>
+<header><div class="shell">
+<div class="brand"><svg width="25" height="25" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#d1f6b0" stroke-width="1.8" stroke-linejoin="round"><path d="M2 7l10-5 10 5-10 5L2 7zm0 5 10 5 10-5M2 17l10 5 10-5"/></svg>OCP Academy <span>Storage</span></div>
+<div class="intro"><div>
+<div class="eyebrow">Optional exercise · HDD Dynamics</div>
+<h1>Sound in a drive bay</h1>
+<p>Cooling fans can disturb a hard disk drive (HDD) as it reads and writes. Engineers can put a sensor-equipped stand-in, called a <strong>surrogate</strong>, in the drive bay to check conditions there.</p>
+</div><svg aria-hidden="true" focusable="false" class="rack" viewBox="0 0 370 225">
+<defs>
+ <linearGradient id="lid" x1="0" x2="1" y2="1"><stop stop-color="#277e89"/><stop offset="1" stop-color="#164464"/></linearGradient>
+ <linearGradient id="bay" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#206c78"/><stop offset="1" stop-color="#0e485d"/></linearGradient>
+ <linearGradient id="top" x1="0" x2="1" y2="1"><stop stop-color="#c9f49f"/><stop offset="1" stop-color="#45bea7"/></linearGradient>
+ <pattern id="holes" width="6" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#528ca0"/></pattern>
+ <g id="server" stroke="#61b6b7" stroke-width="1.2" stroke-linejoin="round">
+ <path fill="url(#lid)" d="M82 64 216 13 329 54 195 105Z"/>
+ <path fill="#0a334e" d="M82 64 195 105V137L82 96Z"/>
+ <path fill="url(#bay)" d="M195 105 329 54V86L195 137Z"/>
+ <g transform="matrix(1 .363 0 1 82 64)"><rect x="6" y="5" width="101" height="22" rx="1" fill="#09273f" stroke="#27798b"/>
+ <rect x="10" y="8" width="77" height="16" stroke="none" fill="url(#holes)"/><path d="M94 10h7M94 16h7M94 22h7" stroke="#c2ee9d" stroke-width="2.4"/></g>
+ <g transform="matrix(1 -.381 0 1 195 105)" stroke="#86dad4"><rect x="6" y="6" width="119" height="20" fill="#0b344e" stroke="#388891"/>
+ <path d="M15 10h5m-5 6h5m-5 6h5m7-12h5m-5 6h5m-5 6h5m7-12h5m-5 6h5m-5 6h5m7-12h5m-5 6h5m-5 6h5m7-12h5m-5 6h5m-5 6h5m7-12h5m-5 6h5m-5 6h5m7-12h5m-5 6h5m-5 6h5" stroke="#58a7aa" stroke-width="2.5"/><path d="M105 10h12M105 16h12M105 22h12" stroke="#a5e5a3" stroke-width="2.6"/></g></g>
+ </defs>
+ <g fill="none" stroke="#71cfbd" stroke-opacity=".28" stroke-width="1.2"><path d="M0 213 65 188H112L359 95M45 222 111 197H159L360 121M4 96 52 78H95L270 12M44 59H87L234 3M250 216 365 172"/><circle cx="4" cy="96" r="3"/><circle cx="44" cy="59" r="3"/><circle cx="359" cy="95" r="3"/><circle cx="365" cy="172" r="3"/></g>
+ <path d="M50 161 212 99 349 150 187 212Z" fill="#071d34" opacity=".55"/>
+ <use href="#server" y="69"/><use href="#server" y="34.5"/><use href="#server"/>
+ <g transform="matrix(1 .363 0 1 82 64)"><rect x="10" y="8" width="76" height="16" fill="#071f34" stroke="#97e8c3" stroke-width="1.2"/></g>
+ <g stroke-linejoin="round" stroke="#a4f1b1" stroke-width="1"><path fill="url(#top)" d="M92 75 168 103 95 131 19 103Z"/><path fill="#33827a" d="M168 103V119L95 147V131Z"/><path fill="#15506a" d="M19 103 95 131V147L19 119Z"/>
+ <path d="M34 114 79 130M34 119 79 135" stroke-width="2.6" stroke="#73d2a8"/><circle cx="26" cy="114" r="2" fill="#d0ffb6"/>
+ <ellipse cx="92" cy="103" rx="10" ry="4" stroke="#12445c" stroke-width="2.5" fill="#407e75"/><g fill="none" stroke="#cfffbf" stroke-width="2" stroke-linecap="round"><path d="M92 101V74" stroke-dasharray="2 4"/><path d="M83 73q9-9 18 0M77 66q15-15 30 0M70 59q22-22 44 0"/></g></g>
+</svg></div>
+</div></header>
+<main class="shell" id="lab" tabindex="-1">
+<div class="panes">
+<section class="panel" aria-labelledby="first">
+<h2 id="first"><span class="n">1</span>Compare two setups</h2>
+<p class="prompt">A frequency band covers a range of pitches, measured in hertz (Hz). Which setup has the higher sound level at <b>1,000 Hz</b>? Switch to <b>1,600 Hz</b> and check again.</p>
+<div class="js controls" hidden>
+<div><span class="label" id="quickLabel">Try these bands</span>
+<div class="quick" role="group" aria-labelledby="quickLabel"><button type="button" data-hz="1000" aria-pressed="true">1,000 Hz</button><button type="button" data-hz="1600" aria-pressed="false">1,600 Hz</button></div></div>
+<label><span class="label">All 24 bands</span><select id="band"><option value="100">100 Hz</option><option value="125">125 Hz</option><option value="160">160 Hz</option><option value="200">200 Hz</option><option value="250">250 Hz</option><option value="315">315 Hz</option><option value="400">400 Hz</option><option value="500">500 Hz</option><option value="630">630 Hz</option><option value="800">800 Hz</option><option value="1000" selected>1,000 Hz</option><option value="1250">1,250 Hz</option><option value="1600">1,600 Hz</option><option value="2000">2,000 Hz</option><option value="2500">2,500 Hz</option><option value="3150">3,150 Hz</option><option value="4000">4,000 Hz</option><option value="5000">5,000 Hz</option><option value="6300">6,300 Hz</option><option value="8000">8,000 Hz</option><option value="10000">10,000 Hz</option><option value="12500">12,500 Hz</option><option value="16000">16,000 Hz</option><option value="20000">20,000 Hz</option></select></label>
+</div>
+<figure aria-labelledby="chartTitle">
+<figcaption id="chartTitle">Top microphone <span>·</span> <span id="where">1,000 Hz</span></figcaption>
+<p class="small">Sound pressure level in decibels (dB). Farther right means a higher reading.</p>
+<div class="plot">
+<div class="line x1"><b>Setup X1</b><span class="track"><span class="point" id="x1" style="left:78.75%"></span></span><strong>93 dB</strong></div>
+<div class="line x2"><b>Setup X2</b><span class="track"><span class="point" id="x2" style="left:82.5%"></span></span><strong>96 dB</strong></div>
+<div class="line bg"><b>Background</b><span class="track"><span class="point" id="bg" style="left:40%"></span></span><strong>62 dB</strong></div>
+<div class="line ticks" aria-hidden="true"><span></span><span class="axis"><span>30</span><span>50</span><span>70</span><span>90</span><span>110</span></span></div>
+</div>
+</figure>
+<div id="finding" role="status" aria-atomic="true">
+<strong id="comparison">X2 has the higher sound level at 1,000 Hz.</strong><span id="readings" class="silent"></span>
+<p id="reveal">Now try the 1,600 Hz band.</p>
+</div>
+<p class="small context">OCP sample readings. Background is the sound with the system off. The enclosure, fan, speed and slot can vary between setups.</p>
+</section>
+<section class="panel" aria-labelledby="next">
+<h2 id="next"><span class="n">2</span>Choose the next test</h2>
+<p class="prompt" id="question">Suppose the full set of readings meets the drive maker’s guidance. How should the enclosure team check how much data a drive can read or write each second?</p>
+<div role="group" aria-labelledby="question" class="answers js" hidden>
+<button type="button" data-answer="a" aria-pressed="false"><span>A</span>Choose the setup with the lower reading at 1,600&nbsp;Hz.</button>
+<button type="button" data-answer="b" aria-pressed="false"><span>B</span>Install a working HDD in the bay and measure its read and write speeds.</button>
+<button type="button" data-answer="c" aria-pressed="false"><span>C</span>Keep the surrogate in place and repeat the sound test.</button>
+</div>
+<div id="feedback" class="js" hidden role="status" aria-atomic="true"><strong id="response">Choose one answer.</strong><p id="why">You can try again after reading the feedback.</p></div>
+<noscript><p>Use the table below to compare the bands. X2 has the higher reading at 1,000 Hz and X1 at 1,600 Hz. The team should install a working drive and test its speed separately.</p></noscript>
+<button type="button" class="again js" id="restart" hidden><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 10a8 8 0 1 1 1.5 7M4 4v6h6"/></svg>Start over</button>
+</section></div>
+<details id="data">
+<summary>See all 24 frequency bands<span aria-hidden="true"></span></summary>
+<div class="inside">
+<p>These are the top microphone readings in OCP’s example. The frequency in hertz (Hz) is the center of each band. Compare values within a row. One band cannot tell you which setup is quieter overall.</p>
+<table><caption>OCP Phase 1 · Table 2 · Sound pressure levels</caption>
+<thead><tr><th scope="col">Band <span>(Hz)</span></th><th scope="col">X1 <span>(dB)</span></th><th scope="col">X2 <span>(dB)</span></th><th scope="col">Background <span>(dB)</span></th></tr></thead>
+<tbody><tr data-band="100"><th scope="row">100</th><td>86</td><td>84</td><td>74</td></tr>
+<tr data-band="125"><th scope="row">125</th><td>87</td><td>84</td><td>74</td></tr>
+<tr data-band="160"><th scope="row">160</th><td>89</td><td>84</td><td>74</td></tr>
+<tr data-band="200"><th scope="row">200</th><td>89</td><td>88</td><td>74</td></tr>
+<tr data-band="250"><th scope="row">250</th><td>90</td><td>89</td><td>71</td></tr>
+<tr data-band="315"><th scope="row">315</th><td>92</td><td>88</td><td>74</td></tr>
+<tr data-band="400"><th scope="row">400</th><td>89</td><td>89</td><td>70</td></tr>
+<tr data-band="500"><th scope="row">500</th><td>86</td><td>88</td><td>69</td></tr>
+<tr data-band="630"><th scope="row">630</th><td>85</td><td>87</td><td>62</td></tr>
+<tr data-band="800"><th scope="row">800</th><td>98</td><td>97</td><td>62</td></tr>
+<tr data-band="1000"><th scope="row">1,000</th><td>93</td><td>96</td><td>62</td></tr>
+<tr data-band="1250"><th scope="row">1,250</th><td>94</td><td>96</td><td>69</td></tr>
+<tr data-band="1600"><th scope="row">1,600</th><td>103</td><td>96</td><td>71</td></tr>
+<tr data-band="2000"><th scope="row">2,000</th><td>93</td><td>91</td><td>68</td></tr>
+<tr data-band="2500"><th scope="row">2,500</th><td>94</td><td>93</td><td>64</td></tr>
+<tr data-band="3150"><th scope="row">3,150</th><td>97</td><td>93</td><td>61</td></tr>
+<tr data-band="4000"><th scope="row">4,000</th><td>95</td><td>93</td><td>58</td></tr>
+<tr data-band="5000"><th scope="row">5,000</th><td>97</td><td>93</td><td>54</td></tr>
+<tr data-band="6300"><th scope="row">6,300</th><td>94</td><td>94</td><td>54</td></tr>
+<tr data-band="8000"><th scope="row">8,000</th><td>91</td><td>85</td><td>50</td></tr>
+<tr data-band="10000"><th scope="row">10,000</th><td>87</td><td>81</td><td>52</td></tr>
+<tr data-band="12500"><th scope="row">12,500</th><td>85</td><td>78</td><td>48</td></tr>
+<tr data-band="16000"><th scope="row">16,000</th><td>81</td><td>73</td><td>44</td></tr>
+<tr data-band="20000"><th scope="row">20,000</th><td>76</td><td>69</td><td>40</td></tr></tbody></table>
+</div>
+</details>
+<aside class="reading" aria-labelledby="story">
+<h2 id="story">From the drive bay to a standard</h2>
+<p>OCP’s first tool used microphones. The next version added six accelerometers to measure vibration alongside sound. In December 2026, Ecma published ECMA-435 for the combined tool and expanded how teams report both measurements.</p>
+<div class="links">
+<a target="_blank" rel="noopener noreferrer" href="https://www.opencompute.org/documents/hdd-acoustic-surrogate-white-paper-pdf/#page=12">Phase 1 · pp. 11–14 · PDF <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+<a target="_blank" rel="noopener noreferrer" href="https://www.opencompute.org/documents/ocp-storage-hdd-dynamics-wg-combinedacvibhddsurrogate-15nov2024-pdf/#page=10">Phase 2 · pp. 10–13, 27–30 · PDF <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+</div>
+<p class="small">The readings come from the 2021 paper. The 2024 paper repeats the same example. Links open online in a new tab. Your browser may download PDFs.</p>
+</aside>
+</main>
+<script>
+(()=>{
+ const q=s=>document.querySelector(s);
+ const chooser=q('#band'),picks=[...document.querySelectorAll('[data-hz]')],answers=[...document.querySelectorAll('[data-answer]')];
+ const table=[...document.querySelectorAll('tbody tr')];
+ let flipped=false;
+ function selectBand(hz){
+   chooser.value=hz;
+   for(const item of picks)item.setAttribute('aria-pressed',String(item.dataset.hz===hz));
+   let current;
+   for(const row of table){
+     const selected=row.dataset.band===hz;
+     row.classList.toggle('marked',selected);
+     if(selected)current=row;
+   }
+   const [label,x,y,bg]=[...current.cells].map(c=>c.textContent);
+   q('#where').textContent=label+' Hz';
+   for(const [key,val] of [['x1',x],['x2',y],['bg',bg]]){
+     const pt=q('#'+key);
+     pt.style.left=((+val-30)/80*100)+'%';
+     pt.parentElement.nextElementSibling.textContent=val+' dB';
+   }
+   q('#readings').textContent='X1 '+x+' decibels, X2 '+y+' decibels, background '+bg+' decibels.';
+   if(hz==='1600')flipped=true;
+   const result=+x===+y?'The sound levels are equal':(+x>+y?'X1':'X2')+' has the higher sound level';
+   q('#comparison').textContent=result+' at '+label+' Hz.';
+   q('#reveal').textContent=flipped?'The order flips. X2 is higher at 1,000 Hz and X1 at 1,600 Hz. A single band cannot tell us which setup is quieter overall.':'Now try the 1,600 Hz band.';
+ }
+ const feedback={
+   a:['Check what the microphone measures.','The 1,600 Hz reading tells you about sound in that band. It gives no data transfer rate. Which test would move data?'],
+   b:['Yes. Test a working drive.','The surrogate measures conditions in the bay. A read and write test measures throughput, the amount of data a drive transfers each second.'],
+   c:['That checks how consistent the readings are.','Repeating the sound test can tell you how much the readings vary. To check speed, you need a device that reads and writes data.']
+ };
+ function chooseAnswer(key){
+   for(const answer of answers)answer.setAttribute('aria-pressed',String(answer.dataset.answer===key));
+   const [heading,detail]=feedback[key]||['Choose one answer.','You can try again after reading the feedback.'];
+   q('#feedback').dataset.state=key==='b'?'done':key?'retry':'';
+   q('#response').textContent=heading;
+   q('#why').textContent=detail;
+ }
+ for(const b of picks)b.addEventListener('click',()=>selectBand(b.dataset.hz));
+ chooser.addEventListener('change',()=>selectBand(chooser.value));
+ for(const b of answers)b.addEventListener('click',()=>chooseAnswer(b.dataset.answer));
+ q('#restart').addEventListener('click',()=>{
+    flipped=false;
+    selectBand('1000');
+    chooseAnswer('');
+    q('#data').open=false;
+    picks[0].focus();
+    q('#lab').scrollIntoView({block:'start'});
+ });
+ let wasOpen=false;
+ addEventListener('beforeprint',()=>{wasOpen=q('#data').open;q('#data').open=true});
+ addEventListener('afterprint',()=>{q('#data').open=wasOpen});
+ selectBand('1000');
+ for(const el of document.querySelectorAll('.js'))el.hidden=false;
+})();
+</script>
+</body></html>
