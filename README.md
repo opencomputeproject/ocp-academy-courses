@@ -25,6 +25,7 @@ It also includes the `academy-wizard` Codex skill used to author and rebuild cou
 | [Fast Optical Circuit Switching for Dynamic AI Fabrics](courses/fast-optical-circuit-switching-for-dynamic-ai-fabrics/README.md) | Evaluate optical circuit switching against AI workload timing, complete reconfiguration delays, switching mechanisms, and deployment constraints. |
 | [Grid Disturbance Performance for Hyperscale Data Centers](courses/grid-disturbance-performance/README.md) | Interpret voltage ride-through and active-power recovery requirements, coordinate facility responses, and assess mitigations at the utility interface. |
 | [High Bandwidth Flash: Bridging SSD Capacity and HBM Performance](courses/high-bandwidth-flash/README.md) | Explore where high-bandwidth flash fits between SSDs and HBM, including interconnect architecture, memory mapping, reliability, and AI serving workloads. |
+| [Inside OCP Hardware Management](courses/inside-ocp-hardware-management/README.md) | Trace a server warning, compare what different suppliers report and prepare a question for a Hardware Management project call. |
 | [Inside the OCP Storage Project](courses/inside-the-ocp-storage-project-workstreams/README.md) | Explore OCP storage workstreams, investigate fan noise in a drive bay, and use a shared-file pilot to decide whether to deploy more SSDs. |
 | [Integrating Quantum Processing Units into Data Center Infrastructure](courses/integrating-quantum-processing-units-into-data-center-infrastructure/README.md) | Connect hybrid quantum-classical architectures to QPU facility requirements, environmental controls, shared services, and operational readiness. |
 | [Introduction to the Open Compute Project](courses/intro-to-ocp/README.md) | Discover the OCP Community, governance and contribution process, connect Open Rack and cooling to infrastructure decisions, and plan a practical next step. |
@@ -112,6 +113,7 @@ courses/
   fast-optical-circuit-switching-for-dynamic-ai-fabrics/
   grid-disturbance-performance/
   high-bandwidth-flash/
+  inside-ocp-hardware-management/
   inside-the-ocp-storage-project-workstreams/
   integrating-quantum-processing-units-into-data-center-infrastructure/
   intro-to-ocp/
