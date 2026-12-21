@@ -1,13 +1,17 @@
-Follow one four-kibibyte region from a host-global address into the parallel H B F structure.
+# pronunciation: NAND -> "Nand"; UCIe -> "U C I E"; AXI -> "A X I"; KiB -> "kibibytes"
 
-Host software begins with a global address range. It splits that range across channel-local address spaces according to the selected interleaving policy. Each H B F U C I E channel presents a continuous logical space, so software doesn't need to schedule individual Nand banks and dies for every request.
+Let's map the first four kibibytes of a weight buffer. In this example, host software stripes the data across sixteen U C I E channels in sixty-four-byte pieces. Number those pieces from zero through sixty-three.
 
-Inside H B F, the Base die maps each local address to the appropriate bank, die, block, and page. The device logical unit is four kibibytes. For reads, the host can interleave in sixty-four-byte multiples. When sixty-four segments make up a four-kibibyte set, their global addresses must be linear when collected. No address can be missing or duplicated.
+Piece zero goes to channel zero, piece one to channel one, and so on through channel fifteen. Where does piece sixteen go?
 
-Interleaving can also occur across one, two, or four virtual AXI interfaces within a host channel. At the finest useful pattern, multiple AXI paths remain busy while the Base die drives parallel Nand resources.
+We're back at channel zero. That channel gets pieces zero, sixteen, thirty-two, and forty-eight. They occupy local positions zero, one, two, and three. The Base die maps those local addresses to the underlying Nand banks, dies, blocks, and pages.
 
-Then the pattern expands across all sixteen host channels. A large host buffer can distribute four-kibibyte pages across the complete channel set. When the host issues reads to those channels together, independent links and Nand resources operate in parallel.
+For a read, the host can request those pieces in parallel across channels. Results can come back out of order. When you put the pieces together, all sixty-four must be there exactly once.
 
-There is an important boundary. A request sent to one U C I E channel cannot access data attached to another channel. Performance therefore depends on where software placed the data earlier. A hot region concentrated in one channel can use only that channel's bandwidth. The same region striped appropriately can use the full device.
+Now think back to loading the weights. Have we filled a four-kibibyte flash write on channel zero? Four pieces of sixty-four bytes give us only two hundred fifty-six bytes there. Continue this pattern across sixty-four kibibytes of data, and each channel gets a full four-kibibyte unit.
 
-Address interleaving is not a cosmetic layout choice. It is the mechanism that converts sixteen independent local paths into aggregate H B F throughput.
+There's another choice inside each channel. It can expose one, two, or four virtual A X I interfaces. You can interleave addresses across them in multiples of sixty-four bytes. They divide the channel's capacity evenly, and they all share its physical link.
+
+Try changing just the request schedule. Even if the weights are spread evenly, waiting for one channel to finish before asking the next one to start leaves most of the links idle.
+
+So when inference stalls, check two things. Where did you put the weights, and how many channels have reads in flight?

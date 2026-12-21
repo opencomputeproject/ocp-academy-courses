@@ -28,6 +28,16 @@ WAV in editable source; preserve other approved codec overrides. See the
 reference for the enforced preflight and decision flags. Compression alone
 never requires paid regeneration of approved narration.
 
+**Check the entire language edition before replacing any narration.** Before
+editing model settings, copying previous audio or sending paid text, follow
+[the model consistency check](references/elevenlabs_v4_pacing.md#partial-updates).
+If a slide update would leave older or unverified ElevenLabs recordings in
+other slides or modules, stop and offer a full-course rerecording for a more
+consistent sound. Get a choice before spending credits. Approval to edit a
+slide, skip editorial gates or convert to MP3 is not approval to rerecord
+other slides. An explicit request to rerecord the entire edition already
+answers this question. Never expand into other languages without approval.
+
 Use the maintained AcademyWizard defaults unless the user has explicitly approved a different value or the supplied course source already records an approved override. Never silently change a default to compensate for duration, pacing, cost, aesthetics, technical density, or another project target. Do not treat general permission to finish a course, remove gates, or use best judgment as permission to alter an unrelated default.
 
 Before applying any unrecorded non-default setting, tell the user the exact proposed value, the maintained default, the reason for the change, and its material effect, then obtain explicit approval. If two requirements appear to conflict, preserve the maintained default while you surface the conflict; do not resolve it by changing a different parameter behind the user's back. Record every approved override in `course.json` or the editable build source, and carry shared skill or template changes into the eventual PR so the decision remains auditable.

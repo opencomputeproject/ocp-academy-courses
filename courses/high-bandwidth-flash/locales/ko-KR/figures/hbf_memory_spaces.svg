@@ -1,37 +1,72 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
-  <title id="title">분리된 HBM 및 HBF 메모리 공간</title>
-  <desc id="desc">호스트 전역 맵은 분리된 HBM 및 HBF 영역을 포함하며, HBF는 16개의 채널 로컬 선형 공간과 선택적 스크래치패드 SRAM으로 나뉩니다.</desc>
+  <title id="title">서로 분리된 HBM과 HBF 주소 공간</title>
+  <desc id="desc">호스트는 HBM과 HBF를 따로 매핑합니다. 등급 3의 이 예시에서는 HBF 채널 16개에 각각 로컬 주소 공간이 있습니다. 같은 오프셋 0x1000도 채널 0과 채널 1에서는 서로 다른 위치를 가리킵니다. 채널별 스크래치패드 SRAM은 선택 기능입니다.</desc>
   <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f9fbff"/><stop offset="1" stop-color="#edf3fb"/></linearGradient><filter id="s" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#263252" flood-opacity=".14"/></filter></defs>
   <rect width="960" height="540" rx="28" fill="url(#bg)"/>
-  <text x="480" y="50" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" font-weight="800" fill="#20263b">하나의 호스트 맵, 두 계층, 16개의 HBF 로컬 공간</text>
-  <g transform="translate(70 86)" font-family="Arial, sans-serif" filter="url(#s)">
-    <rect width="820" height="85" rx="20" fill="#fff"/>
+  <text x="480" y="50" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif" font-size="25" font-weight="800" fill="#20263b">등급 3 예시: 하나의 호스트 주소 맵과 두 메모리 계층</text>
+  <g transform="translate(70 86)" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif" filter="url(#s)">
+    <rect width="820" height="98" rx="20" fill="#fff"/>
     <text x="22" y="28" font-size="15" font-weight="800" fill="#4e596d">호스트 전역 주소 맵</text>
-    <rect x="22" y="42" width="210" height="28" rx="9" fill="#343895"/><rect x="240" y="42" width="558" height="28" rx="9" fill="#8dc63f"/>
-    <text x="127" y="61" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">HBM 영역</text><text x="519" y="61" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">HBF 영역</text>
+    <rect x="22" y="42" width="210" height="40" rx="9" fill="#343895"/><rect x="240" y="42" width="558" height="40" rx="9" fill="#8dc63f"/>
+    <text x="127" y="66" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">HBM 영역</text><text x="519" y="66" text-anchor="middle" font-size="14" font-weight="800" fill="#19194d">HBF 영역</text>
   </g>
-  <g transform="translate(70 205)" font-family="Arial, sans-serif" filter="url(#s)">
+  <g transform="translate(70 205)" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif" filter="url(#s)">
     <rect width="820" height="210" rx="22" fill="#fff"/>
-    <text x="22" y="32" font-size="16" font-weight="800" fill="#343895">HBF 채널 로컬 주소 공간</text>
-    <g transform="translate(22 52)">
+    <text x="22" y="32" font-size="16" font-weight="800" fill="#343895">HBF 채널별 로컬 주소 공간</text>
+    <g transform="translate(29 52)">
       <g fill="#eff8e2" stroke="#8dc63f" stroke-width="2">
         <rect x="0" y="0" width="42" height="104" rx="10"/><rect x="48" y="0" width="42" height="104" rx="10"/><rect x="96" y="0" width="42" height="104" rx="10"/><rect x="144" y="0" width="42" height="104" rx="10"/>
         <rect x="192" y="0" width="42" height="104" rx="10"/><rect x="240" y="0" width="42" height="104" rx="10"/><rect x="288" y="0" width="42" height="104" rx="10"/><rect x="336" y="0" width="42" height="104" rx="10"/>
         <rect x="384" y="0" width="42" height="104" rx="10"/><rect x="432" y="0" width="42" height="104" rx="10"/><rect x="480" y="0" width="42" height="104" rx="10"/><rect x="528" y="0" width="42" height="104" rx="10"/>
         <rect x="576" y="0" width="42" height="104" rx="10"/><rect x="624" y="0" width="42" height="104" rx="10"/><rect x="672" y="0" width="42" height="104" rx="10"/><rect x="720" y="0" width="42" height="104" rx="10"/>
       </g>
-      <g fill="#5d8924" text-anchor="middle" font-size="11" font-weight="800">
-        <text x="21" y="25">CH0</text><text x="69" y="25">CH1</text><text x="117" y="25">CH2</text><text x="165" y="25">CH3</text><text x="213" y="25">CH4</text><text x="261" y="25">CH5</text><text x="309" y="25">CH6</text><text x="357" y="25">CH7</text>
-        <text x="405" y="25">CH8</text><text x="453" y="25">CH9</text><text x="501" y="25">10</text><text x="549" y="25">11</text><text x="597" y="25">12</text><text x="645" y="25">13</text><text x="693" y="25">14</text><text x="741" y="25">15</text>
+      <g fill="#436919" text-anchor="middle" font-size="10" font-weight="800">
+        <text x="21" y="25">CH0</text>
+        <text x="69" y="25">CH1</text>
+        <text x="117" y="25">CH2</text>
+        <text x="165" y="25">CH3</text>
+        <text x="213" y="25">CH4</text>
+        <text x="261" y="25">CH5</text>
+        <text x="309" y="25">CH6</text>
+        <text x="357" y="25">CH7</text>
+        <text x="405" y="25">CH8</text>
+        <text x="453" y="25">CH9</text>
+        <text x="501" y="25">CH10</text>
+        <text x="549" y="25">CH11</text>
+        <text x="597" y="25">CH12</text>
+        <text x="645" y="25">CH13</text>
+        <text x="693" y="25">CH14</text>
+        <text x="741" y="25">CH15</text>
       </g>
-      <g fill="#8dc63f" opacity=".7"><rect x="8" y="43" width="26" height="50" rx="6"/><rect x="56" y="52" width="26" height="41" rx="6"/><rect x="104" y="35" width="26" height="58" rx="6"/><rect x="152" y="61" width="26" height="32" rx="6"/><rect x="200" y="46" width="26" height="47" rx="6"/><rect x="248" y="38" width="26" height="55" rx="6"/><rect x="296" y="57" width="26" height="36" rx="6"/><rect x="344" y="43" width="26" height="50" rx="6"/><rect x="392" y="52" width="26" height="41" rx="6"/><rect x="440" y="35" width="26" height="58" rx="6"/><rect x="488" y="61" width="26" height="32" rx="6"/><rect x="536" y="46" width="26" height="47" rx="6"/><rect x="584" y="38" width="26" height="55" rx="6"/><rect x="632" y="57" width="26" height="36" rx="6"/><rect x="680" y="43" width="26" height="50" rx="6"/><rect x="728" y="52" width="26" height="41" rx="6"/></g>
+      <g fill="#bce18b">
+        <rect x="8" y="37" width="26" height="56" rx="5"/>
+        <rect x="56" y="37" width="26" height="56" rx="5"/>
+        <rect x="104" y="37" width="26" height="56" rx="5"/>
+        <rect x="152" y="37" width="26" height="56" rx="5"/>
+        <rect x="200" y="37" width="26" height="56" rx="5"/>
+        <rect x="248" y="37" width="26" height="56" rx="5"/>
+        <rect x="296" y="37" width="26" height="56" rx="5"/>
+        <rect x="344" y="37" width="26" height="56" rx="5"/>
+        <rect x="392" y="37" width="26" height="56" rx="5"/>
+        <rect x="440" y="37" width="26" height="56" rx="5"/>
+        <rect x="488" y="37" width="26" height="56" rx="5"/>
+        <rect x="536" y="37" width="26" height="56" rx="5"/>
+        <rect x="584" y="37" width="26" height="56" rx="5"/>
+        <rect x="632" y="37" width="26" height="56" rx="5"/>
+        <rect x="680" y="37" width="26" height="56" rx="5"/>
+        <rect x="728" y="37" width="26" height="56" rx="5"/>
+      </g>
+      <g fill="#343895">
+        <rect x="8" y="51" width="26" height="12" rx="2"/>
+        <rect x="56" y="51" width="26" height="12" rx="2"/>
+      </g>
     </g>
-    <text x="410" y="187" text-anchor="middle" font-size="14" fill="#4e596d">읽기는 독립적으로 완료될 수 있으며, 소프트웨어는 요청 ID와 배치 정책으로 정확성을 유지합니다.</text>
+    <text x="410" y="187" text-anchor="middle" font-size="16" fill="#3c4558">파란색 표시는 CH0과 CH1의 오프셋 0x1000입니다. 서로 다른 두 위치를 가리킵니다.</text>
   </g>
-  <g transform="translate(190 444)" font-family="Arial, sans-serif">
-    <rect width="580" height="58" rx="18" fill="#343895"/>
-    <rect x="18" y="13" width="118" height="32" rx="11" fill="#8dc63f"/>
-    <text x="77" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">선택적 SRAM</text>
-    <text x="156" y="35" font-size="15" fill="#fff">채널별 스크래치패드 · 높은 우선순위 · 휘발성 · 런타임 검색</text>
+  <g transform="translate(116 444)" font-family="Arial, Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif">
+    <rect width="728" height="58" rx="18" fill="#343895"/>
+    <rect x="18" y="10" width="144" height="38" rx="11" fill="#8dc63f"/>
+    <text x="90" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="#19194d">SRAM 선택 지원</text>
+    <text x="184" y="35" font-size="16" fill="#fff">채널별 스크래치패드 · 높은 우선순위 · 휘발성 · 지원 여부 확인</text>
   </g>
 </svg>

@@ -2,7 +2,7 @@
 
 <!-- Generated with scripts/render-docebo-registry.py. -->
 
-Verified against OCP Academy on 2026-11-30. The snapshot covers 49 courses, each assigned to one category, across 11 assigned categories. [See catalog memberships](docebo-catalogs.md).
+Verified against OCP Academy on 2026-11-30. The snapshot covers 49 courses, each assigned to one category, across 12 assigned categories. [See catalog memberships](docebo-catalogs.md).
 
 The Academy homepage links to [Data Center Technical Learning](https://academy.opencompute.org/pages/21/ocp-data-center-technologies). Its Categories selector starts at All. Selecting DC Technologies shows the courses in that branch and its subcategories that are available in the catalog. The counts below show direct assignments. The All link opens the unfiltered technical catalog.
 
@@ -13,11 +13,12 @@ The OCP Orientation category link opens [OCP Community Orientation](https://acad
 | Category ID | Parent ID | Path | Direct courses |
 | --- | --- | --- | --- |
 | 1 | — | [All](https://academy.opencompute.org/pages/21/ocp-data-center-technologies) | 0 |
-| 2 | 1 | [All › DC Technologies](https://academy.opencompute.org/pages/21/ocp-data-center-technologies?ctl14=category_id-2) | 7 |
+| 2 | 1 | [All › DC Technologies](https://academy.opencompute.org/pages/21/ocp-data-center-technologies?ctl14=category_id-2) | 6 |
 | 5 | 2 | [All › DC Technologies › AI-Focused](https://academy.opencompute.org/pages/21/ocp-data-center-technologies?ctl14=category_id-5) | 4 |
 | 11 | 2 | [All › DC Technologies › Chiplets and Packaging](https://academy.opencompute.org/pages/21/ocp-data-center-technologies?ctl14=category_id-11) | 2 |
 | 4 | 2 | [All › DC Technologies › Cooling](https://academy.opencompute.org/pages/21/ocp-data-center-technologies?ctl14=category_id-4) | 6 |
 | 7 | 2 | [All › DC Technologies › Facilities](https://academy.opencompute.org/pages/21/ocp-data-center-technologies?ctl14=category_id-7) | 3 |
+| 13 | 2 | [All › DC Technologies › Memory and Storage](https://academy.opencompute.org/pages/21/ocp-data-center-technologies?ctl14=category_id-13) | 1 |
 | 10 | 2 | [All › DC Technologies › Networking](https://academy.opencompute.org/pages/21/ocp-data-center-technologies?ctl14=category_id-10) | 5 |
 | 12 | 2 | [All › DC Technologies › Networking Optical-focused](https://academy.opencompute.org/pages/21/ocp-data-center-technologies?ctl14=category_id-12) | 5 |
 | 9 | 2 | [All › DC Technologies › Power](https://academy.opencompute.org/pages/21/ocp-data-center-technologies?ctl14=category_id-9) | 5 |
@@ -51,7 +52,7 @@ The OCP Orientation category link opens [OCP Community Orientation](https://acad
 | [55](https://academy.opencompute.org/course/edit/55) | Enhanced Telemetry Optics | [All › DC Technologies › Networking Optical-focused](https://academy.opencompute.org/pages/21/ocp-data-center-technologies?ctl14=category_id-12) | [enhanced-telemetry-optics](../../courses/enhanced-telemetry-optics/course.json) |
 | [58](https://academy.opencompute.org/course/edit/58) | AI Computing Continuum (AICC): Extending AI Beyond the Hyperscale Data Center | [All › DC Technologies › AI-Focused](https://academy.opencompute.org/pages/21/ocp-data-center-technologies?ctl14=category_id-5) | [ai-computing-continuum](../../courses/ai-computing-continuum/course.json) |
 | [59](https://academy.opencompute.org/course/edit/59) | OCP Solid State Transformers: From Medium Voltage to 800 VDC | [All › DC Technologies › Power](https://academy.opencompute.org/pages/21/ocp-data-center-technologies?ctl14=category_id-9) | [ocp-solid-state-transformers](../../courses/ocp-solid-state-transformers/course.json) |
-| [60](https://academy.opencompute.org/course/edit/60) | High Bandwidth Flash (HBF): Bridging SSD Capacity and HBM Performance | [All › DC Technologies](https://academy.opencompute.org/pages/21/ocp-data-center-technologies?ctl14=category_id-2) | [high-bandwidth-flash](../../courses/high-bandwidth-flash/course.json) |
+| [60](https://academy.opencompute.org/course/edit/60) | High Bandwidth Flash (HBF): Bridging SSD Capacity and HBM Performance | [All › DC Technologies › Memory and Storage](https://academy.opencompute.org/pages/21/ocp-data-center-technologies?ctl14=category_id-13) | [high-bandwidth-flash](../../courses/high-bandwidth-flash/course.json) |
 | [66](https://academy.opencompute.org/course/edit/66) | Short-Reach Optical Interconnects (SROI) for AI Scale-Up Fabrics | [All › DC Technologies › Networking Optical-focused](https://academy.opencompute.org/pages/21/ocp-data-center-technologies?ctl14=category_id-12) | [short-reach-optical-interconnects-sroi-for-ai-scale-up-fabrics](../../courses/short-reach-optical-interconnects-sroi-for-ai-scale-up-fabrics/course.json) |
 | [67](https://academy.opencompute.org/course/edit/67) | How to Build Your Brand in the OCP Community | [All › OCP Orientation](https://academy.opencompute.org/pages/22/ocp-community-orientation) | [build-your-brand-in-the-ocp-community](../../courses/build-your-brand-in-the-ocp-community/course.json) |
 | [68](https://academy.opencompute.org/course/edit/68) | OCP L.O.C.K.: Secure Key Management for Self-Encrypting Storage | [All › DC Technologies › Security](https://academy.opencompute.org/pages/21/ocp-data-center-technologies?ctl14=category_id-6) | [ocp-lock-secure-key-management-for-self-encrypting-storage](../../courses/ocp-lock-secure-key-management-for-self-encrypting-storage/course.json) |

@@ -1,11 +1,12 @@
-H B F doesn't simply enlarge the H B M address range. The host manages the two tiers separately because their capacities and access behaviors are different.
+# pronunciation: HBF -> "H B F"; HBM -> "H B M"; KV -> "K V"; xPU -> "X P U"; NAND -> "Nand"; SSD -> "S S D"; AI -> "A I"; OCP -> "O C P"; UCIe -> "U C I E"; AXI -> "A X I"; TSVs -> "T S Vs"; SRAM -> "S RAM"
+Suppose you put a layer's weights in H B F. Have you freed any space in H B M yet?
 
-The specification illustrates systems with H B M and H B F mapped into distinct regions. Within one H B F device, each of the sixteen U C I E channels has its own continuous local address space. The host's global map determines which channel holds each region.
+If you've only made a copy, the answer is no. The original still occupies memory. The host manages the two regions separately, so software needs to decide where future reads will go and when it can reuse the old space.
 
-Read requests across channels don't preserve a single global order. That independence is useful because the host can issue work to many channels simultaneously. It also means software must associate completions with the correct requests and avoid assuming that channel zero finishes before channel one.
+Here's one way to make that change. Reserve a region in H B F, write the weights, and check that the writes succeeded. Direct new reads to the new location. Before releasing the old allocation, make sure no request still needs it.
 
-Maximum read performance comes from keeping as many channels active as the access pattern permits. A layout that spreads a large sequential region across the full channel set can expose aggregate bandwidth. A small or poorly placed region may use only a fraction of the device.
+What counts as a location? Within H B F, the host needs both a channel and a local offset. The two blue marks in the diagram have the same offset. They're on different channels, so they point to different locations.
 
-H B F may also provide optional scratchpad S RAM in each channel. The host discovers its address and size through configuration registers. Scratchpad requests receive high priority and can operate at the full bandwidth of that U C I E channel, with latency on the order of an L three cache. The region is temporary and doesn't survive a power cycle.
+There's also a place for temporary results on some products. It's called scratchpad S RAM. For example, one layer can leave a result there for the next layer. Check the device configuration for its starting address and size before you use it.
 
-That optional space can hold intermediate activations or layer-to-layer buffers. It shouldn't be assumed in portable software, but it illustrates the larger principle: H B F exposes multiple memory behaviors, and the host must discover and use them deliberately.
+The scratchpad loses its contents when power goes off. For the model weights, keep a separate recovery copy on an S S D.

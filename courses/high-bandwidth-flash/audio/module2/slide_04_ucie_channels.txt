@@ -1,13 +1,14 @@
-One H B F host channel uses an advanced-package U C I E connection. U C I E, or Universal Chiplet Interconnect Express, is an open die-to-die standard for connecting components inside a package.
+# pronunciation: HBF -> "H B F"; HBM -> "H B M"; KV -> "K V"; xPU -> "X P U"; NAND -> "Nand"; SSD -> "S S D"; AI -> "A I"; OCP -> "O C P"; UCIe -> "U C I E"; AXI -> "A X I"; TSVs -> "T S Vs"; SRAM -> "S RAM"
+How much data can the processor get back in a second? First, check the speed grade. Grade one supports up to eight host channels. Grades two and three support up to sixteen. The rate of each link doubles at each step.
 
-The H B F profile uses a sixty-four-bit, full-duplex mainband path. At 32 gigatransfers per second, one x-sixty-four module supports 256 gigabytes per second. The physical interface has sixty-four single-ended data lanes in each direction, along with clock and data-valid signals.
+Let's work out the Grade three example. Each U C I E link has a sideband for setup and management, and a mainband for requests and data. The mainband has sixty-four data lanes in each direction.
 
-A separate sideband path handles bring-up, link training, configuration access, and management communication. That separation keeps bulk mission data on the mainband while lower-rate control traffic uses its own path.
+For a read, count just the lanes bringing data back. Sixty-four bits give us eight bytes per transfer. At thirty-two billion transfers per second, that's two hundred fifty-six gigabytes per second in that direction. We don't double it. The other lanes carry traffic the other way.
 
-The on-package reach is short, no more than two millimeters between connected bumps. The U C I E region uses a forty-five-micrometer bump pitch. Those physical choices support high bandwidth and power efficiency over a tightly coupled link.
+With sixteen links, the raw total is four thousand ninety-six gigabytes per second. Why can't we use all of that for weights?
 
-Above the physical layer, H B F chooses the U C I E Streaming Protocol. It uses Format Six and a latency-optimized 256-byte flit with optional bytes. The die-to-die adapter adds framing, cyclic-redundancy information, link state, and flow management.
+The Advanced Extensible Interface, or A X I, describes transactions such as a read. The link layer packs those transactions into units called flits. Headers, error checks and other protocol information take up some of the space.
 
-Each of the sixteen channels brings up and operates independently. They are independently clocked and don't need to be synchronous with one another. The aggregate device therefore isn't one enormous bus. It is a collection of self-contained links that software and the Base die use together.
+Table two assumes seventy-five percent efficiency. Multiply the raw total by three quarters, and you get three thousand seventy-two gigabytes per second. That's the Grade three maximum user bandwidth in Table four, expressed there in terabytes per second.
 
-That distinction explains both the scale and the programming challenge: full throughput requires useful work on many independent channels at the same time.
+The specification also lists separate system rates per module. Those figures don't reproduce all the maxima in the table. When comparing designs, state which figure you're using. And for a particular model, measure what actually gets through.

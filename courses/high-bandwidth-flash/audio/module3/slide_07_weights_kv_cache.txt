@@ -1,15 +1,12 @@
-Model weights and K V cache are both large A I data structures, but they behave differently enough to deserve separate placement policies.
+# pronunciation: HBF -> "H B F"; HBM -> "H B M"; KV -> "K V"; xPU -> "X P U"; NAND -> "Nand"; SSD -> "S S D"; AI -> "A I"; OCP -> "O C P"; UCIe -> "U C I E"; AXI -> "A X I"; TSVs -> "T S Vs"; SRAM -> "S RAM"
+Let's put both options through the same test. We have eighty gibibytes of H B M for weights and cache. The weights take sixty-four. The key-value cache, or K V cache, has grown to twenty-four. We need to free eight gibibytes.
 
-Weights are loaded for the model's layers and read repeatedly during token generation. Their access pattern is mostly read-dominant after placement. To maximize throughput, the host writes weight regions in a channel-interleaved layout and reads them back through the same parallel pattern.
+Move eight gibibytes of weights into H B F. That leaves fifty-six in H B M, plus twenty-four for the cache. The weights rarely change during inference. But each time the model needs those layers, their weights have to arrive in time for the calculation.
 
-The K V cache changes during serving. Prefill creates keys and values for each layer. Decode reads prior cache entries and appends new ones as tokens are generated. Sequence length, batch size, and model structure all influence the read-and-write pattern.
+Now move eight gibibytes of cache instead. All sixty-four gibibytes of weights stay in H B M, along with sixteen gibibytes of cache.
 
-Mixing these data types in one zone can complicate endurance and capacity use. A write-active K V region may raise program-and-erase counts next to relatively static weights. The specification therefore allows channel-level partitioning.
+During prefill, the model processes the prompt and builds the cache. During decode, it reads earlier entries and adds new ones as it generates tokens. Even an older entry can be needed again. If you put new entries in flash, you'll also have to collect complete four-kibibyte writes and account for wear.
 
-One option divides the channels into equal groups. Weights and K V cache occupy separate groups, and software can move weight data toward the group with lower wear. Equal partitions simplify a host-driven wear-leveling policy.
+Both plans use exactly eighty gibibytes. What happens when the next token adds another entry?
 
-Another option uses non-uniform groups. Software assigns only the number of channels needed for the selected model's weights and gives the remaining capacity to K V cache or other data. That improves capacity utilization, but the host must understand model size and expected traffic.
-
-Optional scratchpad S RAM adds a third tool for temporary activations or intermediate buffers. It doesn't replace the persistent H B F regions, and software cannot assume every product provides it.
-
-The key principle is workload awareness. H B F supplies channels, zones, counters, and mapping hooks. The host decides how weights, K V cache, and temporary data use them.
+To leave room for growth, move a little more than eight gibibytes. Then test both plans with the same long prompts and the same number of active conversations. Compare the wait for the first token, the gaps between tokens, and how much data you write to flash.

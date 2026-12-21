@@ -1,13 +1,15 @@
-High bandwidth doesn't remove the lifecycle characteristics of Nand. Reliable H B F operation is a contract between the device and host software.
+Your service is generating tokens when the Base die reports a problem. The next step depends on the status it returns.
 
-The reliability table defines a ten-year life span or an endurance indicator of one hundred percent, whichever comes first. Actual endurance depends on the workload and product. The Base die exposes maximum and average program-and-erase counts so the host can estimate remaining life and adjust placement.
+Take a program failure on page three. If the status calls for block replay, writing page three again by itself won't work. Use a known good copy to rewrite pages zero through three in order. Then continue with page four. That's one reason to keep the original weights on a solid-state drive.
 
-Data health also requires refresh. The reliability table guarantees twenty-four hours of power-on retention at 85 degrees Celsius. The software guide recommends periodic refresh at product-defined intervals, typically every twenty-four to forty-eight hours. Read disturb may require earlier action. The host can inspect read counts and respond when the Base die reports increased risk.
+A temporary restriction is different. Wait until it clears. If the device marks capacity unusable, remove that range from future allocations.
 
-Error status turns those risks into actions. Depending on the code, software may retry a read, refresh a block, replay writes from a known copy, wait for temporary recovery, or retire unusable capacity. Durable copies therefore remain important.
+You can also act before a failure. Compare the current average program and erase count with the product's rated maximum. The device rating is ten years or until the endurance indicator reaches one hundred percent, whichever comes first.
 
-Temperature adds another state machine. H B F operates from zero through 105 degrees Celsius at the junction. It moves through normal, light-throttling, severe-throttling, and shutdown modes. Severe throttling stops normal input and output while maintenance access remains available.
+For refresh, check the product's retention limit. The specification guarantees twenty-four hours with power on at eighty-five degrees Celsius. The typical refresh range of twenty-four to forty-eight hours doesn't guarantee forty-eight hours at that temperature.
 
-Security is optional and product-specific. The architecture defines power-on erase and sanitize mechanisms, but high-bandwidth inline protection isn't assumed. H B F is difficult to remove from the package, yet physical integration alone isn't a complete data-at-rest policy.
+Frequent reads can disturb a block even when the weights never change. Check the read count and refresh sooner if needed. Never issue reads and refresh commands to the same die at the same time. Reads to other dies can continue.
 
-For permanent storage, use persistent devices such as S S Ds. Treat H B F as a managed local tier with refresh, recovery, and a durable source of truth. That is the host-device contract.
+Monitor junction temperature, too. Light throttling slows service. Severe throttling stops normal reads and writes. If the temperature keeps rising, the device can shut down.
+
+Finally, check which protections the product supports. Power-on erase and sanitize are optional. Losing power doesn't guarantee the old contents are gone.
