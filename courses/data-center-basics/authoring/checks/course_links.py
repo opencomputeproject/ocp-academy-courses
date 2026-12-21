@@ -1,4 +1,4 @@
-"""Check Academy destinations in the English source, manifest and rendered pages."""
+"""Check English course references in the source, manifest and rendered pages."""
 from collections import Counter
 from html import unescape
 from html.parser import HTMLParser
@@ -13,6 +13,10 @@ P = Path(sys.argv[1] if len(sys.argv) > 1 else 'build/data-center-basics').resol
 Q = P/'authoring/qa'
 Q.mkdir(parents=True, exist_ok=True)
 course = json.loads((P/'course.json').read_text())
+power_url = 'https://meta.github.io/fboss/docs/architecture/network_hardware_specs/#11-power-delivery-architecture'
+glossary = {term['id']: term for term in course['term_glossary']}
+for key in ('colocation', 'rack_unit'):
+    assert glossary[key]['tooltip'].strip() and not glossary[key].get('url'), key
 manifest = ElementTree.parse(P/'imsmanifest.xml')
 files = {P/f.get('href') for f in manifest.findall('.//{*}file')}
 files.update([P/'imsmanifest.xml', P/'course.json', source/'lms-metadata.json', source/'README.md', source/'authoring/Research.md'])
@@ -32,11 +36,14 @@ class Links(HTMLParser):
         super().__init__()
         self.slide = None
         self.links = []
+        self.reference_pills = []
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         if 'slide' in a.get('class','').split() and 'data-slide' in a:
             self.slide = int(a['data-slide'])
         url = a.get('href','')
+        if tag == 'a' and 'reference-pill' in a.get('class', '').split():
+            self.reference_pills.append((self.slide, url))
         if tag=='a' and academy(url):
             assert a.get('target') == '_blank' and 'noopener' in a.get('rel','').split(), url
             assert re.match(r'https://academy\.opencompute\.org/learn/courses/\d+/',url),url
@@ -46,6 +53,10 @@ hits = []
 for m in course['modules']:
     parser = Links()
     parser.feed((P/f"module{m['id']}.html").read_text())
+    if m['id'] == 2:
+        power_slide = next(s for s in m['slides'] if s['id'] == 7)
+        assert [r['url'] for r in power_slide['reference_links']].count(power_url) == 1
+        assert parser.reference_pills.count((7, power_url)) == 1, 'M2S7 rack power link'
     refs = [(s['id'],l['url'],l['label']) for s in m['slides'] for l in s.get('reference_links',[]) if academy(l['url'])]
     assert Counter((s,u) for s,u,_ in refs)==Counter((s,u) for s,u,_ in parser.links)
     for s,u,label in refs:
