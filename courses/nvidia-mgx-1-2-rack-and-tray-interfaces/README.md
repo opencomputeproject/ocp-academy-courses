@@ -23,7 +23,7 @@ Module 4, and 17 minutes for Module 5, including review and learner interaction.
 ## Editable source
 
 - `course.json` is the authoritative content, narration, quiz, and media source.
-- `audio/module*/` retains all 62 approved narration scripts; generated WAV files are excluded.
+- `audio/module*/` retains all 62 approved narration scripts; generated audio stays outside Git.
 - `figures/` retains source-derived figures, seven teaching MP4s, and their posters.
 - `animations/` retains the media builder, measured master timelines, and 241
   source-derived HPM poses needed to reproduce the CAD sequence.
@@ -42,8 +42,12 @@ narration, and LMS ZIPs are intentionally outside source control.
 
 ## Rebuild from the repository root
 
-Use Python 3.10+ and the repository's bundled AcademyWizard. Reuse a retained
-narration directory to reproduce the approved package without another TTS call:
+Use Python 3.10+, FFmpeg with libmp3lame, and the repository's bundled
+AcademyWizard. Extract the approved WAV masters from the October 27, 2026
+navigation-refresh ZIP and point `EXISTING_AUDIO_DIR` at its extracted
+`audio/` directory. This avoids new narration charges. The build encodes
+62 mono MP3 files at 44.1 kHz and 96 kbps CBR without changing pacing,
+video timing, or SCORM tracking. Set `FFMPEG_BIN` if FFmpeg is outside PATH.
 
 ```bash
 EXISTING_AUDIO_DIR=/path/to/retained/audio \
@@ -105,7 +109,7 @@ pinning companion specifications to a particular revision:
 
 | Teaching point | Companion resource |
 |---|---|
-| M1S4 — rack interfaces | [Open Rack / ORv3 Academy learning plan](https://academy.opencompute.org/learn/learning-plans/4/open-rack-and-orv3-past-present-and-future) |
+| M1S4 — rack interfaces | [Open Rack: Architecture, Power, Cooling and Deployment · OCP Academy](https://academy.opencompute.org/learn/courses/95/open-rack-architecture-power-cooling-and-deployment/lessons) |
 | M2S5 — micro MGX board form factor | [M-DNO / M-SDNO contributions](https://www.opencompute.org/contributions/?s=SDNO) |
 | M2S7 — management-module shape and pinout | [DC-SCM / DC-SCI contributions](https://www.opencompute.org/contributions/?s=SCM) |
 | M3S5 — Type C power-supply depth option | [M-CRPS contributions](https://www.opencompute.org/contributions/?s=CRPS) |
@@ -115,7 +119,8 @@ pinning companion specifications to a particular revision:
 These companion links appear once at the relevant teaching point. MGX 1.2's
 page-specific primary citations and specified interface revisions remain
 applicable; a newer catalog entry does not automatically change those requirements.
-All seven destinations were verified on the official sites on October 20, 2026.
+The October 20, 2026 check covered the original seven destinations. The Open Rack
+reference now goes directly to the published course, verified December 22, 2026.
 
 The SDNO catalog filter includes M-DNO and M-SDNO contributions. M2S5 retains
 the MGX specification's DC-MHS DNO Type 2 outline/mounting reference; the related
