@@ -218,6 +218,7 @@ function pauseSyncedVideos() {
   const videos = activeSyncedVideos(); if (!videos.length) return;
   if (audioPlayer.paused) setAudioPlaying(false);
   videos.forEach(video => video.pause());
+  if (audioPlayer.paused && !audioPlayer.ended) alignSyncedVideos(true);
   updateTeachingVideoControls();
 }
 // The four legacy listeners retain their original triggers and side effects.
