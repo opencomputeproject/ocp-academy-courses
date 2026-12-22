@@ -1,0 +1,1 @@
+../../../../../skills/academy-wizard/scripts/slides_syllabus.py
