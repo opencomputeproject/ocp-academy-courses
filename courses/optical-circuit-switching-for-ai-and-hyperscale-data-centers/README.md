@@ -24,7 +24,7 @@ Original recordings play manually with their soundtracks in the shared recording
 
 Learner narration uses ElevenLabs Leo, full Eleven v4, pitch-preserving 1.18 pacing, and 44.1 kHz, 96 kbps CBR mono MP3 delivery. Generated MP3s, WAV masters, provider receipts and rendered HTML remain outside Git. No API credential is stored here.
 
-The series poster is `thumbnail.png` with editable `poster.json` and `ocp-ocs-mark.svg`. Five additional module posters and their editable SVG artwork are under `posters/`. Offline Open Sans fonts and their license are under `assets/fonts/`.
+The five-module course uses one [catalog poster](thumbnail.png). Edit the text in [poster.json](poster.json) and the artwork in [ocp-ocs-mark.svg](ocp-ocs-mark.svg). Offline Open Sans fonts and their license are under `assets/fonts/`.
 
 ## Build and review
 
