@@ -92,7 +92,16 @@ try {
   check('Start control matches original module control', await styles('.next-module-link', buttonProps), startStyle);
   check('Double-chevron SVG is identical', await page.locator('.next-module-link path').evaluateAll(nodes => nodes.map(n=>n.getAttribute('d'))), startPaths);
   await ready(home);
-  check('Real launch completes Home only', await page.evaluate(() => testCalls.filter(x=>x[0]==='set')), [['set','cmi.core.lesson_status','completed']]);
+  if (course.scorm?.include_home_sco === false) {
+    check('Untracked Home has explicit approval', course.scorm.home_sco_omission?.approved, true);
+    check('Untracked Home makes no LMS calls on launch or exit', await page.evaluate(() => {
+      window.dispatchEvent(new Event('beforeunload'));
+      window.dispatchEvent(new Event('pagehide'));
+      return testCalls;
+    }), []);
+  } else {
+    check('Real launch completes Home only', await page.evaluate(() => testCalls.filter(x=>x[0]==='set')), [['set','cmi.core.lesson_status','completed']]);
+  }
   check('Home never reads suspend data or module progress', await page.evaluate(() => testCalls.filter(x=>x[0]==='get')), []);
   check('Completed LMS data cannot color tiles', await page.locator('.module-card.completed,.module-card .status').count(), 0);
   for (const {id: m} of course.modules) {
