@@ -378,9 +378,6 @@ def main():
     args = p.parse_args()
 
     course = json.loads(args.course_json.read_text())
-    if str(course.get("style") or "Slides").strip().casefold() == "scrolling":
-        print("Scrolling style has no narration by default; no audio generated.")
-        return
     try:
         # Check consent without changing other modules' metadata during a retry.
         # The scaffold/delivery preflight records defaults in canonical source.

@@ -36,8 +36,7 @@ recipes must carry this object forward rather than regenerate it from subtitles.
 }
 ```
 
-For Scrolling use `lms_catalog.lessons` and the authored lesson IDs instead of
-`modules`. Unit titles come from the authored modules/lessons; descriptions and
+Module titles come from the authored modules; descriptions and
 learner-time estimates come from this LMS object. Keep IDs and unit order tied to
 the course. A series has one overall formal title and a paragraph for each module;
 do not substitute individual module titles for the series-level Title field.
@@ -47,8 +46,8 @@ Requirements:
 - Short Description: one line, **at most 130 Unicode characters**, including
   spaces and punctuation. Edit overlong copy; never silently truncate it.
 - Long Description: one overview paragraph, then overall duration in minutes,
-  then one small paragraph per module/lesson in authored order. List the content
-  modules/lessons only; omit Course Home from the public description.
+  then one small paragraph per module in authored order. List the content
+  modules only; omit Course Home from the public description.
 - Leave a blank line after the overview and after the bold overall duration.
   In LMS HTML, retain a visible blank paragraph (`<p><br></p>`) after each so the
   spacing survives a rich-text editor that collapses normal paragraph margins.
@@ -73,7 +72,7 @@ SCORM structure to change the LMS description.
 
 ### Courses with a separately timed optional path
 
-Preserve an existing core-time estimate when an authored module or lesson has
+Preserve an existing core-time estimate when an authored module has
 `optional: true`. Record its additional time in
 `lms_catalog.optional_duration_minutes`, matching the course-level
 `optional_duration_minutes` when present. Include a `duration_note` that states

@@ -143,12 +143,11 @@ class CatalogTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'stale'):write_catalog(course,temp,check=True)
             self.assertEqual(before,{p.name:p.read_bytes() for p in paths})
 
-    def test_scrolling_uses_authored_lessons(self):
-        course=fixture();course['style']='Scrolling';course['lessons']=course.pop('modules')
-        course['lms_catalog']['lessons']=course['lms_catalog'].pop('modules')
-        result=catalog_metadata(course)
-        self.assertIn('Lesson 1: Context',result['long_description'])
-        self.assertIn('lessons',result)
+    def test_catalog_requires_slide_modules(self):
+        course = fixture()
+        course['lessons'] = course.pop('modules')
+        with self.assertRaisesRegex(ValueError, 'Only Slides'):
+            catalog_metadata(course)
 
     def test_localized_catalog_labels_and_html_escaping(self):
         course=fixture();course['language']='ja-JP'
@@ -193,6 +192,20 @@ class PackagingTests(unittest.TestCase):
             self.assertEqual(delivered,tracked)
             self.assertEqual(delivered['title'],'Full formal LMS series title')
             self.assertNotIn('Maintenance notes',(root/'course.lms-catalog.md').read_text())
+
+    def test_wrong_manifest_version_preserves_existing_zip(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            _, runtime = self.make_runtime(root, fixture())
+            manifest = runtime / 'imsmanifest.xml'
+            manifest.write_text(manifest.read_text().replace(
+                '<schemaversion>1.2</schemaversion>', '<schemaversion>2004</schemaversion>'))
+            output = root / 'course.zip'
+            output.write_bytes(b'prior delivery')
+            with self.assertRaisesRegex(ValueError, 'SCORM 1.2'):
+                package(runtime, output)
+            self.assertEqual(output.read_bytes(), b'prior delivery')
+            self.assertFalse((root / 'course.lms-catalog.md').exists())
 
     def test_invalid_description_preserves_existing_zip(self):
         with tempfile.TemporaryDirectory() as temp:

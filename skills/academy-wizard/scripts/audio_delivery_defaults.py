@@ -4,6 +4,8 @@ import json
 from pathlib import Path
 from pathlib import PurePosixPath
 
+from slides_syllabus import require_slides
+
 MP3_DELIVERY = {
     'format': 'mp3', 'approved': True, 'bitrate_kbps': 96,
     'sample_rate_hz': 44100, 'channels': 1, 'bitrate_mode': 'CBR',
@@ -16,8 +18,7 @@ def apply_delivery_defaults(course, migration_choice=None):
     New authoring should declare MP3 delivery before adding narrated slides.
     Callers pass a choice only after the user's explicit agreement.
     """
-    if str(course.get('style', 'Slides')).lower() != 'slides':
-        return False
+    require_slides(course)
     if migration_choice not in (None, 'mp3', 'keep-wav'):
         raise ValueError('Audio delivery choice must be mp3 or keep-wav')
     narrated = [s for m in course.get('modules', []) for s in m.get('slides', [])

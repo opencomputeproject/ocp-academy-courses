@@ -9,7 +9,8 @@ Usage:
 Writes index.html and imsmanifest.xml next to course.json.
 
 The manifest now derives audio file listings from course.json
-(slides[*].audio.wav_file) rather than walking the filesystem, so the manifest
+(slides[*].audio.delivery_file, falling back to audio.wav_file) rather than
+walking the filesystem, so the manifest
 is correct even if render_index.py is run before gen_audio.py. (Strict LMSes
 reject zips containing files not listed in the manifest — and audio files
 referenced by audioMap MUST be in the manifest's per-module resource block.)
@@ -32,9 +33,8 @@ from motion_intro import (
     motion_intro_script,
     render_motion_intro,
 )
-from render_scrolling import is_scrolling, render_scrolling_course, runtime_files
 import single_sco
-from slides_syllabus import include_home_sco, expected_syllabus_hrefs
+from slides_syllabus import include_home_sco, expected_syllabus_hrefs, require_slides
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 SKILL_DIR = SCRIPT_DIR.parent
@@ -119,10 +119,9 @@ from branded_text import visible_trademarks
 
 @visible_trademarks
 def render_index_html(course: dict, resource_root: Path | None = None) -> str:
+    require_slides(course)
     home_init = "const inLMS = !reviewMode && SCORM.init();\n  if (!reviewMode) SCORM.setCompleted();" if include_home_sco(course) else "const inLMS = false; // Untracked course-home asset: no LMS session or completion writes."
     home_finish = "window.addEventListener('beforeunload', function() { if (!reviewMode) SCORM.finish(); });" if include_home_sco(course) else "// Untracked course-home asset does not finish a module's LMS session."
-    if is_scrolling(course):
-        return render_scrolling_course(course, resource_root)
     css = (TEMPLATE_DIR / "index_styles.css").read_text()
     css += "\n\n" + load_motion_intro_css(TEMPLATE_DIR)
     course_title = course.get("course_title", "OCP Academy Course")
@@ -308,46 +307,13 @@ def render_index_html(course: dict, resource_root: Path | None = None) -> str:
 
 def render_manifest(course: dict, out_dir: Path) -> str:
     """Build imsmanifest.xml. Audio file entries come from course.json's
-    slides[*].audio.wav_file (canonical source of truth) so the manifest is
+    slides[*].audio.delivery_file or audio.wav_file so the manifest is
     truthful even if rendered before audio has been generated. Figures come
     from slides[*].figure.path. The manifest must list every file referenced
     by HTML pages — strict LMSes reject zips with unlisted files."""
     if single_sco.enabled(course):
         legacy_course = dict(course, scorm={"version": "1.2", "organization": "multi-sco"})
         return single_sco.render_manifest(course, render_manifest(legacy_course, out_dir), scorm_metadata_title(course))
-    if is_scrolling(course):
-        course_slug = course.get("course_slug", "ocp_academy_scrolling_course")
-        course_title = scorm_metadata_title(course)
-        files_xml = "\n      ".join(
-            f'<file href="{xml_escape(path)}"/>' for path in runtime_files(course)
-        )
-        return f'''<?xml version="1.0" encoding="UTF-8"?>
-<manifest identifier="{xml_escape(course_slug.upper())}_MANIFEST" version="1.0"
-  xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
-  xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2"
-  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-  xsi:schemaLocation="http://www.imsproject.org/xsd/imscp_rootv1p1p2 imscp_rootv1p1p2.xsd
-                       http://www.imsglobal.org/xsd/imsmd_rootv1p2p1 imsmd_rootv1p2p1.xsd
-                       http://www.adlnet.org/xsd/adlcp_rootv1p2 adlcp_rootv1p2.xsd">
-  <metadata>
-    <schema>ADL SCORM</schema>
-    <schemaversion>1.2</schemaversion>
-  </metadata>
-  <organizations default="COURSE_ORG">
-    <organization identifier="COURSE_ORG">
-      <title>{xml_escape(course_title)}</title>
-      <item identifier="ITEM_COURSE" identifierref="RES_COURSE">
-        <title>{xml_escape(course_title)}</title>
-      </item>
-    </organization>
-  </organizations>
-  <resources>
-    <resource identifier="RES_COURSE" type="webcontent" adlcp:scormtype="sco" href="index.html">
-      {files_xml}
-    </resource>
-  </resources>
-</manifest>
-'''
 
     brand = course.get("brand", {})
     course_logo = brand.get("course_logo", "")
@@ -420,7 +386,8 @@ def render_manifest(course: dict, out_dir: Path) -> str:
                 files.append(poster)
             for asset in fig.get("assets", []):
                 add_file(files, asset)
-        # Prefer the selected delivery copy; keep authoring WAVs out of the ZIP.
+        # Ship the selected delivery copy, not both it and its authoring master.
+        # Omission retains the historical WAV delivery for existing courses.
         for slide in mod.get("slides", []):
             audio = slide.get("audio") or {}
             delivery = audio.get("delivery_file") or audio.get("wav_file")
@@ -470,7 +437,11 @@ def main():
     course = json.loads(args.course_json.read_text())
     out_dir = args.course_json.resolve().parent
 
-    if single_sco.enabled(course):
+    try:
+        single = single_sco.enabled(course)
+    except ValueError as exc:
+        p.error(str(exc))
+    if single:
         single_sco.write_runtime(course, out_dir)
 
     (out_dir / "index.html").write_text(render_index_html(course, out_dir))

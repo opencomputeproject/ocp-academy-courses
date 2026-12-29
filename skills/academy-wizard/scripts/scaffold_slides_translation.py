@@ -24,6 +24,8 @@ import shutil
 import sys
 from pathlib import Path
 
+from slides_syllabus import require_slides
+
 from elevenlabs_model_support import validate_model_language
 
 
@@ -88,10 +90,6 @@ def canonical_language_tag(value: str) -> str:
         else:
             normalized.append(part.lower())
     return "-".join(normalized)
-
-
-def is_slides(course: dict) -> bool:
-    return str(course.get("style") or "Slides").strip().casefold() == "slides"
 
 
 def locale_narration_default(language: str) -> dict | None:
@@ -202,8 +200,10 @@ def main() -> None:
         course = json.loads(source_json.read_text(encoding="utf-8"))
     except json.JSONDecodeError as error:
         sys.exit(f"Source course.json does not parse: {error}")
-    if not is_slides(course):
-        sys.exit("This scaffold supports style=Slides only.")
+    try:
+        require_slides(course)
+    except ValueError as exc:
+        sys.exit(str(exc))
 
     source_root = source_json.parent
     target_root = (

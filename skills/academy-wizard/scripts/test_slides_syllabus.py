@@ -52,9 +52,18 @@ class SlidesSyllabusTests(unittest.TestCase):
             root=Path(name);(root/'course.json').write_text(json.dumps(self.course));(root/'index.html').write_text(render_index_html(self.course))
             tree=self.tree();org=self.org(tree);org.remove(org.findall(f'{{{IMS}}}item')[0]);tree.write(root/'imsmanifest.xml',encoding='unicode')
             with self.assertRaisesRegex(ValueError,'syllabus order/count'):package(root)
-    def test_single_sco_and_scrolling_organizations_are_unaffected(self):
-        for style,mode in [('Slides','single-sco'),('Scrolling','single-sco')]:
-            c=deepcopy(self.course);c['style']=style;c['scorm']['organization']=mode
-            self.assertEqual(validate(c,self.tree()),[])
+    def test_default_slides_and_version_preserve_the_manifest(self):
+        expected = render_manifest(self.course, Path('.'))
+        del self.course['style'], self.course['scorm']['version']
+        self.assertEqual(render_manifest(self.course, Path('.')), expected)
+
+    def test_manifest_version_checked_for_both_organizations(self):
+        for mode in ('single-sco', 'multi-sco'):
+            self.course['scorm']['organization'] = mode
+            tree = self.tree()
+            self.assertEqual(validate(self.course, tree), [])
+            tree.find(f'.//{{{IMS}}}schemaversion').text = '2004'
+            self.assertIn('SCORM 1.2', validate(self.course, tree)[0])
+            self.assertIn('SCORM 1.2', validate({}, tree)[0])
 
 if __name__=='__main__':unittest.main()

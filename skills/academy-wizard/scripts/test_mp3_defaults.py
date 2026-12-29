@@ -15,8 +15,8 @@ class MP3DefaultTests(unittest.TestCase):
         self.assertEqual(c['modules'][0]['slides'][0]['audio']['delivery_file'],'audio/a.mp3')
         self.assertIsNone(c['modules'][0]['slides'][1]['audio'])
         self.assertFalse(apply_delivery_defaults(c))
-    def test_overrides_and_scrolling(self):
-        for c in [{'style':'Scrolling'},dict(self.course(),narration={'delivery':{'format':'wav','migration_decision':'keep-wav'}}),dict(self.course(),narration={'delivery':dict(MP3_DELIVERY,bitrate_kbps=128)})]:
+    def test_overrides(self):
+        for c in [dict(self.course(),narration={'delivery':{'format':'wav','migration_decision':'keep-wav'}}),dict(self.course(),narration={'delivery':dict(MP3_DELIVERY,bitrate_kbps=128)})]:
             if c.get('narration',{}).get('delivery',{}).get('format')=='mp3':
                 c['modules'][0]['slides'][0]['audio']['delivery_file']='audio/a.mp3'
             before=copy.deepcopy(c);apply_delivery_defaults(c);self.assertEqual(before,c)

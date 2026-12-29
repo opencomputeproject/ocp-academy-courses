@@ -1,10 +1,85 @@
-"""Shared Chiplet-style video markup for Slides and Scrolling."""
+"""Slide video player and offline WebVTT caption support."""
 from __future__ import annotations
+import copy
+import html
 import json
+import re
 from html import escape
+from pathlib import Path
+
+
+def _vtt_seconds(value: str) -> float | None:
+    match = re.fullmatch(r"(?:(\d+):)?(\d{2}):(\d{2})[.,](\d{3})", value.strip())
+    if not match:
+        return None
+    hours = int(match.group(1) or 0)
+    return hours * 3600 + int(match.group(2)) * 60 + int(match.group(3)) + int(match.group(4)) / 1000
+
+
+def parse_webvtt(text: str) -> list[dict]:
+    """Return readable cue data for the file://-safe caption renderer."""
+    normalized = text.lstrip("\ufeff").replace("\r\n", "\n").replace("\r", "\n")
+    if not normalized.startswith("WEBVTT"):
+        return []
+    cues: list[dict] = []
+    for chunk in re.split(r"\n{2,}", normalized)[1:]:
+        lines = [line for line in chunk.split("\n") if line.strip()]
+        if not lines or lines[0].startswith(("NOTE", "STYLE", "REGION")):
+            continue
+        timing_index = next((index for index, line in enumerate(lines) if "-->" in line), None)
+        if timing_index is None:
+            continue
+        start_text, end_text = (part.strip() for part in lines[timing_index].split("-->", 1))
+        start = _vtt_seconds(start_text)
+        end = _vtt_seconds(end_text.split()[0])
+        if start is None or end is None or end <= start:
+            continue
+        cue_text = "\n".join(lines[timing_index + 1:]).strip()
+        cue_text = re.sub(r"</?v(?:\s+[^>]*)?>", "", cue_text, flags=re.I)
+        cue_text = re.sub(r"<[^>]+>", "", cue_text)
+        cue_text = html.unescape(cue_text)
+        if cue_text:
+            cues.append({"start": start, "end": end, "text": cue_text})
+    return cues
+
+
+def hydrate_caption_cues(course: dict, resource_root: Path | None) -> dict:
+    """Copy a course and embed VTT cue data without changing course.json."""
+    hydrated = copy.deepcopy(course)
+    if resource_root is None:
+        return hydrated
+    root = resource_root.resolve()
+
+    def walk(value: object) -> None:
+        if isinstance(value, dict):
+            captions = value.get("captions")
+            if isinstance(captions, list):
+                for track in captions:
+                    if not isinstance(track, dict) or not track.get("path"):
+                        continue
+                    candidate = (root / str(track["path"])).resolve()
+                    try:
+                        candidate.relative_to(root)
+                    except ValueError:
+                        track["_cues"] = []
+                        continue
+                    try:
+                        track["_cues"] = parse_webvtt(candidate.read_text(encoding="utf-8-sig"))
+                    except (OSError, UnicodeError):
+                        track["_cues"] = []
+            for child in value.values():
+                walk(child)
+        elif isinstance(value, list):
+            for child in value:
+                walk(child)
+
+    walk(hydrated)
+    return hydrated
+
+
 def esc(value): return escape(str(value or ''), quote=True)
 def ui(labels, key, default): return str((labels or {}).get(key, default))
-SCROLLING_VIDEO_ICONS = {
+VIDEO_ICONS = {
     "play": (1792, "M597 1419V373L1419 896Z"),
     "pause": (1792, "M448 373H747V1419H448ZM1045 1419V373H1344V1419Z"),
     "volume_muted": (
@@ -49,8 +124,8 @@ SCROLLING_VIDEO_ICONS = {
 }
 
 
-def scrolling_video_icon(name: str, class_name: str = "") -> str:
-    width, path = SCROLLING_VIDEO_ICONS[name]
+def video_icon(name: str, class_name: str = "") -> str:
+    width, path = VIDEO_ICONS[name]
     class_attr = f' class="{esc(class_name)}"' if class_name else ""
     return (
         f'<svg{class_attr} aria-hidden="true" viewBox="0 0 {width} 1792" focusable="false">'
@@ -117,7 +192,7 @@ def academy_video_html(
             '<div class="academy-video__menu-control academy-video__captions-control">'
             '<button class="academy-video__button academy-video__captions" type="button" data-video-menu-button="captions" '
             f'title="{captions_label}" aria-label="{captions_label}" aria-haspopup="true" aria-expanded="false">'
-            f'{scrolling_video_icon("captions")}</button>'
+            f'{video_icon("captions")}</button>'
             '<div class="academy-video__menu" data-video-menu="captions" hidden>'
             f'<div class="academy-video__menu-content" role="menu">{caption_items}</div></div></div>'
         )
@@ -131,11 +206,11 @@ def academy_video_html(
         f'<div class="academy-video__surface"><video class="{esc(video_class)}" {video_attributes} preload="metadata" playsinline src="{esc(media["path"])}"{poster}><source src="{esc(media["path"])}">{tracks}</video>'
         f'{caption_data}'
         f'<button class="academy-video__big-play" type="button" data-video-action="toggle" aria-label="{esc(ui(ui_labels, "play_video", "Play video"))}">'
-        f'{scrolling_video_icon("play")}'
+        f'{video_icon("play")}'
         '</button>'
         f'</div><div class="academy-video__controls" role="group" aria-label="{esc(ui(ui_labels, "video_controls", "Video controls"))}">'
         f'<button class="academy-video__button academy-video__toggle" type="button" data-video-action="toggle" aria-label="{esc(ui(ui_labels, "play", "Play"))}">'
-        f'{scrolling_video_icon("play", "academy-video__play-icon")}{scrolling_video_icon("pause", "academy-video__pause-icon")}'
+        f'{video_icon("play", "academy-video__play-icon")}{video_icon("pause", "academy-video__pause-icon")}'
         '</button>'
         '<div class="academy-video__progress-control">'
         '<div class="academy-video__progress-track"><span class="academy-video__progress-loaded" data-video-loaded></span>'
@@ -150,13 +225,13 @@ def academy_video_html(
         f'<div class="academy-video__menu" data-video-menu="rate" hidden><div class="academy-video__menu-content" role="menu">{speed_items}</div></div></div>'
         f'{captions_control}'
         f'<button class="academy-video__button academy-video__picture-in-picture" type="button" data-video-action="picture-in-picture" title="{esc(ui(ui_labels, "picture_in_picture", "Picture-in-picture"))}" aria-label="{esc(ui(ui_labels, "picture_in_picture", "Picture-in-picture"))}">'
-        f'{scrolling_video_icon("picture_in_picture_enter", "academy-video__pip-enter")}{scrolling_video_icon("picture_in_picture_exit", "academy-video__pip-exit")}</button>'
+        f'{video_icon("picture_in_picture_enter", "academy-video__pip-enter")}{video_icon("picture_in_picture_exit", "academy-video__pip-exit")}</button>'
         f'<button class="academy-video__button academy-video__fullscreen" type="button" data-video-action="fullscreen" aria-label="{esc(ui(ui_labels, "fullscreen", "Fullscreen"))}">'
-        f'{scrolling_video_icon("fullscreen_enter", "academy-video__fullscreen-enter")}{scrolling_video_icon("fullscreen_exit", "academy-video__fullscreen-exit")}'
+        f'{video_icon("fullscreen_enter", "academy-video__fullscreen-enter")}{video_icon("fullscreen_exit", "academy-video__fullscreen-exit")}'
         '</button>'
         '<div class="academy-video__volume-panel">'
         f'<button class="academy-video__button academy-video__mute" type="button" data-video-action="mute" aria-label="{esc(ui(ui_labels, "mute", "Mute"))}">'
-        f'{scrolling_video_icon("volume_high", "academy-video__volume-high")}{scrolling_video_icon("volume_muted", "academy-video__volume-muted")}</button>'
+        f'{video_icon("volume_high", "academy-video__volume-high")}{video_icon("volume_muted", "academy-video__volume-muted")}</button>'
         f'<div class="academy-video__volume-control"><input class="academy-video__volume" type="range" min="0" max="1" step="0.05" value="1" data-video-volume aria-label="{esc(ui(ui_labels, "volume", "Volume"))}"></div>'
         '</div>'
         '</div></div>'

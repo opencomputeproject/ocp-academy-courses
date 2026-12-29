@@ -37,18 +37,20 @@ if [[ ! -f "$SOURCE_DIR/course.json" ]]; then
   exit 1
 fi
 
-COURSE_STYLE="$("$PYTHON_BIN" - "$SOURCE_DIR/course.json" <<'PY'
+# Enforce the shared format even for pinned toolchains and caller overrides.
+"$PYTHON_BIN" - "$DEFAULT_SKILL_DIR/scripts" "$SOURCE_DIR/course.json" <<'PY'
 import json
 import sys
 from pathlib import Path
 
-course = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
-style = str(course.get("style") or "Slides").strip().casefold()
-if style not in {"slides", "scrolling"}:
-    raise SystemExit(f"Unsupported course style: {course.get('style')!r}")
-print(style)
+sys.path.insert(0, sys.argv[1])
+from slides_syllabus import require_slides
+
+try:
+    require_slides(json.loads(Path(sys.argv[2]).read_text(encoding="utf-8")))
+except ValueError as exc:
+    raise SystemExit(str(exc))
 PY
-)"
 
 # A course may pin its validated toolchain to preserve its published runtime.
 # An explicit caller override still takes precedence.
@@ -78,12 +80,11 @@ PY
   fi
 fi
 
-COMMON_SCRIPTS=(new_course.py render_scrolling.py render_index.py slides_syllabus.py validate_package.py course_delivery_summary.py zip_for_lms.py)
-SLIDES_SCRIPTS=(audio_delivery_defaults.py gen_audio.py audio_tail_report.py encode_delivery_audio.py render_module.py)
-REQUIRED_SCRIPTS=("${COMMON_SCRIPTS[@]}")
-if [[ "$COURSE_STYLE" == "slides" ]]; then
-  REQUIRED_SCRIPTS+=("${SLIDES_SCRIPTS[@]}")
-fi
+REQUIRED_SCRIPTS=(
+  new_course.py render_index.py slides_syllabus.py validate_package.py
+  course_delivery_summary.py zip_for_lms.py audio_delivery_defaults.py
+  gen_audio.py audio_tail_report.py encode_delivery_audio.py render_module.py
+)
 
 for script in "${REQUIRED_SCRIPTS[@]}"; do
   if [[ ! -f "$SKILL_DIR/scripts/$script" ]]; then
@@ -95,12 +96,10 @@ done
 
 # Resolve WAV migration consent before staging files or making paid TTS calls.
 # This writes the decision into editable source, not only a disposable build copy.
-if [[ "$COURSE_STYLE" == "slides" ]]; then
-  if [[ -n "$AUDIO_DELIVERY_CHOICE" ]]; then
-    "$PYTHON_BIN" "$SKILL_DIR/scripts/audio_delivery_defaults.py" "$SOURCE_DIR/course.json" --audio-delivery-choice "$AUDIO_DELIVERY_CHOICE"
-  else
-    "$PYTHON_BIN" "$SKILL_DIR/scripts/audio_delivery_defaults.py" "$SOURCE_DIR/course.json"
-  fi
+if [[ -n "$AUDIO_DELIVERY_CHOICE" ]]; then
+  "$PYTHON_BIN" "$SKILL_DIR/scripts/audio_delivery_defaults.py" "$SOURCE_DIR/course.json" --audio-delivery-choice "$AUDIO_DELIVERY_CHOICE"
+else
+  "$PYTHON_BIN" "$SKILL_DIR/scripts/audio_delivery_defaults.py" "$SOURCE_DIR/course.json"
 fi
 
 # Formal LMS copy belongs to editable source, separately from the course README.
@@ -111,98 +110,79 @@ fi
 mkdir -p "$BUILD_DIR"
 
 "$PYTHON_BIN" "$SKILL_DIR/scripts/new_course.py" "$BUILD_DIR" "$SOURCE_DIR/course.json"
-if [[ "$COURSE_STYLE" == "scrolling" ]]; then
-  # A Scrolling locale is a lightweight overlay: retain canonical binary
-  # resources, then replace only localized assets such as translated videos,
-  # captions, or images. This avoids checking the same large media into Git
-  # once per language while still producing a self-contained SCORM package.
-  if [[ "$SOURCE_DIR" == */locales/* ]]; then
-    CANONICAL_SOURCE_DIR="${SOURCE_DIR%%/locales/*}"
-    if [[ -d "$CANONICAL_SOURCE_DIR/resources" ]]; then
-      rsync -a "$CANONICAL_SOURCE_DIR/resources/" "$BUILD_DIR/resources/"
-    fi
-  fi
-  if [[ -d "$SOURCE_DIR/resources" ]]; then
-    rsync -a "$SOURCE_DIR/resources/" "$BUILD_DIR/resources/"
-  fi
-  "$PYTHON_BIN" "$SKILL_DIR/scripts/render_index.py" "$BUILD_DIR/course.json"
-  "$PYTHON_BIN" "$DEFAULT_SKILL_DIR/scripts/course_feedback.py" "$BUILD_DIR"
-  "$PYTHON_BIN" "$SKILL_DIR/scripts/validate_package.py" "$BUILD_DIR"
-else
-  if [[ -d "$SOURCE_DIR/audio" ]]; then
-    rsync -a --include='*/' --include='*.txt' --exclude='*' "$SOURCE_DIR/audio/" "$BUILD_DIR/audio/"
-  fi
-  if [[ -d "$SOURCE_DIR/figures" ]]; then
-    rsync -a "$SOURCE_DIR/figures/" "$BUILD_DIR/figures/"
-  fi
-  if [[ -d "$SOURCE_DIR/resources" ]]; then
-    rsync -a "$SOURCE_DIR/resources/" "$BUILD_DIR/resources/"
-  fi
+if [[ -d "$SOURCE_DIR/audio" ]]; then
+  rsync -a --include='*/' --include='*.txt' --exclude='*' "$SOURCE_DIR/audio/" "$BUILD_DIR/audio/"
+fi
+if [[ -d "$SOURCE_DIR/figures" ]]; then
+  rsync -a "$SOURCE_DIR/figures/" "$BUILD_DIR/figures/"
+fi
+if [[ -d "$SOURCE_DIR/resources" ]]; then
+  rsync -a "$SOURCE_DIR/resources/" "$BUILD_DIR/resources/"
+fi
 
-  for asset_folder in fonts captions assets; do
-    if [[ -d "$SOURCE_DIR/$asset_folder" ]]; then
-      rsync -a "$SOURCE_DIR/$asset_folder/" "$BUILD_DIR/$asset_folder/"
-    fi
-  done
+for asset_folder in fonts captions assets; do
+  if [[ -d "$SOURCE_DIR/$asset_folder" ]]; then
+    rsync -a "$SOURCE_DIR/$asset_folder/" "$BUILD_DIR/$asset_folder/"
+  fi
+done
 
-  if [[ -n "${EXISTING_AUDIO_DIR:-}" ]]; then
-    rsync -a "$EXISTING_AUDIO_DIR/" "$BUILD_DIR/audio/"
-  elif [[ "${SKIP_AUDIO:-0}" != "1" ]]; then
-    # A course-owned narration hook prepares recordings with authored cue windows
-    # before ordinary slide generation. It owns forced retries for those clips.
-    if [[ -f "$SOURCE_DIR/scripts/generate_demo_narration.py" ]]; then
-      if [[ "${FORCE_AUDIO:-0}" == "1" ]]; then
-        "$PYTHON_BIN" "$SOURCE_DIR/scripts/generate_demo_narration.py" "$BUILD_DIR/course.json" --force
-      else
-        "$PYTHON_BIN" "$SOURCE_DIR/scripts/generate_demo_narration.py" "$BUILD_DIR/course.json"
-      fi
-    fi
+if [[ -n "${EXISTING_AUDIO_DIR:-}" ]]; then
+  rsync -a "$EXISTING_AUDIO_DIR/" "$BUILD_DIR/audio/"
+elif [[ "${SKIP_AUDIO:-0}" != "1" ]]; then
+  # A course-owned narration hook prepares recordings with authored cue windows
+  # before ordinary slide generation. It owns forced retries for those clips.
+  if [[ -f "$SOURCE_DIR/scripts/generate_demo_narration.py" ]]; then
     if [[ "${FORCE_AUDIO:-0}" == "1" ]]; then
-      "$PYTHON_BIN" "$SKILL_DIR/scripts/gen_audio.py" "$BUILD_DIR/course.json" --force
+      "$PYTHON_BIN" "$SOURCE_DIR/scripts/generate_demo_narration.py" "$BUILD_DIR/course.json" --force
     else
-      "$PYTHON_BIN" "$SKILL_DIR/scripts/gen_audio.py" "$BUILD_DIR/course.json"
+      "$PYTHON_BIN" "$SOURCE_DIR/scripts/generate_demo_narration.py" "$BUILD_DIR/course.json"
     fi
   fi
-
-  # Default MP3 delivery preserves paced authoring masters and explicit overrides.
-  "$PYTHON_BIN" "$SKILL_DIR/scripts/encode_delivery_audio.py" "$BUILD_DIR/course.json" --report "$BUILD_DIR.audio-delivery.json"
-
-  # Optional trusted course source generates offline learner resources directly
-  # into the staged package; rendered resource HTML is not kept in source control.
-  if [[ -f "$SOURCE_DIR/scripts/build_resources.py" ]]; then
-    "$PYTHON_BIN" "$SOURCE_DIR/scripts/build_resources.py" "$BUILD_DIR/course.json"
+  if [[ "${FORCE_AUDIO:-0}" == "1" ]]; then
+    "$PYTHON_BIN" "$SKILL_DIR/scripts/gen_audio.py" "$BUILD_DIR/course.json" --force
+  else
+    "$PYTHON_BIN" "$SKILL_DIR/scripts/gen_audio.py" "$BUILD_DIR/course.json"
   fi
+fi
 
-  COURSE_RENDERER="$("$PYTHON_BIN" - "$SOURCE_DIR/course.json" <<'PY'
+# Default MP3 delivery preserves paced authoring masters and explicit overrides.
+"$PYTHON_BIN" "$SKILL_DIR/scripts/encode_delivery_audio.py" "$BUILD_DIR/course.json" --report "$BUILD_DIR.audio-delivery.json"
+
+# Optional trusted course source generates offline learner resources directly
+# into the staged package; rendered resource HTML is not kept in source control.
+if [[ -f "$SOURCE_DIR/scripts/build_resources.py" ]]; then
+  "$PYTHON_BIN" "$SOURCE_DIR/scripts/build_resources.py" "$BUILD_DIR/course.json"
+fi
+
+COURSE_RENDERER="$("$PYTHON_BIN" - "$SOURCE_DIR/course.json" <<'PY'
 import json
 import sys
 print(json.load(open(sys.argv[1])).get("authoring_renderer") or "")
 PY
 )"
-  if [[ -n "$COURSE_RENDERER" ]]; then
-    # Course-owned renderers are trusted editable source, like build_resources.py.
-    # Keep the renderer with the staged source so later review edits reproduce it.
-    if [[ "$COURSE_RENDERER" != "$(basename "$COURSE_RENDERER")" || "$COURSE_RENDERER" != *.py || ! -f "$SOURCE_DIR/$COURSE_RENDERER" ]]; then
-      echo "authoring_renderer must name an existing Python file in the course folder." >&2
-      exit 1
-    fi
-    cp "$SOURCE_DIR/$COURSE_RENDERER" "$BUILD_DIR/$COURSE_RENDERER"
-    ACADEMY_WIZARD_SKILL_DIR="$SKILL_DIR" "$PYTHON_BIN" "$BUILD_DIR/$COURSE_RENDERER" "$BUILD_DIR/course.json" --all
-  else
-    "$PYTHON_BIN" "$SKILL_DIR/scripts/render_module.py" "$BUILD_DIR/course.json" --all
+if [[ -n "$COURSE_RENDERER" ]]; then
+  # Course-owned renderers are trusted editable source, like build_resources.py.
+  # Keep the renderer with the staged source so later review edits reproduce it.
+  if [[ "$COURSE_RENDERER" != "$(basename "$COURSE_RENDERER")" || "$COURSE_RENDERER" != *.py || ! -f "$SOURCE_DIR/$COURSE_RENDERER" ]]; then
+    echo "authoring_renderer must name an existing Python file in the course folder." >&2
+    exit 1
   fi
-  "$PYTHON_BIN" "$SKILL_DIR/scripts/render_index.py" "$BUILD_DIR/course.json"
-  "$PYTHON_BIN" "$DEFAULT_SKILL_DIR/scripts/course_feedback.py" "$BUILD_DIR"
-
-  if [[ "${SKIP_AUDIO:-0}" == "1" && -z "${EXISTING_AUDIO_DIR:-}" ]]; then
-    echo "Rendered without audio validation because SKIP_AUDIO=1 and EXISTING_AUDIO_DIR is unset."
-    echo "Build folder: $BUILD_DIR"
-    exit 0
-  fi
-
-  "$PYTHON_BIN" "$SKILL_DIR/scripts/audio_tail_report.py" "$BUILD_DIR/course.json" --fail-on-flags
-  "$PYTHON_BIN" "$SKILL_DIR/scripts/validate_package.py" "$BUILD_DIR"
+  cp "$SOURCE_DIR/$COURSE_RENDERER" "$BUILD_DIR/$COURSE_RENDERER"
+  ACADEMY_WIZARD_SKILL_DIR="$SKILL_DIR" "$PYTHON_BIN" "$BUILD_DIR/$COURSE_RENDERER" "$BUILD_DIR/course.json" --all
+else
+  "$PYTHON_BIN" "$SKILL_DIR/scripts/render_module.py" "$BUILD_DIR/course.json" --all
 fi
+"$PYTHON_BIN" "$SKILL_DIR/scripts/render_index.py" "$BUILD_DIR/course.json"
+"$PYTHON_BIN" "$DEFAULT_SKILL_DIR/scripts/course_feedback.py" "$BUILD_DIR"
+
+if [[ "${SKIP_AUDIO:-0}" == "1" && -z "${EXISTING_AUDIO_DIR:-}" ]]; then
+  echo "Rendered without audio validation because SKIP_AUDIO=1 and EXISTING_AUDIO_DIR is unset."
+  echo "Build folder: $BUILD_DIR"
+  exit 0
+fi
+
+"$PYTHON_BIN" "$SKILL_DIR/scripts/audio_tail_report.py" "$BUILD_DIR/course.json" --fail-on-flags
+"$PYTHON_BIN" "$SKILL_DIR/scripts/validate_package.py" "$BUILD_DIR"
 
 "$PYTHON_BIN" "$SKILL_DIR/scripts/zip_for_lms.py" "$BUILD_DIR" --course-json "$SOURCE_DIR/course.json"
 

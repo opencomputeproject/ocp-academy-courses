@@ -18,6 +18,8 @@ import json
 import math
 from pathlib import Path
 
+from slides_syllabus import include_home_sco, require_slides
+
 SHORT_MAX = 130
 MARKDOWN_BREAK = '\\' + '\n'  # CommonMark hard break without trailing spaces.
 
@@ -38,11 +40,11 @@ def _number(value):
     return f"{value:g}"
 
 
-def catalog_labels(source, language, unit_label):
+def catalog_labels(source, language):
     defaults = {'title': 'Title', 'short_description': 'Short Description',
                 'long_description': 'Long Description',
                 'overall_duration': 'Overall duration: {duration} minutes',
-                'unit_heading': unit_label + ' {number}: {title} — {duration} minutes.'}
+                'unit_heading': 'Module {number}: {title} — {duration} minutes.'}
     supplied = source.get('labels')
     if str(language).split('-')[0].casefold() != 'en' and not isinstance(supplied, dict):
         raise ValueError('Non-English LMS metadata needs translated lms_catalog.labels as well as translated descriptions')
@@ -64,6 +66,7 @@ def catalog_labels(source, language, unit_label):
 
 def catalog_metadata(course):
     """Use approved editorial metadata, never a subtitle or WAV-only fallback."""
+    require_slides(course)
     source = course.get('lms_catalog')
     if not isinstance(source, dict):
         raise ValueError('Missing course.json.lms_catalog; author the formal short description, overview, learner duration, and unit summaries before delivery')
@@ -80,32 +83,30 @@ def catalog_metadata(course):
     target = course.get('target_duration_minutes')
     if target is not None and abs(_minutes(target, 'target_duration_minutes') - duration) > .01:
         raise ValueError('lms_catalog.duration_minutes must match the approved target_duration_minutes; resolve editorial differences before exporting')
-    scrolling = str(course.get('style') or 'Slides').casefold() == 'scrolling'
-    key, label = ('lessons', 'Lesson') if scrolling else ('modules', 'Module')
-    units, rows = course.get(key), source.get(key)
+    units, rows = course.get('modules'), source.get('modules')
     if not isinstance(units, list) or not units:
-        raise ValueError(f'course.{key} must contain the authored units')
+        raise ValueError('course.modules must contain the authored units')
     if not isinstance(rows, list):
-        raise ValueError(f'lms_catalog.{key} must contain a duration and summary for every authored unit')
+        raise ValueError('lms_catalog.modules must contain a duration and summary for every authored unit')
     by_id = {}
     for row in rows:
         if not isinstance(row, dict) or row.get('id') is None:
-            raise ValueError(f'Every lms_catalog.{key} row needs its authored id')
+            raise ValueError('Every lms_catalog.modules row needs its authored id')
         ident = str(row['id'])
         if ident in by_id:
-            raise ValueError(f'Duplicate lms_catalog.{key} id: {ident}')
+            raise ValueError(f'Duplicate lms_catalog.modules id: {ident}')
         by_id[ident] = row
     expected = [str(unit.get('id')) for unit in units]
     if any(unit.get('id') is None for unit in units) or len(set(expected)) != len(expected):
-        raise ValueError(f'Authored {key} must have unique non-null ids')
+        raise ValueError('Authored modules must have unique non-null ids')
     if set(expected) != set(by_id):
-        raise ValueError(f'lms_catalog.{key} ids must match the authored units exactly (missing {sorted(set(expected)-set(by_id))}; unexpected {sorted(set(by_id)-set(expected))})')
+        raise ValueError(f'lms_catalog.modules ids must match the authored units exactly (missing {sorted(set(expected)-set(by_id))}; unexpected {sorted(set(by_id)-set(expected))})')
     exported = []
     for unit in units:
         row = by_id[str(unit['id'])]
-        exported.append({'id': unit['id'], 'title': _text(unit.get('title'), f'{key} title'),
-                         'duration_minutes': _minutes(row.get('duration_minutes'), f'{key} {unit["id"]} duration'),
-                         'summary': _text(row.get('summary'), f'{key} {unit["id"]} summary')})
+        exported.append({'id': unit['id'], 'title': _text(unit.get('title'), 'module title'),
+                         'duration_minutes': _minutes(row.get('duration_minutes'), f'module {unit["id"]} duration'),
+                         'summary': _text(row.get('summary'), f'module {unit["id"]} summary')})
     optional_duration = source.get('optional_duration_minutes')
     if optional_duration is not None:
         optional_duration = _minutes(optional_duration, 'lms_catalog.optional_duration_minutes')
@@ -124,8 +125,7 @@ def catalog_metadata(course):
     home = source.get('home_duration_minutes', 0)
     if home != 0 or isinstance(home, bool):
         home = _minutes(home, 'lms_catalog.home_duration_minutes')
-        from slides_syllabus import include_home_sco
-        if scrolling or not include_home_sco(course):
+        if not include_home_sco(course):
             raise ValueError('Home orientation time requires a Slides course with Course Home')
     total = home + sum(row['duration_minutes'] for row in exported if not row.get('optional'))
     if abs(total - duration) > .01:
@@ -134,7 +134,7 @@ def catalog_metadata(course):
     if note is not None:
         note = _text(note, 'lms_catalog.duration_note')
     overview = ' '.join(overview.split())
-    labels = catalog_labels(source, course.get('language') or 'en-US', label)
+    labels = catalog_labels(source, course.get('language') or 'en-US')
     overall = labels['overall_duration'].format(duration=_number(duration))
     long_md = [overview, f'**{overall}**']
     # Explicit blank paragraphs retain the authored spacing in LMS rich-text fields.
@@ -153,7 +153,7 @@ def catalog_metadata(course):
               'language': course.get('language') or 'en-US', 'title': title,
               'short_description': short, 'short_description_characters': len(short),
               'overview': overview, 'duration_minutes': duration,
-              'duration_basis': 'estimated_learner_time', key: exported,
+              'duration_basis': 'estimated_learner_time', 'modules': exported,
               'long_description': '\n\n'.join(long_md),
               'long_description_html': '\n'.join(long_html)}
     if home:

@@ -4,7 +4,7 @@ This directory contains the Codex skill used to build and maintain the course so
 
 ## AcademyWizard
 
-`skills/academy-wizard` is the OCP Academy SCORM course authoring and rendering skill. It supports both `Slides` and `Scrolling` course sources and includes:
+`skills/academy-wizard` is the OCP Academy SCORM course authoring and rendering skill. It supports only `Slides` and SCORM 1.2 and includes:
 
 - the `SKILL.md` workflow playbook
 - course schema and writing/design references
@@ -19,6 +19,4 @@ Install it into Codex with:
 
 The course build script can also use it directly from this repository without installation.
 
-## Course styles
-
-AcademyWizard's `Slides` style is the narrated slide-by-slide format. Its `Scrolling` style is the lesson-based format with a persistent table of contents, vertical flow, Continue gates, and block interactions. See [Course styles](../docs/course-styles.md) for the complete source and output contract.
+See [Course format](../docs/course-styles.md) for the source structure and the single-SCO and multi-SCO options.

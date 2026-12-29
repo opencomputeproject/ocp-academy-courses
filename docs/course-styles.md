@@ -1,52 +1,34 @@
-# OCP Academy course styles
+# OCP Academy course format
 
-AcademyWizard supports two course formats through the top-level `style` property in `course.json`. Use the format that matches the intended learner experience; style is a structural choice, not merely a theme.
+AcademyWizard supports narrated Slides and SCORM 1.2 only. Declare these fields in a new `course.json`:
+
+```json
+{
+  "style": "Slides",
+  "scorm": {"version": "1.2", "organization": "multi-sco"},
+  "modules": [{"id": 1, "title": "Introduction", "slides": []}]
+}
+```
+
+Older sources may omit the style, version or organization and receive these defaults. An incompatible value stops the build before staging or narration. Do not change a version label to convert a package.
 
 ## Slides
 
-`"style": "Slides"` is the original AcademyWizard format and remains the default when the property is absent.
+- Author modules and their slides in order. Learners move backward and forward one slide at a time.
+- Keep narration scripts, figures, teaching animations and imported recordings with the editable course source. Preserve WebVTT tracks for offline captions.
+- Keep generated HTML, runtime scripts, manifests and ZIPs out of source control.
 
-- Content is organized as `modules[].slides[]`.
-- Learners move backward and forward one slide at a time.
-- Narration scripts and generated audio normally drive slide timing.
-- Figures and code-generated teaching animations live alongside the editable source.
-- The SCORM manifest exposes the course launcher and modules as separate SCOs.
+## Tracking
 
-Slides is appropriate when narration, paced visual explanation, and slide-level completion are central to the course.
+- **Multi-SCO** normally tracks Course Home first, then one SCO per module. Five content modules produce six syllabus entries. Omitting Home requires an explicit Home-specific approval.
+- **Single-SCO** uses one tracked `launch.html` session to host the same pages. Set `scorm.organization` to `single-sco` only when approved.
 
-## Scrolling
-
-`"style": "Scrolling"` is a lesson-based, single-SCO course format.
-
-- Content is organized as `lessons[].blocks[]`.
-- A persistent left table of contents exposes lessons and completion state.
-- Learners scroll through each lesson and pass Continue gates or completed-lesson links at authored milestones.
-- Blocks may include rich text, images, video, quotes, accordions, process cards, flip cards, labeled graphics, knowledge checks, dividers, and other authored interactions.
-- Narration is not required. Videos may carry `.vtt` caption tracks, which the renderer retains and makes available both from local files and in an LMS.
-- Course-owned binary resources live below `resources/images/`, `resources/videos/`, `resources/captions/`, `resources/documents/`, and `resources/fonts/` as needed.
-
-Each Scrolling `course.json` builds one standalone SCORM zip. When several packages form a sequence, keep their source folders under a shared series folder and manage sequence in the LMS learning plan.
-
-## Scrolling authoring rules
-
-The readable source must fully describe the intended learner experience, including:
-
-- content order, wording, inline emphasis, links, and attachment behavior
-- lesson widths, section backgrounds, margins, typography, colors, and responsive layout
-- entrance, scrolling, card, quiz-feedback, and lesson-transition motion
-- Continue gates, completion rules, table-of-contents state, and progress indicator
-- interaction-specific dimensions, ordering, controls, hover states, and selected states
-- designated icons and control art instead of invented approximations
-- video poster frames, player controls, playback-speed options, captions, and subtitle resources
-
-Authoring values belong in `course.json` or course-owned resources so future builds reproduce the course without one-off edits to generated HTML. Generated `index.html`, `imsmanifest.xml`, runtime scripts, and SCORM zips remain build output.
+Preserve the source organization and Home setting when rebuilding or translating. See [SCORM 1.2 packaging](../skills/academy-wizard/references/scorm_packaging.md) for tracking, validation and compatibility requirements.
 
 ## Building
-
-Use the same repository helper for either style:
 
 ```bash
 ./scripts/build-course.sh <course-folder-or-nested-path>
 ```
 
-The helper reads `style`, selects the correct render path, validates the result, and creates an LMS-ready zip under `build/`. Slides builds require narration audio unless existing audio is supplied or local rendering explicitly skips audio. Scrolling builds copy retained resources and do not require a narration service.
+The helper validates the package and creates a manifest-only LMS ZIP under `build/`. Supply existing narration with `EXISTING_AUDIO_DIR` to reuse approved audio. For a render-only preview without audio validation or a ZIP, set `SKIP_AUDIO=1` and leave `EXISTING_AUDIO_DIR` unset.

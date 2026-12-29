@@ -4,23 +4,13 @@ import json
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-IMS = "http://www.imsproject.org/xsd/imscp_rootv1p1p2"
-ADL = "http://www.adlnet.org/xsd/adlcp_rootv1p2"
+from slides_syllabus import ADL, IMS, is_multi_sco_slides
+
 ASSETS = Path(__file__).resolve().parent.parent / "assets"
 
 
 def enabled(course):
-    config = course.get("scorm") or {}
-    version = config.get("version", "1.2")
-    mode = config.get("organization", "multi-sco")
-    if version != "1.2":
-        raise ValueError("Only SCORM 1.2 is implemented; do not relabel a 1.2 runtime as 2004")
-    if mode not in ("multi-sco", "single-sco"):
-        raise ValueError("scorm.organization must be multi-sco or single-sco")
-    active = mode == "single-sco"
-    if active and str(course.get("style", "Slides")).lower() != "slides":
-        raise ValueError("The Slides single-SCO shell is not the Scrolling renderer")
-    return active
+    return not is_multi_sco_slides(course)
 
 
 def configuration(course):

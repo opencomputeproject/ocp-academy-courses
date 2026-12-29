@@ -6,7 +6,8 @@ from unittest.mock import patch
 
 from gen_audio import iter_module_slides, pick_elevenlabs_speed
 from render_module import fill_missing_transcripts, render_content_diagram, render_course_overview, render_module
-from render_scrolling import render_scrolling_course
+from render_index import render_index_html, render_manifest
+from audio_delivery_defaults import apply_delivery_defaults
 
 
 class SlidesPortabilityTests(unittest.TestCase):
@@ -79,12 +80,21 @@ class SlidesPortabilityTests(unittest.TestCase):
         self.assertIn("if (inLMS) SCORM.setSuspendData(data)",result)
         self.assertLess(result.index("restoreQuizState();"),result.index("let requested = 1;"))
 
-    def test_scrolling_still_renders_without_slides_glossary_gate(self):
-        course={'style':'Scrolling','course_title':'Reading course','course_slug':'reading',
-                'lessons':[{'id':1,'title':'Introduction','slug':'intro','blocks':[{'type':'text','body_html':'<p>Read this lesson.</p>'}]}]}
-        result=render_scrolling_course(course)
-        self.assertIn('Read this lesson.',result)
-        self.assertNotIn('id="transcriptBtn"',result)
+    def test_unsupported_formats_fail_before_rendering_or_audio_defaults(self):
+        for fields, message in [
+            ({'style': 'Scrolling'}, 'Only Slides'),
+            ({'style': 'Other'}, 'Only Slides'),
+            ({'lessons': []}, 'Only Slides'),
+            ({'scorm': {'version': '2004'}}, 'Only SCORM 1.2'),
+            ({'scorm': {'version': None}}, 'Only SCORM 1.2'),
+        ]:
+            for fn, args in [(render_index_html, ()), (render_manifest, (Path('.'),)),
+                             (render_module, (0,)), (apply_delivery_defaults, ())]:
+                with self.subTest(fields=fields, fn=fn.__name__):
+                    course = dict(fields, modules=[])
+                    with self.assertRaisesRegex(ValueError, message):
+                        fn(course, *args)
+                    self.assertNotIn('narration', course)
 
 
 if __name__=='__main__':
