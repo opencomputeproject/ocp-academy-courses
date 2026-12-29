@@ -12,11 +12,11 @@ The videos play alongside narration, not as additional learner time. Keep `sync_
 
 ## Setup and rebuild
 
-Run the following from this `animations/` directory. Use Python 3.9 or newer and Node.js 18 or newer. The lockfile pins Playwright 1.61.1, the authoring version used for these assets. Install an FFmpeg build with `libx264` and put it on `PATH`, or set `FFMPEG_BIN` to its executable. The original build used FFmpeg 4.4. Do not rely on the limited FFmpeg bundled with browser-test tools.
+Run the following from this `animations/` directory. Use Python 3.9 or newer and Node.js 18 or newer. The `playwright` import aliases `playwright-core` 1.61.1 to preserve the original Chromium version. Install an FFmpeg build with `libx264` and put it on `PATH`, or set `FFMPEG_BIN` to its executable. The original build used FFmpeg 4.4. Do not rely on the limited FFmpeg bundled with browser-test tools.
 
 ```sh
 npm ci
-npx playwright install chromium
+node node_modules/playwright/cli.js install chromium
 python3 build_video_sources.py
 
 for stem in video_m1s6_fixed_floating video_m2s3_datum_interfaces video_m3s6_evidence_debrief; do

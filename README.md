@@ -206,6 +206,22 @@ ${CODEX_HOME:-$HOME/.codex}/skills/academy-wizard
 
 Restart Codex or start a new Codex session after installing so the skill list refreshes.
 
+For posters, browser checks, or animation recording, install the dependencies
+in the skill copy you will use. From the repository root:
+
+```bash
+skill=skills/academy-wizard
+# For the installed copy instead: skill="${CODEX_HOME:-$HOME/.codex}/skills/academy-wizard"
+npm ci --prefix "$skill"
+node "$skill/scripts/test_authoring_dependencies.mjs"
+node "$skill/node_modules/playwright/cli.js" install chromium
+```
+
+The `playwright` import maps to the pinned `playwright-core` browser API.
+Use its local CLI so the browser revision matches the lockfile. Run `npm ci`
+in each course tool folder you use. The dependency check also accepts those
+folders as arguments.
+
 To use the skill interactively, ask Codex for AcademyWizard work, for example:
 
 ```text

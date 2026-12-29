@@ -5,7 +5,7 @@ Five deterministic vector sequences follow the measured narration in
 plans are in `../../video_source/storyboards/`. The finished videos and posters
 are in `../../figures/`.
 
-Install Node dependencies from the course root with `npm install`, install
+Install Node dependencies from the course root with `npm ci`, install
 `requirements-media.txt` in a Python environment, and put FFmpeg with libx264
 on PATH (or set `FFMPEG_BIN`). `SHARP_MODULE` can select a different Sharp path.
 

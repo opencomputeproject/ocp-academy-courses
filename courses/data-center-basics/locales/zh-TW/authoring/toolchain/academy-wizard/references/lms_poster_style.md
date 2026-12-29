@@ -51,7 +51,7 @@ From the repository root, install the pinned renderer dependency once:
 
 ```sh
 npm ci --prefix skills/academy-wizard
-npx --prefix skills/academy-wizard playwright install chromium
+node skills/academy-wizard/node_modules/playwright/cli.js install chromium
 ```
 
 Rebuild every catalog poster, including nested series, excluding locale folders:

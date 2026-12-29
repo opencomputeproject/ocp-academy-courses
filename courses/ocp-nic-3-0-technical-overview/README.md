@@ -69,10 +69,10 @@ and scene anchors. Each animation folder contains its final `master.json`.
 The legacy Swift power-state source and MP4 are retained for history only;
 the course no longer references that loop.
 
-Install the course-local Node dependencies once:
+Install the course-local dependencies with Node.js 20.11 or newer:
 
 ```bash
-npm install --prefix courses/ocp-nic-3-0-technical-overview/animations
+npm ci --prefix courses/ocp-nic-3-0-technical-overview/animations
 ```
 
 For a working course folder containing the scripts, figures, WAVs, and seven
