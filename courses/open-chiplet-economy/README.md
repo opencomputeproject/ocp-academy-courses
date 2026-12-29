@@ -66,7 +66,8 @@ Primary OCP contribution and 2026 Summit references remain attached to the
 relevant slides. Research PDFs and raw transcript-service responses are working
 materials outside the source repository.
 
-Install media-authoring dependencies with `npm install` and
+Install media-authoring dependencies with `npm ci` (Node.js 20.11+),
+`node node_modules/playwright/cli.js install chromium`, and
 `python3 -m pip install -r requirements-media.txt` from this course folder.
 FFmpeg with libx264 is required to encode changed videos. The checked-in videos
 can be used directly for normal course builds. See

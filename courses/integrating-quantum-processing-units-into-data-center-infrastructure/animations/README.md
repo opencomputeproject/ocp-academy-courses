@@ -11,15 +11,16 @@
 
 ## Reproduce
 
-Use Node.js with Sharp installed and a full ffmpeg build with `libvpx-vp9`. From the course folder:
+Use Node.js 20.9 or newer and a full ffmpeg build with `libvpx-vp9`. From the course folder:
 
 ```bash
+npm ci --prefix animations
 node animations/render_teaching_videos.cjs --states-only
 # Run the shared arrow checker and review the updated SVG states before encoding.
 node animations/render_teaching_videos.cjs
 ```
 
-Set `FFMPEG_BIN` when ffmpeg is not on `PATH`. Pass one or more scene names to render only those assets, for example `node animations/render_teaching_videos.cjs critical site`. Sharp can be installed in a parent Node project or exposed through `NODE_PATH`.
+Set `FFMPEG_BIN` when ffmpeg is not on `PATH`. Pass one or more scene names to render only those assets, for example `node animations/render_teaching_videos.cjs critical site`.
 
 Each source timeline is sampled once into lossless 1920x1080 PNG frames and encoded as lossless VP9 with 4:4:4 chroma, 15 fps, 150 frames, and no audio. Duration is exactly ten seconds. All scenes finish and hold their ending before the course player restarts the loop. The poster samples 9.9 seconds at 960x540. Narration synchronization is not enabled.
 

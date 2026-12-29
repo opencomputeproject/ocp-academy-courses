@@ -25,10 +25,10 @@ python -m pip install Pillow imageio-ffmpeg
 python courses/ocp-solid-state-transformers/animations/build_teaching_animations.py
 ```
 
-Module 3 also animates the recommended fault-support and overload windows, using the corrected `lvdc_output_envelope.svg` as its source. The two time scales are schematic, not a prescribed waveform. Regenerate this 1920×1080 animation with Node.js, Sharp, and ffmpeg:
+Module 3 also animates the recommended fault-support and overload windows, using the corrected `lvdc_output_envelope.svg` as its source. The two time scales are schematic, not a prescribed waveform. Regenerate this 1920×1080 animation with Node.js 20.9 or newer, Sharp, and ffmpeg:
 
 ```bash
-npm install --no-save --package-lock=false sharp
+npm ci --prefix courses/ocp-solid-state-transformers/animations
 node courses/ocp-solid-state-transformers/animations/build_output_windows.mjs
 ```
 

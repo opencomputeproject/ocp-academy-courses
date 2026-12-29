@@ -47,11 +47,11 @@ Prefer the course's existing vector mark or supplied official program logo. Keep
 
 ## Build and check
 
-From the repository root, install the pinned renderer dependency once:
+The `playwright` import aliases `playwright-core` so existing renderers use the browser API without the test runner. Use the installed CLI to keep Chromium matched to the lockfile. From the repository root:
 
 ```sh
 npm ci --prefix skills/academy-wizard
-npx --prefix skills/academy-wizard playwright install chromium
+node skills/academy-wizard/node_modules/playwright/cli.js install chromium
 ```
 
 Rebuild every catalog poster, including nested series, excluding locale folders:

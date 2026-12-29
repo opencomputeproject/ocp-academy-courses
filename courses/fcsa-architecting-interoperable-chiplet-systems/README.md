@@ -60,9 +60,10 @@ FCSA requirements. Research PDFs and raw working transcripts are maintained
 outside the source repository.
 
 All five silent teaching videos follow measured narration timing through pause,
-seek, replay, and speed changes, then hold the final frame. Install `npm install`
+seek, replay, and speed changes, then hold the final frame. Run `npm ci` (Node.js 20.9+)
 and `python3 -m pip install -r requirements-media.txt` from the course folder to
-edit their sources. Encoding requires FFmpeg with libx264. Normal builds use the
+edit their sources. For browser tools, run `node node_modules/playwright/cli.js install chromium`.
+Encoding requires FFmpeg with libx264. Normal builds use the
 checked-in videos directly.
 
 Source QA and full package validation verified the repository build. The workbook
