@@ -44,7 +44,7 @@ without reviewing its compatibility requirements.
 
 New authoring declares the MP3 settings above before adding narrated slides;
 this distinguishes a new course from ambiguous older WAV-only sources.
-Keep original-video soundtracks, Scrolling courses without narration, model,
+Keep original-video soundtracks, model,
 voice, pacing, SCORM organization, and explicit non-WAV codec overrides unchanged.
 
 ## Encode and validate

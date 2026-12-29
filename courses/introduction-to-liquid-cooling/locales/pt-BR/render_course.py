@@ -24,7 +24,7 @@ render_module.load_styles = course_styles
 
 # Reuse the original presenter and frames. Display timed translations of
 # diagram labels with the selected caption language, including on file URLs.
-from render_scrolling import hydrate_caption_cues
+from video_player import hydrate_caption_cues
 course = hydrate_caption_cues(course, source.parent)
 for index, module in enumerate(course['modules']):
     video = next(slide['figure'] for slide in module['slides']

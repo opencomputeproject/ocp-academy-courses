@@ -31,8 +31,8 @@ from motion_intro import (
     motion_intro_script,
     render_motion_intro,
 )
-from render_scrolling import hydrate_caption_cues, is_scrolling, render_scrolling_course
-from video_player import academy_video_html, scrolling_video_icon
+from slides_syllabus import require_slides
+from video_player import academy_video_html, hydrate_caption_cues, video_icon
 import single_sco
 import legacy_multi_sco
 
@@ -426,7 +426,7 @@ def _figure_html(fig: dict | None, course: dict | None = None) -> str:
             '<button type="button" class="figure-video-control" data-video-captions '
             f'aria-pressed="true" aria-label="{esc(ui(course, "hide_captions", "Hide captions"))}" '
             f'title="{esc(ui(course, "hide_captions", "Hide captions"))}">'
-            f'{scrolling_video_icon("captions")}</button>'
+            f'{video_icon("captions")}</button>'
         ) if caption_tracks else ""
         attr_bits = [
             f'class="figure-video"',
@@ -984,6 +984,7 @@ from branded_text import visible_trademarks
 @visible_trademarks
 def render_module(course: dict, module_index: int) -> str:
     """Return full HTML string for moduleN.html."""
+    require_slides(course)
     legacy_profile = legacy_multi_sco.enabled(course)
     module = course["modules"][module_index]
     direct_navigation = (course.get('scorm') or {}).get('navigation') == 'direct'
@@ -1861,14 +1862,12 @@ def main():
     args = p.parse_args()
 
     course = json.loads(args.course_json.read_text())
+    try:
+        require_slides(course)
+    except ValueError as exc:
+        p.error(str(exc))
     out_dir = args.course_json.resolve().parent
     course = hydrate_caption_cues(course, out_dir)
-
-    if is_scrolling(course):
-        out_path = args.out or (out_dir / "index.html")
-        out_path.write_text(render_scrolling_course(course), encoding="utf-8")
-        print(f"wrote {out_path} (Scrolling single-SCO course)")
-        return
 
     if args.all:
         fill_missing_transcripts(course, out_dir)

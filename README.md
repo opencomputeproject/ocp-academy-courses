@@ -76,18 +76,11 @@ node skills/academy-wizard/scripts/render_lms_posters.mjs --repo-root . --check
 
 Full-size and reduced previews, a gallery and measured QA results are written to ignored `build/poster-qa/`. Previous per-course poster build scripts delegate to the shared renderer.
 
-## Course styles
+## Course format
 
-AcademyWizard supports two explicit values for the top-level `style` property in `course.json`:
+AcademyWizard builds narrated **Slides** courses for **SCORM 1.2** only. Author content in `modules[].slides[]` in `course.json`. Multi-SCO courses normally track Course Home and each module separately. Approved single-SCO courses track one activity for the whole course.
 
-| Style | Learner experience | Source shape | Typical media |
-|---|---|---|---|
-| `Slides` | Narrated, previous/next slide navigation | `modules[].slides[]` | Narration scripts, generated audio, figures, and teaching animations |
-| `Scrolling` | Lesson table of contents, vertical content, Continue gates, and in-page interactions | `lessons[].blocks[]` | Images, videos, captions, documents, and course-specific interaction settings |
-
-`Slides` remains the default when `style` is omitted. `Scrolling` courses are emitted as one standalone SCORM course per `course.json`; a multi-course learning sequence is assembled in the LMS rather than combined into one package.
-
-See [Course styles](docs/course-styles.md) for the authoring and fidelity contract.
+See [Course format](docs/course-styles.md) for source and packaging requirements.
 
 ## Repository layout
 
@@ -225,12 +218,12 @@ folders as arguments.
 To use the skill interactively, ask Codex for AcademyWizard work, for example:
 
 ```text
-Use AcademyWizard to build a Scrolling course from the course source in this repository.
+Use AcademyWizard to build a SCORM 1.2 Slides course from the source in this repository.
 ```
 
 ## Build a course
 
-The build uses the bundled AcademyWizard skill by default and selects the Slides or Scrolling pipeline from `course.json`.
+The build uses the bundled AcademyWizard skill by default and checks the course format before staging files or generating audio.
 
 To build a narrated Slides course:
 
@@ -312,7 +305,7 @@ EXISTING_AUDIO_DIR=/path/to/audio ./scripts/build-course.sh intro-to-ocp
 ```
 
 This writes `build/intro-to-ocp/` and `build/intro-to-ocp.zip`. The four former
-Scrolling courses and their translated editions are retired from the active
+courses and their translated editions are retired from the active
 tree and remain in Git history. See the course README for migration notes.
 Seven translated editions of the consolidated Slides course are now available
 under `courses/intro-to-ocp/locales/`, as listed in the translation matrix above.
@@ -342,15 +335,14 @@ Use pull requests for course improvements.
 
 - For new course or series contributions, please give a heads-up to the [OCP Academy](mailto:ocp-academy@opencompute.org) team at the OCP Foundation with an email and submission [here](https://forms.gle/xEMpXQf2F8Kthpc28). New submissions must align to the contributions and project areas of the OCP Community.
 - Edit slide text, quiz content, figures, and structure in `course.json`.
-- For Slides courses, edit narration in `courses/<course-path>/audio/moduleN/slide_*.txt`.
-- Store translated course sources in `courses/<course-path>/locales/<BCP-47 tag>/`; Slides locales are self-contained, while Scrolling locales overlay language-specific resources on the canonical course.
+- Edit narration in `courses/<course-path>/audio/moduleN/slide_*.txt`.
+- Store self-contained translations in `courses/<course-path>/locales/<BCP-47 tag>/`.
 - When committing a translated course source, run
   `python skills/academy-wizard/scripts/update_translation_catalog.py` to refresh
   the root README translation table.
-- For Scrolling courses, retain learner media under `resources/` and preserve source-specific interaction, typography, spacing, motion, control-art, and caption metadata in `course.json`.
 - Do not commit generated `.wav`, `module*.html`, `index.html`, `imsmanifest.xml`, or `.zip` files.
 - Run the build script before opening a PR when possible.
 
-The build renders the selected style, validates the package, and creates a strict LMS zip. Slides builds also regenerate audio from checked-in narration scripts unless existing audio or `SKIP_AUDIO=1` is supplied.
+The build renders the slides, validates the package, and creates a strict LMS zip. Builds also regenerate audio from checked-in narration scripts unless existing audio or `SKIP_AUDIO=1` is supplied.
 
 A Slides course may provide `scripts/build_resources.py` for offline learner resources. The build runs this trusted, course-owned source after staging media/audio, passing the staged `course.json` path. The helper writes resources beneath that build directory; it must not modify the source checkout. Declare generated resource pages and their dependencies in `course.json` so the manifest and strict ZIP include them.

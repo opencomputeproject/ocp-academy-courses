@@ -1,11 +1,27 @@
 """Keep Course Home and content-module syllabus counts explicit and consistent."""
 import re
 
-ADL='http://www.adlnet.org/xsd/adlcp_rootv1p2'
+IMS = 'http://www.imsproject.org/xsd/imscp_rootv1p1p2'
+ADL = 'http://www.adlnet.org/xsd/adlcp_rootv1p2'
+
+
+def require_slides(course):
+    """Enforce the authoring contract before rendering, synthesis or packaging."""
+    if (not isinstance(course, dict)
+            or str(course.get('style', 'Slides')).strip().casefold() != 'slides'
+            or 'lessons' in course or 'scrolling' in course):
+        raise ValueError('Only Slides courses with modules and slides are supported')
+    config = course.get('scorm', {})
+    if not isinstance(config, dict) or config.get('version', '1.2') != '1.2':
+        raise ValueError('Only SCORM 1.2 is supported')
+    if config.get('organization', 'multi-sco') not in ('multi-sco', 'single-sco'):
+        raise ValueError('scorm.organization must be multi-sco or single-sco')
+
 
 def is_multi_sco_slides(course):
-    return (str(course.get('style') or 'Slides').casefold()=='slides'
-            and (course.get('scorm') or {}).get('organization','multi-sco')=='multi-sco')
+    require_slides(course)
+    return course.get('scorm', {}).get('organization', 'multi-sco') == 'multi-sco'
+
 
 def include_home_sco(course):
     """Home is tracked by default; counts alone cannot authorize its removal."""
@@ -30,11 +46,21 @@ def expected_syllabus_hrefs(course):
         if declared!=len(hrefs):raise ValueError(f'scorm.expected_sco_count is {declared}, but Course Home plus the authored content modules requires {len(hrefs)} syllabus SCOs. Content-module count and total syllabus count are different.')
     return hrefs
 
-def validate(course,tree,root=None):
-    if not course or not is_multi_sco_slides(course):return []
-    try:expected=expected_syllabus_hrefs(course)
-    except ValueError as exc:return [str(exc)]
-    manifest=tree.getroot();namespace=manifest.tag.split('}')[0].lstrip('{');q=lambda name:f'{{{namespace}}}{name}'
+def validate(course, tree, root=None):
+    """Check the SCORM version even for single-SCO and runtime-only folders."""
+    def q(name):
+        return f'{{{IMS}}}{name}'
+
+    manifest = tree.getroot()
+    if (manifest.tag != q('manifest')
+            or manifest.findtext(f"{q('metadata')}/{q('schemaversion')}") != '1.2'):
+        return ['Expected a SCORM 1.2 manifest']
+    try:
+        if not course or not is_multi_sco_slides(course):
+            return []
+        expected = expected_syllabus_hrefs(course)
+    except ValueError as exc:
+        return [str(exc)]
     resources={e.get('identifier'):e for e in manifest.iter(q('resource'))}
     org=manifest.find(f"{q('organizations')}/{q('organization')}")
     if org is None:return ['Slides manifest has no syllabus organization']

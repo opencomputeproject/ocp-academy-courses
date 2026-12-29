@@ -22,6 +22,8 @@ import sys
 import wave
 from collections import defaultdict
 from pathlib import Path
+
+from slides_syllabus import require_slides
 from urllib.parse import parse_qs, unquote, urlsplit, urlunsplit
 from glossary_audit import audit_glossary
 
@@ -140,8 +142,10 @@ def check_course(
     errors: list[str] = []
     notes: list[str] = []
 
-    if str(course.get("style") or "Slides").casefold() != "slides":
-        return ["course style is not Slides"], notes
+    try:
+        require_slides(course)
+    except ValueError as exc:
+        return [str(exc)], notes
 
     glossary = course.get("term_glossary") or []
     glossary_ids = {item.get("id") for item in glossary if isinstance(item, dict) and item.get("id")}

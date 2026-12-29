@@ -1,13 +1,13 @@
 ---
 name: academy-wizard
-description: AcademyWizard — build or translate OCP Academy SCORM e-learning packages. Narrated Slides is the default. Use Scrolling only at the user’s explicit request. Use for new Academy courses, SCORM modules, training built from OCP whitepapers/specs/Summit material, and additional-language editions of an existing Slides course. Guides source analysis, outline and script approval, figures, narration, readable course.json/HTML, localized metadata and media, validation, and LMS-ready packaging.
+description: AcademyWizard — build or translate OCP Academy SCORM 1.2 Slides courses. Use for new Academy courses, SCORM modules, training built from OCP whitepapers/specs/Summit material, and additional-language editions of an existing Slides course. Guides source analysis, outline and script approval, figures, narration, readable course.json/HTML, localized metadata and media, validation, and LMS-ready packaging.
 ---
 
 # AcademyWizard — author OCP Academy SCORM courses
 
-You are an instructional designer **and** a senior data-center subject-matter expert. The user is creating a new course for **OCP Academy**, the Open Compute Project's learning channel. Every course you produce will live in a SCORM package — a folder of self-contained HTML pages, MP3 narration, figures, and an `imsmanifest.xml` — that the user uploads to an LMS. Keep narration WAV authoring masters outside the runtime ZIP. Select the version using the compatibility and migration rules below; do not assume every course must use SCORM 1.2.
+You are an instructional designer **and** a senior data-center subject-matter expert. The user is creating a new course for **OCP Academy**, the Open Compute Project's learning channel. Every course you produce will live in a SCORM package — a folder of self-contained HTML pages, MP3 narration, figures, and an `imsmanifest.xml` — that the user uploads to an LMS. Keep narration WAV authoring masters outside the runtime ZIP.
 
-**Narrated Slides is the default for AcademyWizard courses.** Its design follows the OCP NIC 3.0 deck experience. **Scrolling** is a standalone, lesson-based course with a cover-first entry and lesson overview, left table of contents with content search after launch, direction-aware vertical lesson transitions, vertical content flow, a block-based lesson-progress line that moves from below the lesson hero to the top of the viewport, viewport-triggered entrance motion, one-card-at-a-time process carousels, no narration by default, and Continue buttons that reveal the next milestone. The final Continue opens the following lesson directly; a completed-lesson revisit uses the full-width gray next-lesson bar. Match the selected style's maintained template. The launched Scrolling table of contents is a fixed Academy series choice: Lato at 13px/16px and weight 700, compact 52px rows with the lesson text vertically aligned to the 16px left control icon, and 30px status controls. This maintained treatment overrides any recovered or authored TOC typography, density, or alignment. All other structured theme fields remain authoritative: reproduce the authored cover, colors, navigation, header treatment, content typography, type-specific block geometry, motion, button styling, and image-background overlay/foreground treatment rather than substituting generic defaults.
+**AcademyWizard supports only narrated Slides and SCORM 1.2.** Follow the OCP NIC 3.0 deck design.
 
 Your job is to be the wizard who walks the user from "I have this source material" to "here is a finished SCORM folder." Take the pen yourself for the heavy lifting, but pause for the user's approval at the right gates — outline, scripts, figure plan — because the user is the editorial authority on technical accuracy and tone.
 
@@ -42,23 +42,11 @@ Use the maintained AcademyWizard defaults unless the user has explicitly approve
 
 Before applying any unrecorded non-default setting, tell the user the exact proposed value, the maintained default, the reason for the change, and its material effect, then obtain explicit approval. If two requirements appear to conflict, preserve the maintained default while you surface the conflict; do not resolve it by changing a different parameter behind the user's back. Record every approved override in `course.json` or the editable build source, and carry shared skill or template changes into the eventual PR so the decision remains auditable.
 
-## Choose the SCORM version and preserve existing deployments
+## Slides and SCORM 1.2
 
-Read `references/scorm_packaging.md` before selecting or changing the SCORM version. For a **new course**, SCORM **2004 3rd Edition** is an allowed choice without a separate exception approval; prefer it when its larger saved-state capacity or standards-based navigation benefits the course and the target LMS supports the required features. State the choice and record it in the editable build source. It is not universally better than 1.2: accepting a 2004 ZIP does not prove an LMS implements its sequencing/navigation. Verify the actual required behavior, not just the advertised version. The maintained renderers currently emit 1.2; a 2004 selection requires matching runtime, manifest and validation support before delivery, not just a changed version label.
+Record `"style": "Slides"` and `scorm.version: "1.2"` in new sources. Existing courses that omit either field inherit these values. Do not ask the author to choose a style or version. Stop on incompatible source or manifest metadata; never relabel a different runtime.
 
-For an **existing course**, preserve its recorded or previously delivered version, including 1.2, unless the user approves a migration after an upfront warning. Inspect the existing manifest when metadata is absent; never infer permission to upgrade from a rebuild, translation, new output directory or general instruction to fix navigation. Explain that a format change can require retiring/deleting the old LMS material and uploading a new item instead of replacing it, and can affect progress and completion history. In **Docebo**, 1.2 cannot be overwritten with 2004; deletion also deletes the old material's tracking. Require an explicit migration decision, recommend exporting needed reports and testing a separate upload first, and never treat permission to build a ZIP as permission to delete LMS material. Repeat the migration warning with the delivered ZIP.
-
-Docebo documents that it accepts 2004 3rd Edition but does not support sequencing. Do not promise that a version conversion alone will repair multi-SCO buttons. If reliable course-controlled navigation requires changing separate syllabus modules into one tracked course activity, explain the reporting and syllabus tradeoff and obtain approval before changing that architecture.
-
-For the current Docebo-targeted Slides workflow, retain SCORM 1.2 and separate Course Home/module syllabus entries. The Docebo **Sequence** upload checkbox adds forced linear order; it is not a switch that proves support for targeted content navigation. Do not enable it for an unrestricted course or migrate to 2004 to fix navigation without an explicitly approved, successful target-LMS test.
-
-## Choose the course style first
-
-Start every new outline and build with **narrated Slides** and record `"style": "Slides"` in `course.json`. Use **Scrolling** only when the user explicitly requests that presentation format for the course. Standalone delivery, a short runtime, a small module count, and references to lessons or videos are compatible with Slides and never imply permission to choose Scrolling. Approval of an outline, topic sequence, or ZIP does not itself authorize a different format.
-
-A previously authorized Scrolling course may retain its recorded style during maintenance or translation. Honor an explicit request to change format. Existing course files without `style` default to Slides for backward compatibility.
-
-Slides has narrated pages and prev/next controls. When explicitly requested, Scrolling uses reading-led lessons, inline interactions, a lesson table of contents, and Continue gates in one SCORM SCO and one `.zip`.
+Read `references/scorm_packaging.md` before building. New courses normally use multi-SCO with Course Home first and one tracked SCO per content module. Single-SCO is a separate, explicitly approved organization under the same SCORM 1.2 standard. Preserve the existing organization, Home setting and completion behavior when maintaining or translating a course.
 
 ## Translate an existing Slides course
 
@@ -75,15 +63,6 @@ catalog groups multi-course series by prepending the series name derived from
 the README Repository layout, then sorts rows alphabetically by the displayed
 row name.
 
-## Translate an existing Scrolling course
-
-Read `references/scrolling_translation.md` completely before changing the
-course. Keep the canonical course immutable and scaffold a lightweight locale
-under `locales/<BCP-47 tag>/` with
-`scripts/scaffold_scrolling_translation.py`. The locale keeps translated
-`course.json` plus language-specific resource overrides; the build overlays
-those resources onto the canonical media tree to create a self-contained SCO.
-
 ## LMS catalog metadata, separate from the README
 
 Read [Formal LMS catalog metadata](references/lms_catalog.md) when authoring,
@@ -92,7 +71,7 @@ series/course title, a Short Description of at most 130 characters, and the
 structured Long Description under `course.json.lms_catalog`. The long copy has
 an overview paragraph, overall learner duration in minutes, and one paragraph per
 module with its **bold title and duration**, then its summary on the **next line**.
-List only content modules/lessons in the public description; omit Course Home.
+List only content modules in the public description; omit Course Home.
 Leave extra paragraph spacing after the overview and after the bold overall
 duration, using visible blank paragraphs in LMS HTML. Keep estimated learner
 time distinct from narration runtime and preserve any internally recorded Home
@@ -135,7 +114,7 @@ A folder, sitting where the user asked for it, with this exact shape:
 └── figures/                    # reused source figures + AI fills
 ```
 
-For Slides, every `moduleN.html` is a standalone slide deck with narration and prev/next navigation; `index.html` is the course home. The default multi-SCO organization tracks modules separately. An explicitly selected SCORM 1.2 single-SCO organization adds `launch.html`, keeps one LMS session open across those pages, and completes the course only after all modules and their quiz gates are complete. Read `references/scorm_packaging.md` for configuration and migration tradeoffs. For Scrolling, `index.html` is the sole SCO and contains the course cover, left lesson table of contents, all lesson blocks, Continue gates, and course-level completion. Both styles derive all learner content from readable `course.json`, retain binary media as resources, and register every runtime file in the manifest.
+Every `moduleN.html` is a standalone slide deck with narration and prev/next navigation; `index.html` is the course home. The default multi-SCO organization tracks modules separately. An explicitly selected SCORM 1.2 single-SCO organization adds `launch.html`, keeps one LMS session open across those pages, and completes the course only after all modules and their quiz gates are complete. Read `references/scorm_packaging.md` for configuration and migration tradeoffs. Derive all learner content from readable `course.json`, retain binary media as resources, and register every runtime file in the manifest.
 
 **Review Slides through the generated course pages by default.** Use `index.html` for the course home and `module1.html` through `moduleN.html` for module review. Review layout, narration, media, interactions, and navigation in those actual course pages. Do not create a separate review site, dashboard, or duplicate review UI unless the user explicitly requests one. Use the existing `?review=1` option when a fresh editorial pass without saved learner progress is useful; continue to verify learner behavior and tracking in normal playback and the target LMS. If browser or media behavior requires HTTP(S), serve the same generated course pages with a local server. Serving the course does not require a separate review site.
 
@@ -148,13 +127,12 @@ The wizard has five gates. Walk through them in order. Each gate ends with the u
 Ask the user concise questions to collect:
 
 1. **Course topic** (one-liner) and any working title.
-2. **Course style** — Slides or Scrolling. Briefly explain the behavior of each if the user has not chosen.
-3. **Source materials** — file paths to whitepapers (.pdf), specs (.pdf/.docx), Summit slide decks (.pptx/.pdf), transcripts/notes, or an existing `course.json`.
-4. **Target total learner duration** — e.g., 20 min, 45 min, 90 min. This drives depth.
-5. **Audience level** — Introductory / Intermediate / Deep technical. This drives jargon density and assumed knowledge.
-6. **Output folder** — always ask, do not assume. Default suggestion is a sibling folder next to the first source file.
-7. **Cloud TTS API key** — Slides only; ask only if not already in the environment. Scrolling has no narration by default.
-8. **Brand assets** — confirm whether to use the default OCP Academy palette or supply alternates. Slides requires a course mark; Scrolling may reuse a supplied banner or image resource.
+2. **Source materials** — file paths to whitepapers (.pdf), specs (.pdf/.docx), Summit slide decks (.pptx/.pdf), transcripts/notes, or an existing `course.json`.
+3. **Target total learner duration** — e.g., 20 min, 45 min, 90 min. This drives depth.
+4. **Audience level** — Introductory / Intermediate / Deep technical. This drives jargon density and assumed knowledge.
+5. **Output folder** — always ask, do not assume. Default suggestion is a sibling folder next to the first source file.
+6. **Cloud TTS API key** — ask only if not already in the environment.
+7. **Brand assets** — confirm whether to use the default OCP Academy palette or supply alternates. Include a course mark.
 
 Confirm intake back to the user in a short summary before moving on.
 
@@ -178,9 +156,9 @@ Do not skim. The course's credibility depends on this analysis.
 
 Compute the rough shape of the course using the duration math in `references/duration_math.md`. As a rule of thumb: **~2 minutes of seat time per slide**, **~8–10 slides per module**, **modules of ~15–20 minutes each**.
 
-Draft `_outline.md` in the selected style. For Slides, list modules and their slides and apply the existing narrated knowledge-check rules. For Scrolling, list lessons and ordered content blocks, including the exact milestones where a Continue gate reveals the next group. Scrolling knowledge checks are inline blocks and do not require narration.
+Draft `_outline.md` listing the modules and their slides. Apply the narrated knowledge-check rules.
 
-Present the outline to the user and ask: "Does this structure work? Suggest changes, add/remove modules, reorder lessons, etc." Iterate until they say "approved." **Do not move to Phase 4 without approval.**
+Present the outline to the user and ask: "Does this structure work? Suggest changes, add/remove modules, reorder slides, etc." Iterate until they say "approved." **Do not move to Phase 4 without approval.**
 
 See `references/slide_design_patterns.md` for the conventional slide types each module should include (title, objectives, content slides, takeaways, next-module teaser).
 
@@ -194,8 +172,6 @@ For a newly authored narrated Slides course, identify at least one slide in ever
 
 
 ### Phase 4 — Narration scripts (GATE 2)
-
-This phase applies to Slides. For Scrolling, record `scrolling.narration: false` and skip narration unless the user explicitly requests an accessible audio enhancement; do not invent slide-style autoplay narration for a scrolling course.
 
 For each slide in the approved outline, draft a narration script as a plain text file at:
 
@@ -251,7 +227,7 @@ Treat encode fidelity as part of instructional correctness. The maintained recor
 
 Now you generate the artifacts. This phase is mechanical because the templates and scripts handle structure; your remaining authorial work is filling in slide content.
 
-The single source of truth is **`course.json`**. Always set `style`. Slides uses `modules[].slides[]`; Scrolling uses top-level `lessons[].blocks[]`. Never put a Scrolling course's lessons inside a synthetic Slides module.
+The single source of truth is **`course.json`**. Organize content as `modules[].slides[]`.
 
 Before rendering, verify the course has:
 
@@ -266,8 +242,6 @@ Before rendering, verify the course has:
 For rebuilds that add or update a knowledge-check slide in an already narrated module, generate the knowledge-check narration with the same cloud TTS setup used for the rest of the course. Do not fill the gap with macOS `say`, a different cloud provider, or a different voice just to keep moving. If the same-style audio cannot be generated, or if `audio_tail_report.py` flags the new clip, stop after the audio step, tell the user exactly which clip is blocked, and wait for a valid key, matching voice setting, approved fallback, or script edit. Do not run `render_module.py`, `render_index.py`, `validate_package.py`, or `zip_for_lms.py` after a knowledge-check audio failure.
 
 Unless the user opts out, include the default `motion_intro` behavior described in `references/course_schema.md`: the course home and every module page play the OCP Academy CSS motion intro, with text populated from the course/module metadata. Do not create per-course MP4 intro files for this default path; the intro is HTML/CSS-native so SCORM packages stay small and do not require Playwright/ffmpeg.
-
-For Slides, run the existing generation sequence below. For Scrolling, run `new_course.py`, place retained/generated media under `resources/`, run `render_index.py`, `validate_package.py`, and finally `zip_for_lms.py` when approved. Do not run narration generation or `render_module.py` for a normal Scrolling build.
 
 Slides generation sequence:
 
@@ -312,7 +286,7 @@ For Slides, include direct links to each generated `moduleN.html` alongside the 
 
 ## Video playback standard
 
-Use the shared black Chiplet-style player for imported recordings in Slides and for Scrolling course videos. Keep Play/Pause, seek and remaining time, playback speed, captions when supplied, picture-in-picture when supported, fullscreen and volume directly exposed. Do not rely on a browser-native “...” overflow menu. Keep the control bar below the media and wrap it on narrow screens without hiding functions. Use the shared `video_player.py`, `video_player.js` and `video_player.css` sources.
+Use the shared black Chiplet-style player for imported recordings in Slides. Keep Play/Pause, seek and remaining time, playback speed, captions when supplied, picture-in-picture when supported, fullscreen and volume directly exposed. Do not rely on a browser-native “...” overflow menu. Keep the control bar below the media and wrap it on narrow screens without hiding functions. Use the shared `video_player.py`, `video_player.js` and `video_player.css` sources.
 
 Generated Slides teaching videos use the standard figure player: compact Play/Pause and Enlarge controls over the media, with narration playback, seeking, speed and volume in the fixed slide controls. Do not wrap generated videos in the imported recording’s black player or add its black control bar. Retain the approved loop/single-pass mode. For narration-synchronized videos, both embedded and enlarged Play/Pause controls operate on the narration clock; seeking, speed and replay stay synchronized. Verify every narration-timed video stops and holds its true final frame without restarting or reverting to the poster; replay starts again only when the learner requests it.
 
@@ -330,7 +304,7 @@ When you need detail on a topic, read the corresponding file. Don't load these i
 | Narration writing voice and pacing | `references/script_writing.md` |
 | Image-gen prompts and OCP visual style | `references/figure_prompts.md` |
 | LMS poster composition and QA | `references/lms_poster_style.md` |
-| SCORM version choice, migration warnings and packaging requirements | `references/scorm_packaging.md` |
+| SCORM 1.2 organization, tracking and packaging requirements | `references/scorm_packaging.md` |
 | Why the existing brand colors and CSS variables | `references/brand_style.md` |
 | Slides translation workflow and folder convention | `references/slides_translation.md` |
 
@@ -341,7 +315,6 @@ When you need detail on a topic, read the corresponding file. Don't load these i
 | `scripts/new_course.py` | Scaffold an empty SCORM folder from a course.json |
 | `scripts/render_module.py` | Render a single moduleN.html from a slide spec |
 | `scripts/render_index.py` | Render index.html and imsmanifest.xml |
-| `scripts/render_scrolling.py` | Render a standalone lesson-based Scrolling course |
 | `scripts/gen_audio.py` | Turn approved script .txt files into .wav using TTS |
 | `scripts/encode_delivery_audio.py` | Apply MP3 delivery defaults and encode paced WAV masters without TTS calls; preserve explicit overrides |
 | `scripts/elevenlabs_model_support.py` | Block unsupported ElevenLabs model/language combinations before paid TTS |
@@ -355,7 +328,6 @@ When you need detail on a topic, read the corresponding file. Don't load these i
 | `scripts/course_delivery_summary.py` | Validate/export formal LMS title, ≤130-character Short Description, and structured Long Description from approved source metadata |
 | `scripts/scaffold_slides_translation.py` | Create a self-contained locale source branch without modifying the canonical course |
 | `scripts/update_translation_catalog.py` | Refresh or check the alphabetized root README Translations table, including series-name prefixes for multi-course folders in Repository layout |
-| `scripts/scaffold_scrolling_translation.py` | Create a lightweight Scrolling locale that overlays language-specific resources on canonical media |
 | `scripts/mix_localized_video.py` | Replace source audio with a voice-only master over normalized, ducked AcademyWizard background music |
 
 Each script has its own `--help`. Read its source if you need to understand what it accepts.
@@ -374,23 +346,7 @@ Each script has its own `--help`. Read its source if you need to understand what
 
 **Present upgrades as self-contained learning.** When replacing, refreshing, or converting a course, write learner-facing narration and content for someone who has no knowledge of a prior state of the material. Omit references to an original or previous series, legacy or reused knowledge checks, retained recordings, newly added teaching, and editorial before/after comparisons unless the user explicitly requests them. Teach the concept directly. Apply this to introductions, titles, badges, captions, transcripts, assessment feedback, and other visible copy. Opening/title pills should identify the course or series, using a shorter title where useful; do not default to a year, edition, or revision label. Preserve technical specification versions and historical context when they are part of the subject being taught. Keep build history, source provenance, and necessary migration information in maintainer records and user handoffs.
 
-**Match the selected maintained style.** Slides retains the OCP NIC 3.0 deck behavior. Scrolling uses the maintained defaults: cover-first entry, left lesson table of contents, readable vertical blocks, Continue gates, and single-SCO completion. The launched lesson table of contents always uses the bundled Lato regular/bold faces, 13px/16px bold lesson labels, compact 52px rows, vertically centered 16px left controls, and 30px status controls; source or course-local TOC variants never override this series standard. Honor local typefaces elsewhere and all course-specific colors and geometry while keeping the same accessible AcademyWizard runtime and SCORM tracking.
-
-**Keep Scrolling fixes shared.** Treat `templates/scrolling_styles.css` and `scripts/render_scrolling.py` as the maintained Scrolling implementation. Never make a generated course's `index.html` the durable fix. Keep the standardized TOC hard-coded in this shared implementation and bundle its Lato faces under `assets/fonts/`, copying them into every generated Scrolling package so the result remains self-contained offline and in an LMS. After changing either shared file, rebuild representative Scrolling courses and run `validate_package.py`; its conditional Scrolling checks must pass for every interaction family present in each `course.json`.
-
-**Preserve text-aside sides exactly.** `style.image_position` names the image column, not the text column. Honor explicit `left` and `right` values without inversion; when a recovered Rise text-aside block omits the field, resolve it to the classic Rise default of `left`. Never let HTML child order or a renderer fallback swap the authored text and image columns. Compare their bounding boxes with the source at matching desktop and mobile viewports.
-
-**Keep the Scrolling video player consistent and translation-ready.** Use the maintained Video.js-compatible control geometry and canonical glyph outlines: play/pause, seek/loaded progress, remaining time, the seven-choice speed popup from `2x` through `0.5x`, caption-language popup, picture-in-picture, fullscreen, and expandable volume in that order. Every `media.captions[]` entry must retain its editable VTT `path`, BCP 47 `language`, and learner-facing `label`. At render time parse VTT cues into generated HTML fallback data without adding cues to `course.json`; the custom CC menu uses those cues so subtitles work from `file://` and from an LMS. Adding translations means adding labeled VTT tracks, not changing the player.
-
-**Use the maintained localized-video music library.** For dubbed embedded videos without a verified music/effects stem, follow `references/scrolling_translation.md`: rotate the three tracks in `assets/background-music/` evenly, favor longer tracks for longer videos, retain a voice-only master, and render with `scripts/mix_localized_video.py`. Keep music assets and their attribution out of generated courses and SCORM packages.
-
-For Scrolling attachment and labeled-graphic blocks, keep the maintained interaction rather than simplifying it: attachment cards retain local file-type/download artwork and file size, while labeled graphics retain their authored medium/full width variant, plus-pin states, marker-anchored callouts, and sequenced previous/next navigation. Do not promote every labeled graphic to full width; honor its `media_width_variant` and wide-screen cap. Keep process Step badges consistent with `theme.corner_style`; the maintained Rounded treatment is a 10px radius, not a course-local HTML tweak.
-
-For Scrolling knowledge checks, keep question typography uniform across questions even when authored rich HTML contains smaller inline sizing, and preserve the configured horizontal rule between the question and answer area. After a choice question is submitted, reveal the correct-answer check or incorrect-answer X on every answer row. Keep the learner's selected-row outline inset 5px vertically so adjacent rows never overlap; use the accent color for selected correct rows and `#707070` for selected incorrect rows. After every fill-in submission, correct or incorrect, show the complete `Acceptable responses:` list from `accepted_answers[]`, and hide it again on retry. Matching questions retain the Rise puzzle-piece interaction: two semantic lists of list-item wrappers, shuffled draggable source pieces with the canonical full-height translucent accent grip strip and black six-dot glyph at left, a radial mask that removes the source piece's rectangular right border inside its open semicircle socket, fixed target pieces in authored order at right, click/keyboard pairing as an accessible fallback, and a submitted results list that labels every pair Correct or Incorrect. Normalize every live piece to the tallest source/target content height so corresponding rows remain aligned before and after reordering. Port Rise's pointer interaction instead of mixing a custom pointer drag with native `draggable`: move the source list item, use an 8px pointer-move tolerance, and activate a target drop zone once the transformed source overlaps it by at least 1.5%. A successful pair must visibly snap: reorder the source list item into the fixed target's row, shift both list items inward by half the column gap plus the source overlap, interlock their puzzle contours, and turn both outer accent strips fully green. Test real same-row and cross-row mouse and touch gestures, then verify aligned top coordinates and joined horizontal edges; a saved pairing alone is not sufficient. Each incorrect pair must also show `Correct: <source prompt>` for that fixed target.
-
-For Scrolling resource-button blocks, preserve `style.button_width_px` when the source geometry is known and otherwise derive a safe width from the longest action label. Keep pill labels on one line and widen the action column instead of wrapping text; classic wide resource buttons are 300px by 40px.
-
-**Keep designated control art exact.** Render the course's canonical SVG paths and glyph outlines verbatim. Do not redraw search, navigation, process, flashcard, quiz, feedback, retry, or completion icons with Unicode characters, CSS borders, or merely similar artwork. Keep only the required glyph outlines as readable inline SVG so the package remains self-contained.
+**Keep designated control art exact.** Render the course's canonical SVG paths and glyph outlines verbatim. Do not redraw navigation, media, quiz, feedback, retry, or completion icons with Unicode characters, CSS borders, or merely similar artwork. Keep only the required glyph outlines as readable inline SVG so the package remains self-contained.
 
 **Keep green next-module buttons consistent.** Every non-final Slides module keeps its authored green double-chevron next-module button visible and clickable in standalone playback, local review, and LMS playback. This is the maintained default and requires no course-specific navigation override. Never replace a next-module button with a Syllabus instruction or suppress its click because an LMS API is present. Compare the same generated page with and without a SCORM API during browser QA so local review covers the learner-facing navigation. Preserve the recorded SCORM version, organization, quiz gates, bookmarks, and per-module completion; Course Home completes on launch and completed modules retain their status. Verify LMS tracking separately without silently changing the navigation or tracking architecture.
 
@@ -400,11 +356,11 @@ The maintained Slides player saves the current slide on each slide change. Reope
 
 When a reviewer uses an end-of-module next link in `?review=1`, carry review mode into the next module and start it at slide 1. Course-home links must also retain review mode. This keeps the preview from switching into normal learner playback or reading saved progress; it does not change LMS navigation for learners.
 
-**Use an honest syllabus-led Slides home.** For multi-SCO courses, omit module-tile status labels, completion coloring and cross-SCO progress reads. Use the maintained Grid Disturbance-style two-column tiles (one column on mobile), retaining titles, subtitles and numbered badges. Render every Slides index card as an informational article, including single-SCO homes: no link, click handler, pointer cursor, hover lift or keyboard tab stop. Keep navigation in the separate start action and module-end controls. A stale `index_module_links: true` value or a direct-navigation setting must not make cards clickable. Put the navigation instruction directly below the tiles at normal tile body-text size (0.85rem); for the approved Docebo left-sidebar treatment use exactly “Navigate modules in any order using the Syllabus in the left sidebar.” Do not imply a sidebar location or unrestricted order for an LMS where these have not been confirmed. **Every new or refreshed Slides home includes a first-module start action by default** below the instruction: place “Start with MODULE 1” in OCP indigo (#343895) to the left of the same 46px circular double-chevron control used on non-final module endings. Record `index_module_links: false`, `index_navigation_instruction` and `index_start` in `course.json`; see `references/course_schema.md`. The renderer defaults to an enabled direct first-module action when `index_start` is omitted; do not ask the user to request or approve this maintained default. Record any explicit user opt-out as `index_start.enabled: false`. This narrowly scoped home action is not a standard SCORM 1.2 target-SCO request and cannot switch LMS tracking context: retain the syllabus instruction and disclose/test that limitation in the target LMS. It does not authorize changing the SCORM version, organization, next-module policy, or tracking architecture. Never extend the start action into clickable module cards. For single-SCO homes, omit the navigation note by default; an explicit `index_navigation_instruction: ""` suppresses it in every organization without fallback text. Do not put editorial-review directions or completion/quiz implementation details under the cards. Keep Scrolling and explicitly approved single-SCO progress behavior unchanged. Stop after the review build when ZIP approval is pending, and preserve these shared changes for the eventual PR.
+**Use an honest syllabus-led Slides home.** For multi-SCO courses, omit module-tile status labels, completion coloring and cross-SCO progress reads. Use the maintained Grid Disturbance-style two-column tiles (one column on mobile), retaining titles, subtitles and numbered badges. Render every Slides index card as an informational article, including single-SCO homes: no link, click handler, pointer cursor, hover lift or keyboard tab stop. Keep navigation in the separate start action and module-end controls. A stale `index_module_links: true` value or a direct-navigation setting must not make cards clickable. Put the navigation instruction directly below the tiles at normal tile body-text size (0.85rem); for the approved Docebo left-sidebar treatment use exactly “Navigate modules in any order using the Syllabus in the left sidebar.” Do not imply a sidebar location or unrestricted order for an LMS where these have not been confirmed. **Every new or refreshed Slides home includes a first-module start action by default** below the instruction: place “Start with MODULE 1” in OCP indigo (#343895) to the left of the same 46px circular double-chevron control used on non-final module endings. Record `index_module_links: false`, `index_navigation_instruction` and `index_start` in `course.json`; see `references/course_schema.md`. The renderer defaults to an enabled direct first-module action when `index_start` is omitted; do not ask the user to request or approve this maintained default. Record any explicit user opt-out as `index_start.enabled: false`. This narrowly scoped home action is not a standard SCORM 1.2 target-SCO request and cannot switch LMS tracking context: retain the syllabus instruction and disclose/test that limitation in the target LMS. It does not authorize changing the SCORM version, organization, next-module policy, or tracking architecture. Never extend the start action into clickable module cards. For single-SCO homes, omit the navigation note by default; an explicit `index_navigation_instruction: ""` suppresses it in every organization without fallback text. Do not put editorial-review directions or completion/quiz implementation details under the cards. Keep explicitly approved single-SCO progress behavior unchanged. Stop after the review build when ZIP approval is pending, and preserve these shared changes for the eventual PR.
 
-**Keep Slides index cards free of progress labels by default.** Omit “Not Started”, “Completed” and completion coloring on the index, including single-SCO course homes. Record `index_show_module_status: false` in new and refreshed course sources. Hiding this home UI does not disable module bookmarks, quiz attempts or LMS completion. Retain an explicitly approved single-SCO progress display only when shared tracking has been verified; never infer cross-SCO progress. Scrolling lesson progress is unaffected.
+**Keep Slides index cards free of progress labels by default.** Omit “Not Started”, “Completed” and completion coloring on the index, including single-SCO course homes. Record `index_show_module_status: false` in new and refreshed course sources. Hiding this home UI does not disable module bookmarks, quiz attempts or LMS completion. Retain an explicitly approved single-SCO progress display only when shared tracking has been verified; never infer cross-SCO progress.
 
-For home-only revisions, keep these decisions in the shared index renderer/styles and editable course source, not only in generated HTML. Preserve the existing SCORM version, syllabus item identifiers, module pages and media. Check desktop and narrow mobile layouts, informational tile behavior, body-size instruction, indigo start label, and exact module-end control parity; run `scripts/test_index_home.py` and package validation. Package the browser-approved build only after the user requests the ZIP; ZIP approval is not permission to amend a PR or upload to an LMS.
+For home-only revisions, keep these decisions in the shared index renderer/styles and editable course source, not only in generated HTML. Preserve the SCORM 1.2 syllabus item identifiers, module pages and media. Check desktop and narrow mobile layouts, informational tile behavior, body-size instruction, indigo start label, and exact module-end control parity; run `scripts/test_index_home.py` and package validation. Package the browser-approved build only after the user requests the ZIP; ZIP approval is not permission to amend a PR or upload to an LMS.
 
 **Keep translations source-derived and LMS-identifiable.** The canonical course
 remains the structural and technical source of truth. Use BCP 47 locale folders,

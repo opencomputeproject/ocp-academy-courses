@@ -46,8 +46,8 @@ audit every generated narration-timed video for this behavior, not just the firs
 ```
 
 Pair this figure with the slide's normal `audio` block. Only the boolean `true`
-enables the mode. Omitted/false flags, audio-only slides, native videos and the
-Scrolling player retain their established behavior. For an explicitly retained
+enables the mode. Omitted/false flags, audio-only slides and imported recordings
+retain their established behavior. For an explicitly retained
 legacy compatibility profile, preserve that runtime and use the standard Slides
 player before proposing synchronized media; do not silently replace the profile.
 
