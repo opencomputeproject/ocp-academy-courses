@@ -5,6 +5,7 @@ Usage: python3 scripts/verify_course.py [built-course-folder]
 from pathlib import Path
 import hashlib
 import json
+import re
 import sys
 import wave
 import zipfile
@@ -26,7 +27,14 @@ def digest(path):
 
 check(len(course['modules']) == 6, 'Six modules required')
 check(sum(len(m['slides']) for m in course['modules']) == 72, '72 slides required')
-check(course['scorm'] == {'version': '1.2', 'organization': 'multi-sco', 'include_home_sco': False}, 'Six-SCO architecture')
+scorm = course['scorm']
+check(scorm.get('version') == '1.2' and scorm.get('organization') == 'multi-sco', 'SCORM 1.2 multi-SCO')
+check(scorm.get('include_home_sco') is False and scorm.get('expected_sco_count') == 6, 'Six module SCOs only')
+omission = scorm.get('home_sco_omission') or {}
+check(omission.get('approved') is True and omission.get('user_instruction') == (
+    'Keep Course Home (index.html) as an untracked asset. '
+    'Track only the six content modules as exactly six SCOs.'
+), 'Explicit approval for untracked Course Home')
 check(course['narration']['model_id'] == 'eleven_v4' and course['narration']['speed'] == 1.18, 'Full-v4 pacing')
 recordings = videos = narration = 0
 for module in course['modules']:
@@ -60,10 +68,11 @@ if root != source:
     manifest = ET.parse(root / 'imsmanifest.xml')
     resources = manifest.findall('.//i:resource', ns)
     check([r.get('href') for r in resources if r.get(adl + 'scormtype') == 'sco'] == [f'module{i}.html' for i in range(1, 7)], 'Exactly six module SCOs')
-    check(len(manifest.findall('.//i:item', ns)) == 6, 'Six syllabus items')
+    check([item.get('identifierref') for item in manifest.findall('.//i:item', ns)] ==
+          [f'RES_MODULE{i}' for i in range(1, 7)], 'Six module syllabus items in order')
     check(next(r for r in resources if r.get('href') == 'index.html').get(adl + 'scormtype') == 'asset', 'Untracked Home')
     home = (root / 'index.html').read_text()
-    check(all(x not in home for x in ['SCORM.init()', 'SCORM.setCompleted()', 'SCORM.finish()']), 'Home cannot write LMS completion')
+    check(not re.search(r'\b(?:SCORM\s*\.\s*\w+|LMS\w+)\s*\(', home), 'Home must make no SCORM calls')
     archive = root.with_suffix('.zip')
     if archive.is_file():
         declared = {e.get('href') for e in manifest.findall('.//i:file', ns)} | {'imsmanifest.xml'}
